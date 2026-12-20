@@ -44,7 +44,7 @@ function showExplanation(i,c,read){
  $('doPlay').setAttribute('aria-label',word+'　'+name(c)+'を'+(s.phase==='talk'?'割り込んで':'')+'使う');
 }
 const definitions={
- expectInfo:'期待は次のボケを待つ気持ち。「受けて続ける」で上がります。大ボケにはフリの直後なら35以上、通常は50以上とズレ23以上が必要です。',
+ expectInfo:'期待は、次のボケを待つ客席のワクワク。自然な小ボケや相方との掛け合いで高まります。大ボケにはフリの直後なら35以上、通常は50以上とズレ23以上が必要です。',
  tensionInfo:()=>{
   const t=s.tension, boost=t>=deviation.min;
   const intro=s.turn>=TOTAL_TURNS-1?'最終ターン。補充した札は次に使えません。':
@@ -121,12 +121,12 @@ function openPlaybook(){
  <p>各舞台は<b>全${TOTAL_TURNS}ターン</b>。返しを選ぶたびに１ターン進むよ。時間制限はないよ。</p>
  <h3>相方のフリ、どう返す？</h3>
  <div class="how-choice">${glyph('basicBoke')}<div><b>軽くボケる</b><span>迷ったらこれ。話に沿ってひと笑い。</span></div></div>
- <div class="how-choice">${glyph('basicPass')}<div><b>受けて続ける</b><span>話を広げて、次のボケへの期待を高める。</span></div></div>
+ <div class="how-choice">${glyph('basicPass')}<div><b>受けて続ける</b><span>相方の話に乗って、会話の続きを引き出す。</span></div></div>
  <div class="how-choice">${glyph('deck')}<div><b>手札を使う</b><span>「好機！」が出たら大ボケを狙おう。<br>${cardNotes?'タップで効果を確認、もう一度で決定。':'今は解説OFF。札をタップするとすぐに使うよ。'}</span></div></div>
  <p class="how-foot">「軽くボケる」「受けて続ける」は何度でも。手札は使った札だけ入れ替わるよ。</p>
  <div class="how-crowd"><b>客席の顔を見てみよう</b><p>ウケた分だけ得点アップ！ 真顔が続いたら、話を受けてリズムを変えてみよう。</p></div>
  <details><summary>大ボケはいつ狙う？</summary>
- <p>小さなボケがウケたり、話を受けて<b>期待</b>が高まったりしたら、手札を見てみよう。「好機！」が出たら、話の流れに乗って大ボケを狙えるよ。</p>
+ <p>小ボケやふたりの掛け合いに、客席の<b>期待</b>が高まったら手札に注目。「好機！」が出たら、話の流れに乗って大ボケを狙えるよ。</p>
  <p>「乗っかる」などで話が意外な方向に進むと、<b>ズレ</b>がたまる。大ボケや回収の札を引きやすくなり、期待も高ければ大きな笑いに！</p>
  <p>ゲージを押すと、今の状況や詳しい条件が分かるよ。</p></details>
  <details><summary>真顔のお客さんが増えてきたら？</summary>
@@ -143,11 +143,13 @@ function openPlaybook(){
  <p>解説中は「使う」か、同じ札をもう一度押すと決定。解説OFFならタップですぐ使えるよ。</p>
  <p>Q・W で基本行動、1〜5 で手札を選択。Esc で札の解説を閉じる。</p></details>
  <details><summary>プレイ記録とシェア</summary><p>ガイドと解説の設定はこのブラウザに保存されます。シェア画像と投稿文にはコンビ名が入ります。「結果だけ」ならネタとセリフは載りません。</p><p>一幕を選ぶと、リンク先で同じネタに挑戦できます。手札や会話は毎回変わります。</p></details>
+ ${s&&!s.ended&&s.phase==='ready'&&!paused?'<button class="primary" id="tourAgain">画面の説明をもう一度見る</button>':''}
  ${s&&!s.ended?'<button class="secondary" id="guideAgain">'+(s.guided?'この舞台のガイドを終了':'この舞台でガイドを再開')+'</button>':!s?'<button class="secondary" id="guideAgain">次のコンビで初回ガイドを見る</button>':''}
  <button class="primary" id="back">${close}</button></div>`,'help');
  $('exitGuide').onclick=$('back').onclick=goBack;
+ if($('tourAgain'))$('tourAgain').onclick=()=>{goBack();showStageTour()};
  if($('guideAgain'))$('guideAgain').onclick=()=>{
   if(!s){askGuide();goBack();return}
-  if(s.guided){s.guided=false;goBack()}else resumeLessons();
+  if(s.guided){s.guided=false;if(s.introTour){s.introTour=false;rememberGuide()}goBack()}else resumeLessons();
  };
 }

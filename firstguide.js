@@ -63,7 +63,7 @@ function paintGuide(live,chance,tip){
    s.drawExplained=true;s.drawTurn=s.turn;
   }
   if(s.drawTurn===s.turn&&detail&&!detail.startsWith('使った札'))s.nextDrawTip=s.turn+1;
- }else if(enabled&&s.phase==='acceptReply')detail='話を受けると期待が上がる。手札はそのまま';
+ }else if(enabled&&s.phase==='acceptReply')detail='相方がどう返すか、次のひと言に注目！';
  if(choosing&&s.nextDrawTip===s.turn&&!detail&&!tip)detail='使った札は入れ替わるよ。基本行動は何度でも';
  if(choosing&&s.turn===2&&!detail&&!tip)detail='基本行動は何度でも使えるよ。次はどう返す？';
  $('basicPass').classList.remove('suggest');
@@ -86,3 +86,110 @@ function resumeLessons(){
  goBack();
 }
 
+
+// The first setup has finished speaking. The live table is visible, and the
+// game is already waiting for a choice, so the tour consumes no turns.
+function showStageTour(){
+ if($('stageTour')||!s||s.ended||s.phase!=='ready'||modalMode||paused)return;
+ const initial=s.introTour;
+ s.introTour=false;
+ const tour=document.createElement('dialog');
+ if(typeof tour.showModal!=='function'){if(initial)rememberGuide();return}
+ const rows=[
+  ['#actorL','mic','あなたはボケ担当！',
+    '左の<b>'+esc(actorName('L'))+'</b>があなた。右の'+esc(actorName('R'))+'が相方だよ。<br>相方のフリに、どう返すか選ぼう！'],
+  ['.basicbar','basicBoke','いつでも使える基本行動',
+    '「<b>軽くボケる</b>」で、まずはひと笑い。<br>「<b>受けて続ける</b>」で、相方の話に乗る。'],
+  ['#hand','deck','手札で大胆にボケよう',
+    '大ボケや相方いじりにも挑戦！<br><b>使った札だけ</b>が入れ替わるよ。<br>'+(cardNotes?'タップで効果を確認、もう一度で決定！':'今は解説OFF。タップですぐ使えるよ。')],
+  ['#expectInfo','basicPass','期待は「次、何が来る？」',
+    '次のボケを待つ、客席のワクワク。<br>小ボケや、ふたりの掛け合いで高まるよ。<br>札に「<b>好機！</b>」が出たら大ボケの出番！'],
+  ['#tensionInfo','big','ズレは話の意外さ',
+    '「乗っかる」などで話を広げるとたまるよ。大ボケや回収の札が来やすくなり、<b>期待も高ければ爆笑のチャンス！</b>'],
+  ['.scoring','small','笑いが得点に！',
+    '客席がウケるほど笑いポイントが増えるよ。'+(isFinal()?'決勝は<b>得点トップ</b>で優勝！':'この舞台は<b>'+stageTargets[run.stage]+'点以上</b>で通過。決勝で優勝を目指そう！')],
+  ['.stagetop .turn','hand','ひとつの返しで１ターン',
+    '各舞台は<b>全'+TOTAL_TURNS+'ターン</b>。時間制限はないよ。'+(s.turn===0?'迷ったら「<b>軽くボケる</b>」から試してみよう！':'客席の反応を見ながら、次の返しを選ぼう！')]
+ ];
+ let step=0,frame=0;
+ tour.id='stageTour';
+ tour.setAttribute('aria-labelledby','tourTitle');
+ tour.setAttribute('aria-describedby','tourCopy');
+ tour.innerHTML='<div class="tour-ring" aria-hidden="true"></div>'+
+ '<section class="tour-note"><div class="tour-top"><span class="tour-count"></span><span class="tour-dots" aria-hidden="true">'+rows.map(()=>'<i></i>').join('')+'</span><button class="tour-skip">説明をスキップ</button></div>'+
+ '<div aria-live="polite" aria-atomic="true"><h2 id="tourTitle"></h2><p id="tourCopy"></p></div>'+
+ '<div class="tour-nav"><button class="tour-prev">‹ 戻る</button><button class="tour-next" autofocus></button></div></section>';
+ const q=k=>tour.querySelector(k),ring=q('.tour-ring'),note=q('.tour-note'),next=q('.tour-next'),prev=q('.tour-prev');
+ const target=()=>document.querySelector('#game '+rows[step][0]);
+ const px=n=>Math.round(n)+'px';
+ const clamp=(lo,x,hi)=>Math.min(hi,Math.max(lo,x));
+ function align(){
+  if(!tour.open)return;
+  const box=target().getBoundingClientRect(),base=tour.getBoundingClientRect();
+  const w=base.width,h=base.height,pad=step===0?5:4;
+  const left=Math.max(3,box.left-base.left-pad),right=Math.min(w-3,box.right-base.left+pad);
+  const top=Math.max(3,box.top-base.top-pad),bottom=Math.min(h-3,box.bottom-base.top+pad);
+  Object.assign(ring.style,{left:px(left),top:px(top),width:px(right-left),height:px(bottom-top)});
+  const center=(left+right)/2,margin=12,gap=16;
+  const x=clamp(margin,center-note.offsetWidth/2,w-margin-note.offsetWidth);
+  const above=top-margin-gap,below=h-bottom-margin-gap;
+  const up=below<note.scrollHeight+6&&above>below;
+  note.dataset.side=up?'above':'below';
+  note.style.maxHeight=px(Math.max(90,up?above:below));
+  note.classList.toggle('tour-scroll',note.scrollHeight>note.clientHeight+13);
+  note.style.left=px(x);
+  note.style.top=px(up?top-gap-note.offsetHeight:bottom+gap);
+  note.style.setProperty('--aim',px(clamp(23,center-x,note.offsetWidth-23)));
+ }
+ function follow(){
+  cancelAnimationFrame(frame);
+  frame=requestAnimationFrame(align);
+ }
+ function draw(){
+  const [,icon,title,copy]=rows[step];
+  q('.tour-count').textContent='遊び方　'+(step+1)+' / '+rows.length;
+  q('.tour-dots').childNodes.forEach((dot,i)=>dot.className=i===step?'here':i<step?'past':'');
+  q('#tourTitle').innerHTML=glyph(icon)+title;
+  q('#tourCopy').innerHTML=copy;
+  prev.disabled=!step;
+  next.textContent=step===rows.length-1?(initial?'返しを選ぶ！':'舞台に戻る'):'次へ ▸';
+  note.scrollTop=0;
+  note.style.maxHeight='';note.classList.remove('tour-scroll');
+  const el=target(),r=el.getBoundingClientRect();
+  if(r.top<7||r.bottom>innerHeight-7)el.scrollIntoView({block:'center',behavior:'instant'});
+  align();follow();
+  if(!step&&document.activeElement===prev)next.focus({preventScroll:true});
+ }
+ function close(){
+  cancelAnimationFrame(frame);
+  window.removeEventListener('resize',follow);
+  window.removeEventListener('scroll',follow,true);
+  window.visualViewport?.removeEventListener('resize',follow);
+  observer?.disconnect();
+  if(initial)rememberGuide();
+  tour.close();tour.remove();
+  const action=$('basicBoke');
+  if(initial&&action.getBoundingClientRect().bottom>innerHeight)action.scrollIntoView({block:'center',behavior:'instant'});
+  action.focus({preventScroll:true});
+ }
+ function advance(){if(step===rows.length-1)close();else{step++;draw()}}
+ prev.onclick=()=>{if(step){step--;draw()}};
+ next.onclick=advance;
+ q('.tour-skip').onclick=close;
+ tour.oncancel=e=>{e.preventDefault();close()};
+ tour.onkeydown=e=>{
+  e.stopPropagation();
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+   e.preventDefault();
+   if(!e.repeat)(e.key==='ArrowRight'?advance():prev.click());
+  }
+ };
+ document.body.append(tour);
+ tour.showModal();
+ const observer=window.ResizeObserver?new ResizeObserver(follow):null;
+ observer?.observe($('game'));observer?.observe(note);
+ window.addEventListener('resize',follow);
+ window.addEventListener('scroll',follow,true);
+ window.visualViewport?.addEventListener('resize',follow);
+ draw();
+}

@@ -168,6 +168,7 @@ function cue(){
  if(s.opening)return ['導入',s.speechId<=3?'ふたりのご挨拶':'ネタの導入'];
  if(s.closing)return ['締め','最後のご挨拶'];
  if(s.flowRequested)return ['掛け合い中','受けて続ける'];
+ if(s.introTour&&s.phase==='talk')return ['相方のフリ','話を聞いたら、返し方を見てみよう'];
  if(!canAct())return ['掛け合い中',s.pending?.c?name(s.pending.c):'客席の反応を待とう'];
  let key=s.phase==='talk'?'割り込みOK':'あなたの番';
 
@@ -210,6 +211,7 @@ function render(){
  $('pause').textContent=paused?'再開':'一時停止';
  $('deckN').textContent=s.deck.length;$('discardN').textContent=s.discard.length;
  renderHand();updateBits();renderFirst();
+ if(s.introTour&&s.phase==='ready'&&canAct())showStageTour();
  if(window.festival)window.audience.show($('stage'),s.phase==='reaction'?s.pending?.res:null,s.laugh,s.turn,paused);
 }
 function confetti(target,n){
@@ -303,7 +305,7 @@ $('dialogue').onclick=e=>{if(e.target.closest('.current'))revealOnStage()};
 $('skipIntro').onclick=skipOpening;$('nextLine').onclick=advanceSpeech;
 $('basicBoke').onclick=()=>fixedAct('basicBoke');$('basicPass').onclick=()=>fixedAct('basicPass');
 document.addEventListener('keydown',e=>{
- if(e.isComposing||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
+ if($('stageTour')||e.isComposing||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
  if(e.key==='Escape'){
   if(!modalMode&&!$('meterHint').hidden){hideHint();return}
   if(modalMode==='lesson'){showResult();return}
@@ -323,7 +325,7 @@ document.addEventListener('keydown',e=>{
  else if(e.key.toLowerCase()==='q')fixedAct('basicBoke');
  else if(e.key.toLowerCase()==='w')fixedAct('basicPass')
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&modalMode==='review'&&replay?.playing){toggleReplay();return}if(document.hidden&&s&&!s.ended&&!paused&&!modalMode)togglePause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&modalMode==='review'&&replay?.playing){toggleReplay();return}if(document.hidden&&!$('stageTour')&&s&&!s.ended&&!paused&&!modalMode)togglePause()});
 function performanceFrame(n){
  const dt=clamp((n-lastTime)/1000,0,.1);
  lastTime=n;
