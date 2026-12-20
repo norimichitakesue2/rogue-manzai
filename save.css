@@ -1,0 +1,12 @@
+.resume-run{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;padding:8px 18px;min-height:44px;border-radius:999px;border:2px solid #ffda45;background:#231329e8;color:#fff6dd;font-size:15px;font-weight:800;letter-spacing:.06em;box-shadow:0 3px 0 #130c24}
+.resume-run small{font-size:12px;font-weight:700;letter-spacing:.02em;color:#ffdf79}
+.resume-run:hover,.resume-run:focus-visible{background:#3a2150}
+.resume-run[hidden]{display:none}
+/* 横長の画面では下が詰まるので、左上の空いている場所に置く（音・遊び方ボタンと同じ高さ） */
+@media(orientation:landscape) and (min-aspect-ratio:4/3){
+ .resume-run{position:fixed;z-index:3;top:max(env(safe-area-inset-top),17px);left:clamp(12px,2.7vw,45px);margin:0;min-height:40px;padding:6px 16px;border-radius:9px;box-shadow:0 3px 0 2px #170b20}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .resume-run{top:9px;min-height:34px;padding:4px 12px;font-size:13px}
+ .resume-run small{font-size:11px}
+}
