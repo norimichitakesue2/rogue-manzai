@@ -1,0 +1,29 @@
+.read-line{position:absolute;inline-size:1px;block-size:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+#dialogue .writing{cursor:pointer;touch-action:manipulation}
+#stage .bubble.retort,#repDialogue .bubble.retort,#testDialogue .bubble.retort{--speech:#fff1b5;box-shadow:0 4px #ff954d,0 6px #1b0a2c;font-weight:700}
+.bubble.retort::before{content:"";position:absolute;width:26px;height:27px;left:-19px;top:-6px;background:#ffe15a;filter:drop-shadow(1px 2px #5d1d36);clip-path:polygon(0 53%,73% 64%,12% 16%,79% 45%,65% 0,100% 56%,88% 80%,0 84%)}
+#testDialogue{isolation:isolate;min-height:151px;width:100%;padding:10px 8px 17px;background:linear-gradient(155deg,#130e27,#241742);box-shadow:inset 0 2px 0 #0c061d;border:1px solid #51436d;border-radius:9px;justify-content:center}
+#testDialogue .bubble.current{font-size:16px;min-width:53%}
+#testDialogue .bubble.previous{font-size:14px;line-height:1.38}
+#testDialogue .bubble.retort::before{left:-21px}
+#testDialogue .bubble.retort.newUtterance,#repDialogue .bubble.retort.newUtterance{animation:retort .25s ease-out}
+.audition{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;color:var(--gold)}
+.audition img{height:96px;width:auto;image-rendering:pixelated}
+.audition svg{width:34px;height:42px}
+.modal.sound .setting{min-height:52px;padding:9px 0;gap:8px}
+.modal.sound .setting select{padding:7px 31px 7px 12px;color:#fff6e1;border:1px solid #9b8fbb;border-radius:7px;font:inherit;font-size:15px;appearance:none;background:#1c1536 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23ffd753' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center}
+#volume{width:46%;max-width:208px;cursor:pointer}
+#amount{width:44px;font-size:15px;font-variant-numeric:tabular-nums;text-align:right;color:var(--gold)}
+#tryTempo{color:#ffe47e;border-color:#bb85cd;margin-top:12px}
+@media(max-width:460px){
+ #testDialogue{min-height:170px}
+ #testDialogue .bubble.current{font-size:15px}
+}
+@media(max-height:700px){
+ .modal.sound .setting{min-height:43px;padding:5px 0}
+ .modal.sound h2{margin-bottom:8px}
+ .modal.sound #back{margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ #stage .bubble.current.retort.newUtterance,#repDialogue .bubble.retort,#testDialogue .bubble.retort.newUtterance{animation:none}
+}

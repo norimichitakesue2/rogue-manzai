@@ -1,0 +1,3 @@
+/* 吹き出しの口先を、bubbletail.js が測った位置（--tail-x）に置く */
+#stage .bubble.current.tail-set:after,
+#repStage .bubble.current.tail-set:after{left:var(--tail-x);right:auto}

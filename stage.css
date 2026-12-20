@@ -1,0 +1,268 @@
+/* The card strip and the confirmation balloon share the same five columns. */
+#desk{--gap:14px}
+#desk .hand{gap:var(--gap)}
+#game #desk:has(#explain:not([hidden])) .cue{display:flex}
+#desk .action.picked{translate:0 -5px!important;transition:translate .13s;z-index:3}
+#desk .action.picked:not(.arrive){animation:none!important}
+#game #desk:has(#selection:not([hidden])) .basicbar{margin-bottom:8px}
+#selection{position:relative;display:grid;align-items:stretch;min-height:49px;margin-bottom:12px}
+#handHint{align-self:center;display:flex;gap:12px;justify-content:center;align-items:center;color:#c3bbdc;font-size:14px;line-height:1.4}
+#handHint:before,#handHint:after{content:'';flex:1;height:1px;background:#575179}
+#game #explain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap);position:relative;margin:0;padding:0;border:none;background:#15102d;box-shadow:inset 0 0 0 1px #616184}
+#explain:not([hidden])+#handHint{display:none}
+#game #doPlay{position:relative;grid-column:var(--slot);grid-row:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.13;min-height:46px;align-self:stretch;gap:2px;padding:3px 0;z-index:5;font-size:16px;box-shadow:0 2px 0 #864223,0 2px 11px #ffc3574d;background:linear-gradient(#fff5a1,#ffc044);border:1px solid #fff5ab}
+#game #doPlay small{font-size:13px;font-weight:bold;color:#783424}
+#game #doPlay:after{content:'';position:absolute;bottom:-8px;left:calc(50% - 8px);border-top:8px solid #ffc044;border-inline:8px solid transparent}
+#game .caution #doPlay{background:#443b5c;color:#fff;border-color:#9086a4;box-shadow:none}
+#game .caution #doPlay small{color:#ffc0b5}
+#game .caution #doPlay:after{border-top-color:#9189aa}
+#game #cardTip{grid-column:2/6;grid-row:1;padding:4px 35px 4px 5px;color:#f4edf9;font-size:15px;line-height:1.32;text-align:left;overflow-wrap:anywhere}
+#game #cardTip b{display:inline;color:#8afce2;font-size:inherit;margin-right:6px}
+#game #dismissTip{position:absolute;right:0;top:0;height:100%;min-width:34px;font-weight:400}
+#game [data-slot="1"] #cardTip{grid-column:3/6;padding-right:7px}
+#game [data-slot="2"] #cardTip{grid-column:1/3;padding:4px 3px 4px 9px}
+#game [data-slot="3"] #cardTip{grid-column:1/4;padding:4px 0 4px 9px}
+#game [data-slot="4"] #cardTip{grid-column:1/5;padding:4px 5px 4px 37px}
+#game #explain:is([data-slot="1"],[data-slot="4"]) #dismissTip{right:auto;left:0}
+#game #explain[data-slot="2"]:after{grid-column:4/6;grid-row:1;content:attr(data-title);color:#91ffe1;text-align:center;padding-right:28px;font-size:14px;font-weight:bold}
+#game #explain[data-slot="2"] #cardTip b{display:none}
+#game #meterHint{position:absolute;top:100%;left:0;right:0;background:#fff8de;border:2px solid #ffc85c;border-radius:6px;z-index:20;color:#221839;text-align:left;padding:10px 29px 10px 10px;line-height:1.55;font-size:14px;box-shadow:0 6px 14px #08042594}
+#meterHint:after{content:'×';position:absolute;right:7px;top:3px;font-size:22px}
+#game aside{position:relative;overflow:visible;z-index:5}
+#game .air{overflow:visible;position:relative}
+#game .meter.target{display:flex;flex-direction:column;align-items:stretch;gap:5px;text-align:left;flex:1;min-width:0;margin:0;padding:0;border:0}
+#game .meter.target .track{height:13px;position:relative;display:block;flex:none;overflow:visible;border-radius:3px;background:#0c0921;box-shadow:0 0 0 1px #56506d;margin:0}
+#game .meter.target .fill{display:block;height:100%;border-radius:3px;background-image:none}
+#game .meter.target .expectfill{background:#3bdcc2}
+#game .meter.target .tensionfill{background:#c69cff}
+#game .meter.target .track:before{top:-3px;bottom:-2px;width:2px;background:#fff4ad;border:0;box-shadow:0 0 0 1px #0d0726}
+#game .target.at-goal .track{box-shadow:0 0 0 2px #ffdb52,0 0 11px #ffda5575}
+#game .target .metric{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;line-height:1.28;white-space:nowrap}
+#game .metric b{font-size:17px;font-weight:bold;color:#80f7e1}
+#game #tv{color:#e1bdff}
+.flag{margin-left:auto;background:#473d65;border-radius:3px;padding:1px 4px;font:bold 13px/1.25 sans-serif;color:#ffe59e}
+.at-goal .flag{background:#ffdd65;color:#411739;box-shadow:0 0 9px #ffe6677a}
+.at-goal .flag:before{content:"✓ "}
+#game .meter.primed .track{box-shadow:0 0 0 1px #74ffe0}
+#game #condition{display:block;width:100%;min-height:22px;color:#ece4ff;font-size:13px;font-weight:600;line-height:1.3;margin-top:6px;border-radius:3px;white-space:normal;background:#433859}
+#game #condition.go{background:#ffe177;color:#331735}
+#game #duoState{width:100%;text-align:center;cursor:help}
+#game [aria-controls="meterHint"][role=button]{cursor:help}
+#game #memoryStrip b:after{content:" ?";font-size:11px}
+#stage .reaction{position:absolute;bottom:12%;z-index:4;font-size:clamp(14px,2.2vh,21px);line-height:1.24;color:#fff5a1;-webkit-text-stroke:4px #2c1024;paint-order:stroke fill;filter:drop-shadow(0 2px 1px #15071c);letter-spacing:.05em}
+#stage #crowd i:nth-child(4n+1):not(:first-child):not(:last-child):after{content:none}
+#stage #pop,#stage #pop.big{bottom:32%;right:50%;translate:50%;font-size:clamp(20px,3vh,30px);-webkit-text-stroke:4px #340a22;paint-order:stroke fill}
+.flying-score{font-size:clamp(21px,3.2vh,32px);-webkit-text-stroke:5px #2e0d2b;paint-order:stroke fill}
+#stage .actors .actor{max-height:60%;bottom:30%}
+#stage .actors .actor.right{bottom:30%}
+#stage .actors .stand{height:39%;bottom:28%}
+#stage.big-hit .actors .actor{max-height:55%}
+#stage .actor label{bottom:-12%}
+#game .desk.intro #prelude{max-height:158px}
+#game .meter.laughs{display:none}
+.guideTitle{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px}
+.modal .guideTitle h2{margin:0;font-size:23px}
+.modal .guideTitle button{padding:8px 14px}
+.modal.help .book p,.book details{font-size:15px;color:#fbf6ff;margin:10px 0;line-height:1.58;text-align:left}
+.book details{padding:9px 12px;background:#100e25;border-radius:6px;margin:8px 0}
+.book summary{cursor:pointer;color:#dfccff}
+.book .steps{display:flex;align-items:center;justify-content:space-around;gap:3px;margin:14px 0 8px}
+.steps span{display:grid;justify-items:center;gap:6px;padding:8px 2px;background:#392e53;color:#fcf3e8;border:1px solid #816f99;border-radius:5px;font-size:14px;font-weight:700;flex:1}
+.steps .pix{width:30px;height:30px}
+.steps span:last-child{background:#ffdc72;color:#2d1539;border-color:#fff8a9}
+.steps i{color:#ffdf82;font-size:12px}
+.book b{color:#ffdd81}
+.secondRoute{font-size:14px;text-align:center;display:block}
+#game .air>.row{margin:0}
+#game .air h3{font-size:14px}
+#game .air .meters{gap:12px}
+#percentile{font-size:14px;margin:8px 0 12px;line-height:1.5;color:#9af9dd;font-weight:700;text-align:center}
+#percentile small{font-size:12px;color:#d5ccea;font-weight:400;display:inline-block}
+#modal #nextReward{margin:0 0 15px;font-size:20px;width:100%;min-height:52px}
+.modal.reward .reward small{line-height:1.45;white-space:normal}
+.modal.reward button.reward{text-align:left;min-height:82px;gap:9px}
+#modal #getBonus{border-color:#ffd871;color:#ffdc8b;min-height:46px;display:flex;width:100%;justify-content:center;align-items:center;margin-block:9px}
+#plays{font-size:14px;font-weight:600;color:#fff1cf;display:flex;gap:7px;align-items:center;justify-content:center;text-shadow:2px 2px 2px #190b24;white-space:nowrap}
+#plays b{color:#ffdc64;font:bold 21px/1 monospace}
+.start-actions:has(#plays:not([hidden])) .draw-note{margin-top:0}
+.start-actions:has(#plays:not([hidden])){gap:3px;bottom:2%;height:17%}
+@media(max-width:850px){
+ #desk{--gap:7px}
+ #game .air{position:static;padding-block:5px}
+ #game .air>.row{display:none}
+ #game .air .meters{display:flex;gap:11px;margin-top:0}
+ #game .meter.target .track{height:12px}
+ #game .meter.target .metric{font-size:14px;gap:4px}
+ #game .metric b{font-size:16px}
+ #game .meter.target{gap:4px;flex:1 1 0}
+ #game .meter.target .flag{font-size:12px;padding:1px 3px}
+ #game #condition{font-size:12px;margin-top:6px}
+ #game #desk .cue{margin-bottom:6px}
+ #game .air .flag:before{content:none}
+ #game #explain #cardTip{font-size:14px;line-height:1.25}
+ #game #explain #cardTip b{display:none}
+ #game #explain #doPlay small{font-size:12px}
+ #game #explain #doPlay b{font-size:14px}
+ #game #selection{min-height:53px}
+ #game #stage{min-height:clamp(211px,calc(100svh - 598px),325px)}
+ #game #stage .dialogue{min-height:103px}
+ #game #stage .actors{min-height:108px}
+ #game .duocard{padding-block:1px}
+ #game #duoState{min-height:22px}
+ #game #stage .actors .actor{max-height:61%;bottom:30%}
+ #game #stage.big-hit .actors .actor{max-height:56%}
+ #game #stage .reaction{font-size:14px;bottom:11.5%}
+ #game #stage .actor label{display:none}
+ #game #stage .actors .actor.right{bottom:30%}
+ #game #stage .actors .stand{bottom:29%}
+ #game .feedback{padding-block:3px;min-height:25px}
+ #game #desk .action{min-height:90px}
+}
+@media(max-width:615px){
+ #game #explain[data-slot="2"] #cardTip{font-size:13px}
+ .book .steps span{font-size:13px;white-space:nowrap}
+ #game #desk:has(#coach:not([hidden])) .cue{top:9px}
+ #game #desk .toolbar{min-height:38px}
+ #game #handHint{font-size:13px}
+ #stage #pop,#stage #pop.big{font-size:21px}
+ .modal.help .book p{font-size:14px}
+ #game #desk:has(#selection:not([hidden])) .basicbar{margin-bottom:7px}
+}
+@media(max-width:850px) and (max-height:750px){
+ #game header{height:38px}
+ #game main{gap:4px}
+ #game #stage .actors{min-height:94px}
+ #game #stage .dialogue{min-height:88px}
+ #game #stage{min-height:184px}
+ #game .duocard{display:none}
+ #game #desk{padding-top:3px}
+ #game #desk .toolbar{min-height:34px}
+ #game #selection{min-height:49px}
+ #game #desk .action{min-height:79px}
+ #game #desk .basicbtn{min-height:38px}
+ #game #desk:has(#coach:not([hidden])) .cue{top:7px}
+ #game #desk .basicbar{margin-bottom:7px}
+ #game #desk .hand{padding-bottom:4px}
+ #game #stage .bubble.current{padding-block:3px}
+ #game .feedback{min-height:23px}
+}
+@media(max-width:369px){
+ #game aside{grid-template-columns:87px 1fr}
+ #game .meter.target .metric{font-size:13px;gap:3px}
+ #game .metric b{font-size:14px}
+ #game .meter.target .flag{font-size:11px;padding:1px 2px}
+ #game #condition{font-size:11px}
+ #desk{--gap:5px}
+ #game #explain #doPlay small{font-size:11px}
+ #game #explain #doPlay b{font-size:13px}
+ #game #explain #cardTip{font-size:13px}
+ #game #desk .toolbar button{font-size:11px}
+ .steps span,.secondRoute{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){#desk .picked{transition:none!important}}
+
+/* Keep the deck under the same fingertip when the hint changes. */
+#game .meter .track:after{display:none}
+#game .target .track:before{background:#fff2a4;box-shadow:0 0 0 1px #241735}
+#game .target .track:after{display:block;content:'';inset:auto auto calc(100% - 3px) calc(var(--target) - 4px);width:10px;height:6px;background:#ffe384;clip-path:polygon(0 0,100% 0,50% 100%);z-index:2}
+#game #condition{transition:none}
+#game .target.primed .flag{color:#f4effe}
+#stage .reaction{line-height:1.04}
+#stage .reaction:not(:empty){letter-spacing:.05em}
+#stage .actors .actor label{display:none}
+#stage .actors .actor{bottom:32%}
+#stage .actors .stand{bottom:30%}
+#stage #pop{pointer-events:none}
+#stage .reaction{bottom:11%}
+#game #stage.big-hit .actor{transition:none}
+#guideText,#guideSkip{padding-block:1px}
+#modal .opponents small{font-size:14px;color:#ffdc75}
+.modal.duo .bit-banner{width:100%;text-align:left}
+#bitHint{display:block;color:var(--mint);font-size:13px;line-height:1.4}
+#game #duoState:after{content:"  ?";color:#fff2bd}
+@media(min-width:851px){
+ #game>header{height:clamp(51px,6.5svh,70px)}
+ #game #stage{min-height:clamp(284px,calc(100svh - 556px),475px)}
+ #game #stage .actors{min-height:135px}
+ #game #stage .dialogue{min-height:clamp(118px,14svh,145px)}
+ #game aside section,#game aside .memory{padding-block:clamp(6px,1svh,13px)}
+ #game .air .meters{gap:9px}
+ #game .desk .hand .action{min-height:clamp(90px,11.5svh,127px)}
+ #game .desk .hand .action .glyph .pix{width:clamp(36px,5.4svh,60px);height:clamp(36px,5.4svh,60px)}
+ #game .desk .basicbtn{min-height:clamp(39px,5.7svh,55px)}
+ #game #condition{min-height:26px}
+ #game .desk .toolbar{min-height:39px}
+}
+@media(max-width:850px){
+ #game #desk .hand .action .glyph{padding-top:17px;min-height:41px}
+ #game #desk .hand .action .glyph .pix{width:clamp(24px,8vw,32px);height:clamp(24px,8vw,32px)}
+ #game #explain #cardTip{font-size:14px;line-height:1.23;padding-block:3px}
+ #game #explain[data-slot="2"] #cardTip{font-size:13px;padding-block:2px;padding-left:6px;padding-right:0}
+ #game #selection{min-height:52px;margin-bottom:10px}
+ #game #stage .actors .actor{height:64%;max-height:64%;bottom:32%}
+ #game #stage .actors .actor.right{bottom:32%}
+ #game #stage .actors .stand{bottom:31%}
+ #game #stage .reaction{bottom:10.5%;font-size:13px}
+ #game #stage .dialogue{width:94%}
+ #game #stage .bubble.current{line-height:1.34;max-width:98%;padding-block:4px}
+ #game #stage .bubble.previous{max-width:97%;-webkit-line-clamp:1;padding-block:3px}
+ #game #desk #coach{margin-bottom:6px}
+ #game #desk #guideText,#game #desk #guideSkip{min-height:34px}
+ #game #desk:has(#coach:not([hidden])) .cue{top:7px}
+ #game #desk:has(#coach:not([hidden])) #coach{padding-left:105px}
+ #game header{height:49px}
+ #game #stage .actors{min-height:104px}
+ #game main{gap:6px}
+ #game .stagetop{padding-block:5px}
+ #game #stage{min-height:clamp(195px,calc(100svh - 602px),348px)}
+ #game #stage .dialogue{min-height:93px}
+ #game #stage .actor img{object-fit:contain}
+ #game .duocard{padding-block:0}
+ #game #desk .toolbar{min-height:36px}
+ #game #desk .action{min-height:86px}
+}
+@media(max-height:750px) and (max-width:850px){
+ #game header{height:37px}
+ #game main{gap:4px}
+ #game #desk #guideText,#game #desk #guideSkip{min-height:29px}
+ #game #desk .cue,#game #desk:has(#coach:not([hidden])) .cue{min-height:28px;top:6px}
+ #game #desk:has(#coach:not([hidden])) #coach{padding-left:107px}
+ #game #desk .action{min-height:73px}
+ #game .hand .action .action-name{min-height:33px;font-size:13px;padding:1px}
+ #game #desk .hand .action .glyph .pix{width:23px;height:23px}
+ #game #stage{min-height:174px}
+ #game #stage .actors{min-height:85px}
+ #game #stage .dialogue{min-height:82px;gap:3px;padding-top:4px}
+ #game #stage .bubble.current{font-size:15px;line-height:1.28;padding:3px 7px;min-height:41px}
+ #game #stage .bubble.previous{line-height:1.22;font-size:12px}
+ #game #stage .reaction{font-size:12px;bottom:11%}
+ #game #selection{min-height:49px;margin-bottom:5px}
+ #game #desk .toolbar{min-height:33px}
+ #game #explain #cardTip{font-size:13px;line-height:1.17;padding-block:2px}
+ #game #desk #coach{margin-bottom:6px}
+ #game .stagetop{padding-block:3px}
+ #game #desk .basicbtn{min-height:36px}
+ #game #desk .basicbtn .pix{width:21px;height:21px}
+ #game #desk .basicbtn span{font-size:15px}
+ #game #desk .hand{padding-bottom:5px}
+ #game #desk .toolbar button{min-height:31px}
+ #game #desk #promptTag{font-size:12px}
+}
+@media(max-width:365px){#game #desk #guideText{font-size:12px}#game #desk #guideSkip{font-size:11px}#game #desk:has(#coach:not([hidden])) #promptTag .pix{display:none}#game #desk:has(#coach:not([hidden])) #coach{padding-left:89px}}
+
+#percentile:empty{display:none}
+/* Early plays remain selectable. Keep timing labels clear of the artwork. */
+#game #desk .action.early:enabled:not(.picked){filter:saturate(.55);opacity:.79}
+#game #desk .action.early:not(.picked) .tag{background:#362844;color:#fff6de}
+@media(max-width:850px){
+ #game #desk .action.early .affinity{display:none}
+ #game #desk .action.early .tag{padding:1px 2px;letter-spacing:0;right:50%;transform:translateX(50%)}
+}
+@media(min-width:851px){
+ #game #desk .action.early .tag{font-size:12px;padding-inline:4px;letter-spacing:0;right:5px}
+ #game #desk .action.early .glyph{margin-right:clamp(0px,calc(138px - 10vw),32px)}
+ #game #desk .action.early .glyph .pix{max-width:5vw;max-height:5vw}
+}
+@media(min-width:851px) and (max-width:1100px){
+ #game #desk .action.early .affinity{display:none}
+}

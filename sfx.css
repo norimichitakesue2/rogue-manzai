@@ -1,0 +1,5 @@
+/* 「ポコポコ」演出（judges.css の後に読み込む） */
+/* 自分の番になった瞬間、ボタン2つと札5枚を左から順にはずませて出す（もとの handRise の代わり） */
+#game #desk.pk-pop .basicbtn,#game #desk.pk-pop .action:not(.arrive,.mutate,.slotempty){animation:pkPop .42s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--pk,0s)}
+@keyframes pkPop{0%{scale:.35;opacity:0}55%{scale:1.13;opacity:1}78%{scale:.95}100%{scale:1;opacity:1}}
+@media (prefers-reduced-motion:reduce){#game #desk.pk-pop .basicbtn,#game #desk.pk-pop .action{animation:none}}

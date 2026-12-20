@@ -1,0 +1,110 @@
+img[src*="art/player"],.actors .actor::after{image-rendering:pixelated}
+.actors .actor[style*="--sheet"] img{visibility:hidden;animation:none}
+.actors .actor[style*="--sheet"]::after{
+ content:"";position:absolute;inset:0;background-image:var(--sheet);background-size:1200% 100%;background-repeat:no-repeat;
+ background-position:calc(var(--frame) * 100% / 11) 0;
+ animation:act-frame var(--cadence) steps(1,end) infinite;
+ filter:drop-shadow(0 2px 0 #270e3166);
+}
+@keyframes act-frame{50%{background-position:calc((var(--frame) + 1) * 100% / 11) 0}}
+.actors .actor[data-paused]::after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.actors .actor[style*="--sheet"]::after{animation:none}}
+#game #handHint.boosted{color:#ffe481;font-weight:700;gap:5px}
+
+
+/* Situational tags stay in the existing tag slot. */
+#game #desk .action[data-signal] .affinity{display:none}
+#game #desk .action[data-signal] .tag{
+ background:#173353;color:#88ffe2;box-shadow:inset 0 0 0 1px #66eddb76;
+ font-weight:800;padding:1px 4px;letter-spacing:0;line-height:1.22
+}
+#game #desk .action[data-signal=now] .tag{background:#832143;color:#fff1a0;box-shadow:inset 0 0 0 1px #ffc565}
+#game #desk .action[data-signal=fading] .tag{background:#552537;color:#ffe1a1;box-shadow:inset 0 0 0 1px #ffbd7d}
+#game #desk .action[data-signal=off] .tag{background:#2c243c;color:#f3e6fa;box-shadow:none}
+#game .scoring.blind .secret-note{white-space:nowrap}
+@media(max-width:850px){
+ #game #desk .action[data-signal] .tag{right:50%;transform:translateX(50%);font-size:clamp(10px,3vw,12px);top:2px}
+}
+.actors .aside-fx{
+ position:absolute;right:-6%;top:8%;z-index:3;font:900 clamp(16px,2.4vw,25px)/1 system-ui;color:#ffe669;
+ text-shadow:-2px 0 #321748,0 2px #321748,2px 0 #321748,0 -2px #321748;pointer-events:none;
+}
+.actors .actor:not(.right) .aside-fx{right:auto;left:-8%}
+.actors [data-beat=join] .aside-fx{color:#74ffe2}
+.actors [data-beat=wait] .aside-fx,.actors [data-beat=sleep] .aside-fx,#stage.fumble .aside-fx{color:#b4dfff}
+.actors .actor[data-beat=mic],.actors .actor[data-beat=bow]{animation:none}
+.actors .actor[data-beat=freeze][style*="--sheet"]::after,.actors .actor[data-beat=poker][style*="--sheet"]::after{animation:none}
+@media(prefers-reduced-motion:no-preference){
+ .actors .actor .aside-fx{animation:emote .26s steps(4) both}
+ .actors .actor[data-beat=join]{animation:joinIn .48s steps(6) both}
+ .actors .actor[data-beat=wait]{animation:takeTime .85s steps(6) both}
+ .actors .actor[data-beat=ask]{animation:listenIn .44s steps(6) both}
+ .actors .actor[data-beat=snap]{animation:punctuate .32s steps(5)}
+ .actors .actor[data-beat=recoil]{animation:stagger .36s steps(6)}
+ .actors .actor[data-beat=mic]{animation:leanIn .4s steps(5) both}
+ .actors .actor[data-beat=dance]{animation:twoStep .68s steps(4) infinite}
+ .actors .actor[data-beat=song]{animation:sway .84s steps(6) alternate infinite}
+ .actors .actor[data-beat=cry]{animation:sob .34s steps(3) infinite}
+}
+.actors .actor[data-paused],.actors .actor[data-paused] .aside-fx{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.actors .actor,.actors .actor .aside-fx{animation:none!important}}
+@keyframes emote{0%{opacity:0;transform:translateY(7px) scale(.6)}70%{opacity:1;transform:scale(1.22)}100%{transform:scale(1)}}
+@keyframes joinIn{30%{translate:-5% -6%}68%{translate:-11% 0}100%{translate:-8% 0;rotate:-5deg}}
+@keyframes takeTime{65%,100%{rotate:7deg}}
+@keyframes listenIn{to{rotate:-4deg}}
+@keyframes punctuate{25%{translate:-18% -2%;rotate:-9deg}65%{translate:-7% 0;rotate:-3deg}}
+@keyframes stagger{12%{translate:0}38%{translate:-14% -5%;rotate:-10deg}80%{translate:-3% 0}}
+@keyframes leanIn{to{translate:9%;rotate:6deg}}
+@keyframes twoStep{0%,100%{translate:-5%;rotate:-7deg}25%{translate:0 -7%}50%{translate:7%;rotate:8deg}75%{translate:0 -5%}}
+@keyframes sway{from{rotate:-5deg}to{translate:4% -4%;rotate:6deg}}
+@keyframes sob{50%{scale:1 .94}}
+
+
+/* Result ticket and share preview */
+#sharePeek{display:flex;align-items:center;justify-content:center;gap:15px;width:100%;padding:10px 14px;color:#fff4d9;background:linear-gradient(120deg,#48306a,#312048);border:2px solid #ffd365;border-radius:10px;box-shadow:0 3px #995033;margin:2px auto 15px;min-height:84px}
+#sharePeek img{width:57px;aspect-ratio:4/5;transform:rotate(-5deg);box-shadow:3px 3px 0 #180d27}
+#sharePeek span{text-align:left}
+#sharePeek b{display:block;color:#ffdf79;font-size:18px}
+#sharePeek small{display:block;font-size:13px;margin-top:4px}
+#sharePeek i{font:32px/1 sans-serif;color:#ffde78}
+.share-card{position:fixed;inset:0;margin:auto;width:min(95vw,860px);max-width:none;max-height:94dvh;border:3px solid #ffd466;border-radius:16px;color:#fff3d8;padding:18px;background:#221538;text-align:center;overflow:auto;overscroll-behavior:contain;box-shadow:0 5px #7e401e}
+.share-card::backdrop{background:#090417dc}
+.share-card h2{font-size:20px;padding:0 26px;margin:0 0 14px;color:#ffdf79}
+.share-card .share-close{position:absolute;right:5px;top:3px;padding:0;color:#fff;background:transparent;width:40px;height:40px;font-size:26px}
+.share-grid{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:18px}
+.share-art{height:auto;aspect-ratio:4/5;display:grid;place-items:center;background:#170e28;width:100%;margin:auto}
+.share-art img{width:100%;height:auto;user-select:auto;-webkit-touch-callout:default}
+.share-controls{display:grid;gap:10px;min-width:0}
+.share-card :is(button,a):not(.share-close){border:1px solid #9881b5;border-radius:7px;display:grid;place-items:center;background:#422e5b;color:#fff8e9;font-size:15px;line-height:1.35;padding:7px 3px;min-height:43px;text-decoration:none;font-weight:700}
+.share-card button:disabled{opacity:.55}
+.share-pager{display:grid;grid-template-columns:50px 1fr 50px;align-items:center}
+.share-card .share-pager button:not(.share-close){font:25px/1 sans-serif;padding:0}
+.share-tabs,.share-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.share-card .share-tabs button[aria-pressed=true]{border-color:#ffda62;color:#ffdf79;background:#573547;box-shadow:inset 0 0 0 1px #ffda62}
+.share-card .share-actions [data-send]{grid-column:1/-1;background:#ffdc64;border-color:#ffe594;color:#23132d}
+.share-card .share-actions [data-post]{grid-column:1/-1;background:#0d0914;border-color:#e1d4f1}
+.share-card .share-actions [data-post]:active{transform:translateY(2px);background:#332c42}
+.share-retry{grid-column:1/-1;display:grid;gap:7px;background:#171028;border:1px solid #927554;padding:10px;border-radius:8px;line-height:1.45}
+.share-retry small{font-size:13px;text-align:left}
+.share-card .share-actions .share-retry a{background:#ffdb66;border-color:#ffe69c;color:#21142f}
+.share-card [hidden]{display:none!important}
+.share-copy{user-select:text;-webkit-user-select:text;text-align:left;word-break:normal;line-break:strict;overflow-wrap:anywhere;white-space:pre-line;font-size:15px;line-height:1.46;border-radius:8px;padding:12px;background:#120c20;color:#fff5e6}
+.share-copy small{color:#8debd9;font-size:12px;display:block;margin-top:4px}
+.share-tip{font-size:13px;color:#dcd0ef;line-height:1.5;text-align:left}
+@media(max-width:680px){
+ .share-card{width:min(96vw,460px);padding:12px}
+ .share-card h2{font-size:17px;margin:1px 0 10px}
+ .share-grid{grid-template-columns:minmax(0,1fr);gap:9px}
+ .share-art{width:min(100%,32dvh)}
+ .share-controls{gap:7px}
+ .share-copy{order:2}
+ .share-tip{order:3}
+ .share-copy{font-size:14px;padding:9px;line-height:1.4}
+ .share-copy small{font-size:11px}
+ #sharePeek{gap:10px;padding:8px}
+ #sharePeek b{font-size:16px}
+ #sharePeek small{font-size:12px}
+}
+
+#welcome .genre.invited{font-size:clamp(11px,min(3.6vw,2.45cqh),25px);letter-spacing:.01em;color:#ffe681}
+#welcome .genre.invited:before,#welcome .genre.invited:after{display:none}

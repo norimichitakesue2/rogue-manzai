@@ -1,0 +1,167 @@
+/* Live show. The venue colors also mark the HUD and action tray. */
+.festival{--trim:#ffcc62;--shade-hall:#442151;--hall-low:#211434;--accent:#ff6993;--stage-art:url(art/stage.webp)}
+.festival[data-hall="0"]{--trim:#83eafa;--shade-hall:#173653;--hall-low:#14172f;--accent:#ff74ae}
+.festival[data-hall="2"]{--trim:#ffda69;--shade-hall:#6b1c34;--hall-low:#2e1127;--accent:#ff8568}
+.festival .playing #theatre{background:radial-gradient(ellipse at 50% 14%,var(--shade-hall),transparent 78%),#110d25}
+.festival .playing #theatre:after{content:'';position:absolute;inset:0;background:radial-gradient(#ffeacc13 1px,transparent 1.5px) 0 0/8px 8px}
+.festival #game>header{height:clamp(46px,6.7svh,67px)}
+.festival .route{gap:7px}
+.festival .route span{font-weight:bold;background:#120d2b88;padding:5px 16px;border-radius:5px}
+.festival .route span:before{display:none}
+.festival .route .active{color:#221633;background:var(--trim);box-shadow:0 3px #100919}
+.festival .route .active:before{content:'★';display:inline;width:auto;height:auto;background:none}
+.festival #game .quiet{background:linear-gradient(#443561,#261c40);border-color:#a78bc8}
+.festival .tools button:active,.festival .venue-switch button:active{translate:0 2px}
+.festival #game .board,.festival #game aside,.festival #game #desk{border-radius:12px;box-shadow:0 3px #070416,0 6px 14px #08051c45}
+.festival #game .board{position:relative;border:2px solid var(--trim);background:var(--hall-low)}
+.festival #game #stage,.festival .rep-main .rep-stage{background-image:var(--stage-art)}
+.festival #game #stage:before{background:linear-gradient(180deg,#10072629,transparent 58%)}
+.festival #game #stage.hot:before{background:linear-gradient(0deg,#ffbf2938,transparent)}
+.festival[data-hall="2"] #game #stage:not(.walking-in):before{background:radial-gradient(ellipse 48% 80% at 50% 53%,#26001e57,transparent),linear-gradient(#2b042541,transparent)}
+.festival #game .stagetop{position:relative;overflow:hidden;isolation:isolate;min-height:60px;padding:6px 12px 13px 16px;gap:13px;background:linear-gradient(112deg,var(--shade-hall) 0%,var(--hall-low) 76%)}
+.festival #game .stagetop:before{position:absolute;content:'';inset:0;z-index:-1;background:repeating-linear-gradient(-48deg,#fff0 0 12px,#fff1 12px 15px);opacity:.38}
+.festival #game #topic{font-family:"Yose Maru",sans-serif;font-size:20px;color:#fff8dc;text-shadow:0 2px #160d24}
+.festival #game #scene{padding:2px 9px;border:1px solid #ffffff30;background:#0d08295e;color:#f1e6ff;border-radius:4px;font-size:13px}
+.festival #game .turn{height:37px;min-width:154px;justify-content:center;gap:8px;border-radius:5px;border:2px solid #fff2a0;color:#28112c;box-shadow:0 3px #b04c1a,0 4px 0 2px #110719;background:linear-gradient(#fff4a7 0 8%,#ffe26c 9% 48%,#ffc64c 49% 100%);overflow:hidden}
+.festival #game .turn strong{font-weight:900;font-size:16px;letter-spacing:.04em}
+.festival #game .turn b{min-width:1ch;font:bold 32px/1 Impact,'Arial Black',sans-serif;color:#481329;text-align:center;font-variant-numeric:tabular-nums}
+.festival #game .turn em{font:800 17px/1 Arial,sans-serif;color:#743020;padding-top:6px}
+.festival #game .turn.last-turn{background:linear-gradient(#f94860,#bb0e3d);border-color:#ffef83;color:#fffbea;box-shadow:0 3px #731935,0 0 13px #ff705a75}
+.festival #game .turn.last-turn :is(b,em){color:#fff89f}
+.festival #game .turn.no-count :is(b,em){display:none}
+.festival #game .turn.no-count strong:before,.festival #game .turn.no-count strong:after{content:'✦';padding-inline:8px;color:#a44a24}
+.footlights{display:flex;gap:4px;position:absolute;inset:auto 0 0;height:8px;background:#10081e;padding:1px 3px 2px}
+.footlights i{flex:1;background:#4d405f;transform:skew(-16deg);border-radius:1px}
+.footlights .lit{background:var(--trim)}
+.footlights .now{background:#fff;box-shadow:0 0 8px #fff,0 0 12px var(--trim);animation:bulbPulse .86s ease-in-out infinite alternate}
+@keyframes bulbPulse{to{background:var(--trim);box-shadow:0 0 4px var(--trim)}}
+.festival .rolling .turn{animation:ticketPop .5s cubic-bezier(.2,.8,.26,1.25)}
+.festival .rolling .turn b{animation:flipCount .37s ease-out both}
+@keyframes ticketPop{0%{transform:scale(.91) rotate(4deg)}53%{transform:scale(1.06) rotate(-2deg)}}
+@keyframes flipCount{from{transform:translateY(105%)}70%{transform:translateY(-8%)}}
+.turn-jump{display:none;position:absolute;bottom:0;left:0;width:100%;height:39px;isolation:isolate;z-index:9;pointer-events:none;color:#30132b;font:700 21px/1 "Yose Maru",sans-serif;letter-spacing:.08em;align-items:center;justify-content:center;gap:18px;background:linear-gradient(100deg,var(--accent) 0 12%,#ffbf36 12% 16%,#ffe073 16% 84%,#ffbf36 84% 88%,var(--accent) 88%);border-block:2px solid #fff4ba}
+.turn-jump:before,.turn-jump:after{content:'◆';color:#b72b41;font-size:.6em}
+.turn-jump.jumping{display:flex;animation:jumpCue .90s ease-in-out both}
+@keyframes jumpCue{0%{transform:translateX(-100%)}21%{transform:translateX(0)}74%{transform:translateX(0)}100%{transform:translateX(100%)}}
+.festival #game #feedback{background:linear-gradient(90deg,var(--shade-hall),var(--hall-low) 35% 65%,var(--shade-hall));border-top:1px solid #fff2;font-weight:600}
+.festival #game aside{background:linear-gradient(148deg,var(--hall-low),#221b42 65%);border-color:#8f76af}
+.festival #game .scoring{background:radial-gradient(circle,#fff1 1px,transparent 1.4px) 0 0/6px 6px,linear-gradient(115deg,var(--shade-hall),var(--hall-low))}
+.festival #game .scorehead{color:#fff1bd;font-weight:800}
+.festival #game .scorehead:before{content:'★';color:#ffde64;margin-right:5px}
+.festival #game .points b{color:#ffdb5b;text-shadow:0 3px #93344a,0 4px #0e0a22}
+.festival .air h3{color:var(--trim)}
+.festival #game #desk[data-state="ready"]{border-color:#7dffe2;background:linear-gradient(130deg,#162c41,#262247 45%,#321e45);box-shadow:inset 0 2px #9dffe62b,0 3px #061022,0 0 14px #50f5df38}
+.festival #game #desk[data-state="ready"] #promptTag{background:#8bffdf;color:#162634;box-shadow:0 2px #258e97;border:1px solid #c3fff1}
+.festival #game #desk .action .action-name{font-family:"Yose Maru",sans-serif;letter-spacing:.025em}
+.festival #game #desk .basicbtn span{font-family:"Yose Maru",sans-serif;letter-spacing:.04em}
+.festival #game #desk .action:enabled:hover .glyph{transform:scale(1.07) rotate(-4deg)}
+.festival #game #desk .action .glyph{transition:transform .14s}
+.festival #game #desk .basicbtn:not(:disabled):hover{filter:brightness(1.09)}
+.festival #game .toolbar button{color:#e3dafa}
+.festival #game .action:focus-visible,.festival .venue-switch :focus-visible{outline:3px solid white;outline-offset:2px}
+.festival #game .venue-switch{display:flex;align-items:center;justify-content:center;gap:7px;margin:0 0 10px}
+.venue-switch small{font-weight:bold;color:#e4cffa;margin-right:6px;font-size:14px}
+.venue-switch button,.venue-switch a{background:linear-gradient(#423764,#271a41);color:white;border:1px solid #8a78b0;display:grid;place-items:center;min-width:82px;min-height:36px;border-radius:6px;font-size:15px;font-weight:700;box-shadow:0 3px #100922}
+.venue-switch button[aria-pressed=true]{background:var(--trim);color:#1e1124;border-color:#fff6d4}
+.venue-switch .run-again{min-width:38px;font:700 23px/1 Arial,sans-serif}
+.venue-switch a{text-decoration:none;color:#ffe3a5}
+.stage-demo #game .route,.stage-demo #game .scoring>.track{display:none}
+.stage-demo #game .scoring .points{margin-bottom:0}
+.stage-demo #game>header{height:52px}
+.festival #stage.walking-in{cursor:pointer}
+.festival #stage.walking-in :is(.actor,.dialogue,.reaction,.crowd,#pop){visibility:hidden}
+.entrance{position:absolute;inset:0;z-index:3;pointer-events:none}
+.walk-actor{position:absolute;transform-origin:50% 96%;filter:drop-shadow(0 2px 2px #170919b3);will-change:transform}
+.walk-actor:after{content:'';position:absolute;z-index:-1;width:59%;height:8%;bottom:0;left:22%;background:#24071f99;border-radius:50%}
+.walk-actor i{position:absolute;inset:0;background:var(--sheet) 0 0 / 1200% 100% no-repeat;image-rendering:pixelated}
+.walk-actor i:first-child{clip-path:inset(0 0 21% 0)}
+.walk-actor i:nth-child(2){clip-path:inset(78% 50% 0 0)}
+.walk-actor i:last-child{clip-path:inset(78% 0 0 50%)}
+@media(max-width:850px){
+ .festival #game #stage{min-height:clamp(221px,calc(100svh - 584px),358px)}
+ .stage-demo #game #stage{min-height:clamp(210px,calc(100svh - 613px),336px)}
+ .festival #game .stagetop{min-height:48px;padding:5px 8px 12px 9px;gap:7px}
+ .festival #game #topic{font-size:clamp(13px,3.7vw,17px);letter-spacing:0}
+ .festival #game #scene{font-size:12px;padding:2px 4px}
+ .festival #game .turn{height:29px;min-width:104px;gap:4px}
+ .festival #game .turn strong{font-size:12px}
+ .festival #game .turn b{font-size:24px}
+ .festival #game .turn em{font-size:13px;padding-top:3px}
+ .festival #game .turn.no-count strong{font-size:14px}
+ .festival #game .venue-switch{gap:5px;margin:1px 0 8px}
+ .venue-switch small{display:none}
+ .venue-switch button,.venue-switch a{font-size:13px;min-width:0;flex:1;min-height:34px}
+ .venue-switch .run-again{flex:none;min-width:35px}
+ .turn-jump{height:32px;font-size:17px}
+ .stage-demo #game>header{height:44px}
+ .festival #game .scorehead:before{display:none}
+ .festival .footlights{height:7px}
+}
+@media(max-width:365px){.festival #game .stagetop #scene{display:none}}
+@media(min-width:851px){
+ .stage-demo #game .venue-switch{position:absolute;top:0;left:50%;transform:translateX(-50%);height:52px}
+ .stage-demo #game .venue-switch button,.stage-demo #game .venue-switch a{min-width:65px}
+ .stage-demo #game .venue-switch .run-again{min-width:35px}
+}
+@media(min-width:851px) and (max-width:1070px){.venue-switch small{display:none}.stage-demo #game .venue-switch{left:44%}}
+@media(prefers-reduced-motion:reduce){.festival .footlights .now,.festival .rolling .turn,.festival .rolling .turn b,.festival .turn-jump.jumping{animation:none}.turn-jump{display:none!important}}
+
+/* Preserve the full card hit area on shorter phones, including when the tip opens. */
+@media(max-height:750px) and (max-width:850px){
+ .festival #game>header{height:37px}
+ .festival #game .venue-switch{margin:2px 0 5px;gap:4px}
+ .festival #game .stagetop{min-height:44px;padding-block:3px 10px}
+ .festival #game #stage{min-height:clamp(174px,calc(100svh - 544px),198px)}
+ .stage-demo #game #stage{min-height:174px}
+ .festival #game #desk #selection{margin-bottom:4px}
+ .festival #game #desk:has(#selection:not([hidden])) .basicbar{margin-bottom:4px}
+}
+
+/* Live audience. Use the stage width for face size, even in a narrow replay. */
+.festival .audience-faces{position:absolute;z-index:5;inset:0;pointer-events:none;container-type:inline-size;overflow:hidden}
+.festival #repStage .audience-faces{bottom:39px}
+.festival #repStage:has(.audience-faces) .reaction{font-size:clamp(12px,2vw,16px);letter-spacing:0}
+.festival #stage:has(.audience-faces) #crowd i:after{display:none}
+.festival #stage.walking-in .audience-faces{visibility:hidden}
+.festival .audience-faces span{
+ --size:clamp(20px,7cqw,40px);position:absolute;width:var(--size);aspect-ratio:1;
+ bottom:calc(3% + var(--size) * var(--row) * .16);translate:-50% 0;
+ transform-origin:50% 95%;filter:drop-shadow(0 2px 0 #150d29a6);
+ animation:seat-rise .27s cubic-bezier(.19,.82,.25,1.38) calc(var(--order)*.065s) backwards
+}
+.audience-faces span svg{display:block;width:100%;height:100%}
+.festival .audience-faces .howl svg,.festival .audience-faces .grin svg,.festival .audience-faces .smile svg{animation:seat-laugh .33s ease-in-out calc(var(--order)*.065s + .24s) 2}
+.festival .audience-faces .howl svg{animation-duration:.26s;animation-iteration-count:4}
+.festival .audience-faces .cold{animation:seat-sink .62s ease-out calc(var(--order)*.15s) backwards}
+.festival .audience-faces .still{animation:seat-listen .32s ease-out calc(var(--order)*.11s) backwards}
+.festival .audience-faces .howl:after{content:"";width:10%;height:14%;background:#fff9b2;position:absolute;top:-13%;left:47%;box-shadow:0 -3px #fff381,0 3px #fff381,-3px 0 #fff381,3px 0 #fff381;animation:seat-star .52s ease-in-out calc(var(--order)*.065s + .2s) 2 both}
+@keyframes seat-rise{from{transform:translateY(125%) scale(.55);opacity:0}to{transform:none;opacity:1}}
+@keyframes seat-laugh{0%,100%{transform:none}50%{transform:translateY(-23%) rotate(calc(9deg * var(--lean)))}}
+@keyframes seat-sink{0%{opacity:0;transform:translateY(-22%)}48%{opacity:1;transform:translateY(-22%)}to{transform:none}}
+@keyframes seat-listen{from{opacity:0;transform:translateY(35%)}}
+@keyframes seat-star{0%,100%{opacity:0;transform:scale(.3)}42%{opacity:1;transform:translateY(-150%) scale(1.1)}}
+.festival .stage:has(.audience-faces:is(.cold,.bored,.listening,.expect)) .reaction{animation:none;color:#fff6dc}
+.festival .stage:has(.audience-faces.cold) .reaction{color:#b4e5ff}
+.festival .audience-faces.held span,.festival .audience-faces.held svg,.festival .audience-faces.held span:after{animation:none}
+@media(prefers-reduced-motion:reduce){
+ .festival .audience-faces span,.festival .audience-faces span svg,.festival .audience-faces .howl:after{animation:none!important}
+}
+
+
+.festival #game.seats-demo{max-width:800px}
+.festival #game.seats-demo :is(.turn,.tools,.footlights,#memoryStrip,#desk,aside){display:none}
+.festival #game.seats-demo main{display:flex;flex-direction:column;gap:14px}
+.festival #game.seats-demo .stagetop{min-height:42px;justify-content:space-between;padding-block:8px}
+.festival #game.seats-demo #stage{min-height:clamp(232px,47svh,430px)}
+.festival #game.seats-demo .venue-switch{position:static;transform:none;margin:0 0 8px;height:auto}
+.seats-demo header{justify-content:center}
+.seats-demo .seats-controls{display:grid;gap:17px;text-align:center}
+.seats-controls>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1vw,12px)}
+.seats-controls button{display:grid;justify-items:center;gap:6px;padding:10px 0 7px;border:2px solid #8267ac;border-radius:8px;background:linear-gradient(#403360,#281c43);box-shadow:0 4px #120b23;font:700 clamp(12px,3.4vw,17px)/1.25 'Yose Maru',sans-serif;color:white}
+.seats-controls .rhythm-samples{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seats-controls .rhythm-samples button{min-height:40px;align-content:center;padding:6px 0;font-size:14px}
+.seats-controls button svg{width:clamp(27px,6vw,36px)}
+.seats-controls button[aria-pressed=true]{background:linear-gradient(#fff29e,#ffbe47);color:#331127;border-color:#ffea89;box-shadow:0 4px #a54128}
+.seats-controls button:active{translate:0 3px}
+.seats-controls .primary{justify-self:center;text-decoration:none;max-width:320px;display:block}
+@media(max-width:850px){.festival #game.seats-demo #stage{min-height:clamp(223px,37svh,325px)}}

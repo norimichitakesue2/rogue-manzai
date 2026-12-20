@@ -1,0 +1,266 @@
+/* Keep the stage fixed when opening the hints. */
+[hidden]{display:none!important}
+.rank-note{font-size:13px;color:#e7d8fb;margin:12px 0 -5px}
+.rank-note span{color:#8ff6dd;white-space:nowrap}
+.performer>.row small{font-size:12px;margin-right:auto;color:#fde8a3}
+.performer .style-name,.xp-number,.run-back>div,.get-talent,#cardTip b{display:flex;align-items:center;gap:5px}
+.performer .style-name .pix{width:22px;height:22px}
+.duo.dealing .performer.reveal{animation:debut .51s ease-out both}
+.duo.dealing .performer.right.reveal{animation-delay:.21s}
+@keyframes debut{0%{opacity:0;transform:perspective(700px) rotateY(85deg) translateY(-10px)}78%{opacity:1;transform:perspective(700px) rotateY(-6deg)}100%{transform:none}}
+.desk.intro :is(.basicbar,.toolbar,.hand){display:none!important}
+.desk.intro{background:linear-gradient(150deg,#2e214c,#191432);border-color:#664886}
+.desk.intro .cue{margin-bottom:0}
+#prelude{display:grid;text-align:center;align-content:center;gap:9px;padding:18px 10px 26px;min-height:clamp(110px,19svh,195px)}
+#prelude span{font-size:22px;letter-spacing:.15em;color:#ffdc76;font-weight:700}
+#prelude small{font-size:14px}
+#openingDots{display:flex;justify-content:center;gap:5px}
+#openingDots i{width:17px;height:6px;background:#7460a2;border-radius:2px}
+#openingDots i.current{background:#ffda4b;animation:dotPulse .72s alternate infinite}
+@keyframes dotPulse{to{opacity:.3}}
+#desk[data-state=cut]{border-color:#8066a4;box-shadow:inset 0 0 12px #d599ff25,0 3px #080519;background:#251f3a}
+#desk[data-state=cut] #promptTag{background:#3c305a;color:#f0d8ff;border:1px solid #b194d3;box-shadow:none;font-size:14px;animation:none}
+#desk[data-state=cut] #promptTag .pix{display:none}
+#desk[data-state=cut] .action{filter:saturate(.82)}
+#desk[data-state=cut] .action:after{animation:none}
+#desk[data-state=ready] .cue{animation:turnSlide .27s both cubic-bezier(.18,.87,.33,1.23)}
+#desk[data-state=ready] .basicbtn,#desk[data-state=ready] .action:not(.arrive,.mutate,.bit-ready){animation:handRise .32s ease-out both}
+#desk[data-state=ready] #promptTag{font-weight:800;white-space:nowrap}
+@keyframes turnSlide{from{transform:translateY(14px);opacity:.15}}
+@keyframes handRise{0%{scale:.93;translate:0 5px}61%{scale:1.02;translate:0 -2px}100%{scale:1;translate:0 0}}
+#desk .suggest{outline:3px solid #ffe360;outline-offset:0;box-shadow:0 0 12px #ffeb5899,0 5px #80431d;z-index:2}
+#desk .suggest .tag{background:#b11c44;color:#fff}
+#desk .suggest .glyph,#desk .suggest>.pix{animation:hintHop .85s ease-in-out infinite alternate}
+@keyframes hintHop{to{translate:0 -3px;filter:drop-shadow(0 2px 4px white)}}
+#desk .picked{outline:3px solid #87ffe3;outline-offset:0;filter:brightness(1.1);box-shadow:0 0 13px #87ffe350}
+#coach,#explain{display:flex;align-items:center;gap:10px;border-radius:6px}
+#coach{background:#4d3457;border:1px solid #cd9050;margin:1px 0 10px;padding:1px 7px}
+#guideText{color:#fff2b0;font-size:16px;font-weight:700;flex:1;text-align:left;min-height:38px}
+#guideText:before{content:'★ ';color:#ffdc50}
+#guideSkip{color:#f4dcf7;font-size:13px;text-decoration:underline;text-underline-offset:3px;min-height:36px;white-space:nowrap;padding:0 5px}
+#explain{padding:5px 8px 5px 0;margin:1px 0 10px;background:#16112e;border:1px solid #85dbd6}
+#dismissTip{font-size:24px;min-width:39px;min-height:43px;color:#ded6ef}
+#cardTip{flex:1;line-height:1.35}
+#cardTip b{color:#ffdd74;font-size:16px;gap:2px}
+#cardTip b em{color:var(--mint);font-size:13px;font-style:normal}
+#cardTip span{font-size:14px;color:#fff6dc}
+#doPlay{min-width:85px;padding:9px 10px;font-size:16px;white-space:nowrap;color:#241127;background:linear-gradient(#fff59a,#ffbf37);border-radius:5px;font-weight:800;min-height:42px;box-shadow:0 3px #b25324}
+#howCards[aria-pressed=true]{color:#87f4e1}
+#desk:has(#explain:not([hidden])) .cue{display:none}
+#desk:has(#coach:not([hidden])) .cue #prompt{display:none}
+#desk:has(#coach:not([hidden])) .cue{position:absolute;width:auto;top:8px;left:18px;z-index:2}
+#desk:has(#coach:not([hidden])) #coach{padding-left:166px}
+#desk .affinity{position:absolute;top:6px;left:37px;display:grid;place-items:center;width:21px;height:21px;background:#2c1b4d;border-radius:4px}
+.affinity .pix{width:18px;height:18px}
+.secret-note{display:none}
+.scoring.blind .secret-note{display:block;font-size:13px;color:#ffe798}
+.target label em{color:#eedda6;font:12px ui-monospace,monospace}
+.target .track:before{content:"";position:absolute;top:0;bottom:0;left:var(--target);width:3px;z-index:1;background:#fff7cf;box-shadow:0 0 0 1px #221235}
+.meter.at-goal label em{color:var(--mint);font-weight:bold}
+.meter.at-goal .track{box-shadow:0 0 0 1px var(--mint)}
+.big-time #airLabel{color:var(--gold)}
+#memoryStrip{display:none}
+#stage .bubble.previous{opacity:.72;animation:oldLine .28s both ease-out;line-height:1.25}
+@keyframes oldLine{from{transform:translateY(7px);opacity:.97}to{transform:translateY(-1px);opacity:.72}}
+#crowd{display:flex;align-items:end;position:absolute;bottom:0;left:-2%;width:104%;height:12%;pointer-events:none;transition:filter .25s;opacity:.96}
+#crowd i{position:relative;flex:1;height:48%;min-width:0;background:#0c0921;border-radius:55% 55% 0 0;transform-origin:bottom;scale:1 var(--size);box-shadow:0 -2px #55345c}
+#crowd i:before{content:'';position:absolute;bottom:51%;left:24%;width:52%;height:102%;border-radius:50%;background:#0c0921;box-shadow:0 -2px #653363}
+#crowd[data-mood=cold]{filter:brightness(.45)}
+#stage:has(#crowd[data-mood=cold]){box-shadow:inset 0 -42px 32px #0a072db5}
+#crowd:is([data-mood=laugh],[data-mood=roar]) i{animation:giggle .38s var(--delay) ease-in-out alternate infinite}
+#crowd[data-mood=roar] i{animation-duration:.19s;box-shadow:0 -2px #ffbd64}
+#crowd[data-mood=roar] i:before{box-shadow:0 -2px #ffa94e}
+@keyframes giggle{to{transform:translateY(-21%) rotate(calc(var(--tilt)*6deg))}}
+#crowd[data-mood=expect] i{transform:skewX(calc(var(--tilt)*9deg)) scaleY(1.13)}
+#crowd:is([data-mood=expect],[data-mood=lost],[data-mood=puzzled],[data-mood=roar]) i:nth-child(4n+1):after{content:'？';position:absolute;left:20%;bottom:138%;font:bold 19px/1 sans-serif;letter-spacing:0;color:#b7b9ff;text-shadow:2px 2px 0 #180c28;animation:floatMood .88s var(--delay) alternate ease-in-out infinite}
+#crowd[data-mood=expect] i:nth-child(4n+1):after{content:'…!';color:#b5ffef}
+#crowd[data-mood=roar] i:nth-child(4n+1):after{content:'!!';color:#ffda56}
+@keyframes floatMood{to{translate:0 -5px}}
+#stage .reaction{z-index:2;bottom:1.6%;text-shadow:0 2px #100a26,1px 0 #100a26,-1px 0 #100a26}
+#stage.fumble .actor.right{rotate:7deg;filter:saturate(.55)}
+
+#stage.big-hit{animation:stageKick .3s linear}
+@keyframes stageKick{20%{translate:-3px 2px}40%{translate:3px -3px}60%{translate:-2px 1px}80%{translate:1px 0}}
+.flying-score{z-index:14;position:fixed;pointer-events:none;font:bold 36px/1 ui-monospace,monospace;color:#ffe355;text-shadow:0 3px #731435,2px 0 #310d24,-2px 0 #310d24}
+#stage.big-hit #pop{display:none}
+/* Encore */
+.modal .run-back .primary{font-size:19px;min-height:50px;margin:0 0 10px}
+.run-back{text-align:center;margin-bottom:12px}
+.run-back small{display:block;font-size:13px}
+.run-back>div{gap:9px;margin-top:8px}
+.run-back button.quiet{min-height:38px;flex:1;font-size:14px;padding:6px}
+.modal.result:not(.passed) .verdict-photo h2{color:#ffb4a4;font-size:clamp(19px,4.6vw,25px)}
+.two-xp{margin-top:12px;background:#201832;border:1px solid #8975a8;padding:8px 12px 12px;border-radius:8px}
+.two-xp header{height:auto;gap:6px;margin-bottom:7px;justify-content:space-between}
+.two-xp header b{font-size:15px;color:#ffde8b}
+#castProgress{color:#abf4ff;font-size:14px;min-height:34px;text-decoration:underline;text-underline-offset:4px}
+.xp-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.xp-number{justify-content:space-between;font-size:13px;white-space:nowrap}
+.xp-number b{color:var(--mint)}.xp-number small{font-size:12px}
+.two-xp .xp-meter{height:11px}
+.two-xp .xp-meter i{animation:fillXP .77s .06s both ease-out}
+.level-up,.level-flash{animation:levelPop .4s .8s both;color:var(--gold)!important}
+.level-flash{display:block;font:bold 14px/1.4 monospace;text-align:center;letter-spacing:.06em;margin:3px 0}
+.get-talent{width:100%;gap:4px;font-size:14px;font-weight:700;min-height:38px;padding:5px 7px;border:1px solid var(--player);background:#35274a;box-shadow:inset 0 2px #fff1,0 2px #0b0820;border-radius:5px;animation:levelPop .39s 1.12s both}
+.get-talent small{color:var(--player);font-size:12px;white-space:nowrap}
+.get-talent i{font:700 12px/17px sans-serif;text-align:center;margin-left:auto;flex:none;width:17px;height:17px;color:#2e1f45;background:var(--player);border-radius:50%}
+.get-talent+.get-talent{margin-top:6px;animation-delay:1.3s}
+.settled *,.two-xp.settled .xp-meter i,.settled button.get-talent{animation:none}
+.modal.lesson{--w:400px;text-align:center;border-color:#ffc957}.lesson h2{color:var(--gold)}
+.modal.result .best{padding:14px 12px;border-color:#b68447}.modal.result .best span{font-size:16px}
+@media(max-width:850px){
+ .desk.intro .cue{margin:4px 0}
+ .desk.intro #prelude{min-height:155px}
+ .scoring.blind .secret-note{font-size:12px;line-height:1.2;max-width:8em}
+ .scoring.blind .scorehead{display:none}
+ .meter label .target,.target label em{font-size:11px}
+ .target label>span{white-space:nowrap}
+ #game .meters{gap:7px}
+ #memoryStrip{display:flex;align-items:center;min-height:29px;gap:9px;padding:3px 8px;border-block:1px solid #4a425f;background:#211938;font-size:12px}
+ #memoryStrip b{white-space:nowrap;color:#9df6dd}
+ #memoryStrip>div{display:flex;overflow:auto;scrollbar-width:none;gap:5px}
+ #memoryStrip span{border-radius:4px;padding:1px 6px;white-space:nowrap;color:#f1e7fc;background:#453561}
+ #memoryStrip small{font-size:12px}
+ #stage{min-height:clamp(232px,calc(100svh - 525px),388px)}
+ #stage .dialogue{min-height:121px}
+ #stage .actors{min-height:112px}
+ #desk .action .tag{display:block;top:1px;right:2px;transform:none;white-space:nowrap;font-size:12px;letter-spacing:0;line-height:1.25;padding:1px 3px}
+ #desk .action .glyph{padding-top:14px}
+ #desk .action .glyph .pix{width:clamp(27px,8vw,44px);height:clamp(27px,8vw,44px)}
+ #desk .affinity{left:2px;top:2px;width:15px;height:15px}
+ #desk .affinity .pix{width:14px;height:14px}
+ #desk .action:is(.suggest,.special,.carry,.boost,.arrive,.mutate) .affinity{display:none}
+ #desk .action>small{display:none}
+ #desk:has(#coach:not([hidden])) .cue{left:11px;top:6px}
+ #desk:has(#coach:not([hidden])) #coach{padding-left:115px}
+ #coach,#explain{gap:5px;margin-bottom:8px}
+ #guideText{font-size:14px;line-height:1.35;min-height:39px}
+ #guideSkip{font-size:12px;padding:0 1px}
+ #dismissTip{min-width:29px;font-size:22px}
+ #cardTip b{font-size:14px}#cardTip span{font-size:13px;display:block}
+ #doPlay{min-width:60px;font-size:14px;padding:5px 7px}
+ #desk .toolbar{gap:4px}
+ #desk .toolbar button{padding-inline:5px;font-size:13px;white-space:nowrap}
+}
+@media(max-width:615px){
+ .modal.duo .performer img{height:clamp(73px,12svh,114px)}
+ .duo-grid .performer .row{gap:4px;font-size:12px}
+ .performer .row .rank-chip{height:22px;width:22px;min-width:22px;line-height:22px;font-size:14px}
+ .rank-note{font-size:12px;margin:10px 0 -3px}
+ .performer .style-name .pix{width:17px;height:17px}
+ #game aside{grid-template-columns:minmax(85px,25%) 1fr}
+ #game .air{padding-inline:6px}#game .scoring{padding-inline:7px}
+ #game .meters{gap:7px}
+ #game .meter:first-child{flex:.69}
+ #game .meter label{font-size:12px}
+ #game #promptTag{font-size:13px;gap:3px}
+ #desk:has(#coach:not([hidden])) #coach{padding-left:102px}
+ #guideText{font-size:13px}
+ #game #promptTag .pix{width:17px;height:17px}
+ .two-xp{padding:6px 8px 10px}
+ .xp-cards{gap:9px}
+ .get-talent{font-size:13px;gap:3px;padding:4px}
+}
+@media(max-width:380px){
+ .duo-grid .performer .row small{display:none}
+ #game .meter label{font-size:11px}
+ #game .meter label>span{font-size:11px}
+ #desk .toolbar button{font-size:12px;padding-inline:4px}
+ #desk .action .tag{font-size:11px}
+ #desk .action .glyph .pix{width:26px;height:26px}
+ #desk .action .action-name{font-size:13px}
+ .xp-number{flex-wrap:wrap;gap:1px}
+}
+@media(max-width:850px) and (max-height:740px){
+ #stage .dialogue{min-height:100px;padding-top:6px}
+ #stage .actors{min-height:101px}
+ #stage{min-height:208px}
+ #desk .action{min-height:86px}
+ #coach,#explain{margin-bottom:7px}
+ #game .duocard{padding-block:1px}
+ .modal.duo .performer img{height:clamp(62px,10svh,87px)}
+ .duo-grid .performer .detail{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){#game *,#game *:after,.modal *{transition:none!important;animation:none!important}}
+
+#desk .suggest:not(.picked){border-color:#fffddc;outline:3px solid #ffdb39;box-shadow:0 0 0 5px #ac5420,0 0 16px #ffd72f90}
+#desk .suggest:not(.picked) .action-name{background:#9e213e;color:#fff}
+#desk .picked .tag{background:#214969;color:#9cffe0}
+#desk .suggest.basicbtn{background:linear-gradient(#feffcf,#84ffdf)}
+#desk .suggest.basicbtn .pix{animation:hintHop .62s infinite alternate ease-in-out}
+#desk .suggest.basicbtn span:before{content:'★ ';color:#ae3a20}
+#game .secret-note{max-width:unset}
+#game #guideText:before{content:none}
+#desk:has(#coach:not([hidden])) .cue{top:9px}
+#desk:has(#coach:not([hidden])) #coach{padding-left:153px}
+#game .action .affinity{pointer-events:none}
+#game .meter.target label{white-space:nowrap}
+#game .meter.target label span{display:inline-flex;align-items:baseline}
+#game .meter.target label span:only-child{margin-left:2px}
+#game #crowd i:nth-child(4n+1):after{left:32%}
+#game #crowd i:first-child:after{left:45%}
+#game #crowd i:last-child:after{left:0}
+@media(max-width:850px){
+ #desk:has(#coach:not([hidden])) .cue{top:10px;left:10px}
+ #desk:has(#coach:not([hidden])) #coach{padding-left:113px}
+ .get-talent{align-items:center;flex-wrap:wrap;line-height:1.35}
+ .get-talent small{width:100%;text-align:left;line-height:1.1}
+ .two-xp .xp-number{font-size:12px;line-height:1.35;flex-wrap:wrap;gap:3px}
+ #game .scorehead{white-space:nowrap}
+ #game #stage{min-height:clamp(215px,calc(100svh - 555px),380px)}
+ #game #stage .bubble.previous{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ #game #stage .dialogue{padding-top:6px;gap:5px}
+ #game .feedback{font-size:13px;min-height:29px;padding:5px}
+ #desk .action:not(.suggest,.picked,.special):has(.affinity) .tag{font-size:11px;padding:1px 2px}
+ #guideSkip{padding:0 2px}
+ #explain{padding:4px 6px 4px 1px}
+}
+@media(max-width:615px){
+ #game #promptTag{gap:3px}
+ #desk:has(#coach:not([hidden])) #coach{padding-left:109px}
+ #game #guideText{font-size:13px;line-height:1.32}
+ #game aside{grid-template-columns:97px 1fr}
+ #game .scoring{padding-inline:6px}
+ #game .secret-note{font-size:12px}
+ #game .air{padding-inline:7px}
+ #game .meter.target .track{height:7px}
+ #game .stage .actor.right{bottom:27%}
+ #desk .suggest.basicbtn span:before{content:none}
+ #desk .basicbar{margin-bottom:10px}
+}
+@media(max-width:850px) and (max-height:740px){
+ #game>header{height:41px}
+ #game #stage{min-height:201px}
+ #game #stage .actors{min-height:94px}
+ #game #stage .dialogue{padding-top:5px;gap:4px;min-height:98px}
+ #game #stage .bubble.previous{-webkit-line-clamp:1}
+ #game .duocard{display:none}
+ #game .feedback{min-height:27px;padding-block:3px;font-size:13px}
+ #game #memoryStrip{min-height:24px;padding-block:2px}
+ #game .air,#game .scoring{padding-block:4px}
+ #game .stagetop{padding-block:4px}
+ #desk .basicbtn{min-height:39px}
+ #desk .action{min-height:85px}
+ #desk .toolbar{min-height:36px}
+ #desk .toolbar button{padding-inline:3px}
+}
+@media(max-width:355px){
+ #game #promptTag .pix{display:none}
+ #desk:has(#coach:not([hidden])) #coach{padding-left:88px}
+ #game .meter label em{font-size:10px}
+ #game .meters{gap:4px}
+ #game .meter:first-child{flex:.56}
+ #game .meter label{font-size:10px}
+ #game .air{padding-inline:5px}
+ #desk .action .affinity{display:none}
+}
+
+
+/* Fewer people react as the rhythm grows predictable. */
+#crowd[data-mood=fading] i:nth-child(3n+1){animation:giggle .54s var(--delay) ease-in-out alternate infinite}
+#crowd[data-mood=bored] i:nth-child(odd){transform:translateY(13%) rotate(calc(var(--tilt)*5deg))}
+#crowd[data-mood=bored] i:nth-child(6n+2):after{content:'…';position:absolute;left:15%;bottom:133%;font:900 18px/1 sans-serif;color:#d9cbe5;text-shadow:2px 2px #180c28}
+#game #desk .basicbtn[data-rhythm] small{color:#7c1623}
+#game #desk .basicbtn[data-rhythm=bored]{--pale:#ffe2b6;--button:#f5b47a;--base:#f18c61}
+@media(prefers-reduced-motion:reduce){#crowd[data-mood=fading] i:nth-child(3n+1){animation:none}}
+

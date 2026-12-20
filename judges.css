@@ -1,0 +1,80 @@
+/* 審査員（showtime.css の後に読み込む） */
+/* ステージ紹介の幕間：今日の審査員 */
+.jd-seq{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;width:min(100%,420px);opacity:0;animation:stUp .4s 1.45s ease both}
+.jd-seq p{margin:0;font-size:12px;color:#cfc4ec;letter-spacing:.06em}
+.jd-seq ol{display:flex;flex-direction:column;gap:6px;list-style:none;margin:0;padding:0;width:100%}
+.jd-card{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;padding:6px 10px;border-radius:10px;background:#ffffff10;text-align:left}
+.jd-card b{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;font-size:14px;color:#fff}
+.jd-card b em{font-style:normal;font-size:13px;font-weight:bold;color:#ffd54a}
+.jd-card small{display:block;font-size:12px;line-height:1.4;color:#d9d0f0}
+.jd-face{width:40px;height:40px;border-radius:8px;background:#3a2f58;box-shadow:0 0 0 2px #130a22;overflow:hidden;display:block}
+.jd-face svg{display:block;width:100%;height:100%}
+/* 決勝は5人なので、説明を1行に詰める */
+.jd-seq ol:has(li:nth-child(4)) .jd-card{padding:4px 10px}
+.jd-seq ol:has(li:nth-child(4)) .jd-face{width:32px;height:32px}
+.jd-seq ol:has(li:nth-child(4)) .jd-card{grid-template-columns:32px minmax(0,1fr)}
+/* 結果画面：審査員の採点 */
+.judges{min-width:0;margin-top:14px;border-top:1px solid #ffffff2a;padding-top:10px;container-type:inline-size;text-align:left}
+.jg-head h3{margin:0 0 8px;font-size:16px;color:#ffe08a}
+.jg-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;list-style:none;margin:0;padding:0}
+.jg-row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:12px;border-radius:10px;background:#ffffff09;border:1px solid #ffffff1c}
+.jg-face{width:100%;aspect-ratio:1;border-radius:7px;background:#3a2f58;box-shadow:0 0 0 2px #130a22;overflow:hidden;display:block}
+.jg-face svg{display:block;width:100%;height:100%}
+.jg-name{display:flex;align-items:baseline;gap:2px 8px;flex-wrap:wrap;min-width:0;line-height:1.35}
+.jg-name b{font-size:15px;color:#fff;white-space:nowrap}
+.jg-name small{font-size:12px;color:#c7bfe0;line-break:strict}
+.jg-mark{display:flex;align-items:center;gap:9px;white-space:nowrap;justify-self:end}
+.jg-score{color:#ffe08a;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.jg-score b{font:bold 20px/1 ui-monospace,monospace;margin-right:2px}
+.jg-text{grid-column:2/-1;min-width:0;line-break:strict;overflow-wrap:anywhere}
+.judges .jg-say{margin:0 0 4px;font-size:14px;line-height:1.55;text-wrap:pretty;color:#fff3d6}
+.jg-item{display:flex;align-items:center;flex-wrap:wrap;gap:1px 12px;font-size:12px;line-height:1.5;color:#bfb5da}
+@keyframes judgeStamp{from{opacity:0;transform:scale(.58) rotate(-10deg)}75%{opacity:1;transform:scale(1)}88%{transform:scale(.96)}to{transform:scale(1)}}
+.jg-row .rank-chip{animation:judgeStamp .3s ease-out both}
+@supports(word-break:auto-phrase){.judges .jg-say{word-break:auto-phrase}}
+.jg-row:nth-child(2) .rank-chip{animation-delay:.12s}.jg-row:nth-child(3) .rank-chip{animation-delay:.24s}
+.jg-row:nth-child(4) .rank-chip{animation-delay:.36s}.jg-row:nth-child(5) .rank-chip{animation-delay:.48s}
+@media (prefers-reduced-motion:reduce){.jg-row .rank-chip,.jd-seq{animation:none;opacity:1}}
+@media (max-height:700px){.jd-seq ol{gap:4px}.jd-card small{font-size:11px;line-height:1.35}}
+
+/* 「審査員のひとこと」をまとめた行：助言を言う審査員だけ金色の枠で目立たせる */
+.jg-row.jg-tip{border-color:#ffd54a55;background:#ffd54a14;box-shadow:inset 3px 0 #ffd54a}
+
+.jg-tip-label{display:block;margin-top:3px;font-size:11px;font-weight:bold;color:#ffd54a}
+.jg-row.jg-tip .jg-say{font-size:14px;color:#fff6e7}
+#judgeMoment.jg-tip-btn{margin-left:0;color:#fff;text-decoration:none;min-height:32px;font-size:13px}
+.jg-tip-btn{display:inline-flex;align-items:center;margin-top:6px;min-height:32px;padding:4px 12px;border:1px solid #8d7cb8;border-radius:8px;background:#2a2142;color:#fff;font-size:13px;font-weight:bold;cursor:pointer}
+.jg-tip-btn:focus-visible{outline:3px solid #6ad7ff;outline-offset:2px}
+.jg-summary{margin-top:6px}
+@container (max-width:420px){
+ .jg-row{padding:10px;gap:7px 8px;grid-template-columns:34px minmax(0,1fr) auto}
+ .jg-text{grid-column:1/-1}
+ .jg-name{display:block}
+ .jg-name b,.jg-name small{display:block}
+ .jg-name b{font-size:14px}
+ .jg-mark{gap:6px}
+ .jg-mark .rank-chip{width:26px;height:26px;min-width:26px;font-size:17px;line-height:1}
+ .jg-score b{font-size:18px}
+}
+@container (max-width:275px){
+ .jg-row{grid-template-columns:28px minmax(0,1fr) auto;gap:6px;padding:8px}
+ .jg-name b{font-size:13px;white-space:normal}
+ .jg-name small{font-size:11px}
+ .jg-score b{font-size:16px}
+}
+@container (max-width:228px){
+ .jg-row{grid-template-columns:1fr auto}
+ .jg-face{display:none}
+}
+/* 得点の内訳（審査員の採点の上） */
+.jg-break{margin-bottom:12px}
+.jg-break h3{margin:0 0 6px;font-size:16px;color:#ffe08a}
+.jg-break dl{margin:0;padding:8px 12px;border-radius:9px;background:#ffffff0d}
+.jg-break dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:3px 0;font-size:14px;color:#e8e0fa}
+.jg-break dt{margin:0}
+.jg-break dd{margin:0;font:bold 16px/1.2 monospace;color:#fff}
+.jg-break dl>div:nth-child(2) dd{color:#7be8c9}
+.jg-break .sum{margin-top:4px;padding-top:6px;border-top:1px solid #ffffff2a}
+.jg-break .sum dt{font-weight:bold}
+.jg-break .sum dd{font-size:20px;color:#ffe08a}
+.jd-seq .jd-rule{margin:-2px 0 2px;font-size:11px;color:#ffe08a;text-align:center}

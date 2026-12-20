@@ -1,0 +1,65 @@
+/* Local, rounded Japanese lettering for spoken lines. UI and speaker labels stay crisp. */
+@font-face{font-family:"Yose Maru";src:url("art/dialogue.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+.dialogue{--type:clamp(18px,1.54vw,22px);--accent:#a53336;--punch:1.14}
+.dialogue .partner{--accent:#165691}
+.dialogue .current .words,.history .speechline>span{
+ font:700 1em/1.42 "Yose Maru","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;
+ letter-spacing:.024em;line-break:strict;word-break:normal;overflow-wrap:anywhere;font-kerning:none;
+}
+.history .speechline>span{line-height:1.68}
+.history .speechline small{font:400 13px/1.6 sans-serif}
+:is(#game #stage,#repStage,#testDialogue) .bubble.current{
+ font-size:var(--type);line-height:1.32;text-wrap:balance;color:#241831;
+ --speech:#fff4de;box-shadow:0 4px #d88763,0 6px #1c0c29;
+}
+:is(#game #stage,#repStage,#testDialogue) .bubble.partner.current{--speech:#eff9ff;box-shadow:0 4px #6eafda,0 6px #1c0c29}
+.dialogue .bubble.current small{text-wrap:nowrap;font-size:13px;color:var(--accent);font-weight:700;line-height:1.26;margin-bottom:2px;gap:8px}
+.dialogue .bubble.current small>span{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.dialogue .bubble.current small>span:before{content:"";width:8px;height:8px;background:var(--accent);clip-path:polygon(22% 0,78% 0,78% 22%,100% 22%,100% 78%,78% 78%,78% 100%,22% 100%,22% 78%,0 78%,0 22%,22% 22%)}
+.dialogue[data-length=short] .current .words{font-size:1.09em}
+.dialogue[data-delivery=soft] .current .words{letter-spacing:.075em;color:#584567;font-size:.95em}
+.dialogue[data-delivery=rush] .current .words{letter-spacing:0}
+.dialogue[data-delivery=song] .current .words{color:#792663}
+:is(#game #stage,#repStage,#testDialogue) .bubble.current.retort{
+ --speech:#fff3bd;--accent:#963119;color:#421624;box-shadow:0 4px #ed8631,0 6px #1b0a2c;
+}
+.dialogue[data-delivery=punch] .current .words{
+ font-size:var(--punch);letter-spacing:.01em;line-height:1.28;
+ -webkit-text-stroke:.033em currentColor;paint-order:stroke fill;
+}
+.dialogue[data-delivery=punch][data-length=short] .current .words{font-size:1.23em}
+.dialogue[data-delivery=punch] .current small em{
+ font-size:12px;line-height:1.3;color:#fff9df;background:#a2321f;padding:1px 6px 1px 8px;border-radius:3px;white-space:nowrap;
+}
+#stage .bubble.previous,#repStage .bubble.previous{background:#211a39f5;border-color:#665880;color:#eee8f7}
+#stage .bubble.previous{opacity:1;animation:recede .2s ease-out}
+@keyframes recede{from{translate:0 4px;opacity:.68}}
+#game #stage .bubble.previous{max-width:99%;text-overflow:ellipsis}
+#game #stage .bubble.previous small{margin-right:5px}
+#game #stage .bubble.previous small>span{font-weight:700}
+@media(max-width:850px){
+ .dialogue{--type:clamp(16px,4.4vw,18px)}
+ .dialogue[data-length=long] .current .words{font-size:16px;letter-spacing:0;line-height:1.34}
+ #game #stage .bubble.current{padding-inline:9px}
+ #game #stage .bubble.previous{font-size:13px}
+ .dialogue .bubble.current small{font-size:12px;margin-bottom:1px}
+ .dialogue .bubble.current.retort:before{left:-13px;width:21px}
+}
+@media(max-height:750px) and (max-width:850px){
+ .dialogue{--type:16px}
+ .dialogue .bubble.current .words{line-height:1.31;letter-spacing:.005em}
+ #game #stage .bubble.previous{white-space:nowrap;display:block;overflow:hidden}
+ #game #stage .bubble.current{padding:4px 8px}
+}
+@media(prefers-reduced-motion:reduce){#stage .bubble.previous,.dialogue .newUtterance{animation:none}}
+/* Keep the selected card's name to the left of its explanation when the middle slot is picked. */
+#game #explain[data-slot="2"]:after{grid-column:1/3;padding:0 4px;line-height:1.35;text-wrap:balance}
+#game #explain[data-slot="2"] #cardTip{grid-column:4/6;padding:4px 26px 4px 2px}
+#game #explain[data-slot="2"] #dismissTip{min-width:26px}
+#game #explain.caution #doPlay{background:#39334f;border-color:#9389b4;box-shadow:0 2px #151126}
+#game #explain.caution #doPlay small{color:#ffc899}
+#game #explain.caution #doPlay:after{border-top-color:#9389b4}
+#game #explain.caution #doPlay:hover{background:#514660}
+#game #handHint.boosted{font-size:clamp(12px,3.45vw,15px)}
+#game #condition{font-variant-numeric:tabular-nums}
+

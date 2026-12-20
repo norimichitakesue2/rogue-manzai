@@ -1,0 +1,3 @@
+.draw-note{flex-wrap:wrap}
+.draw-note .credit{color:#fff8e9;font-size:.9em;opacity:.85;text-decoration:none;padding:3px 0;border-bottom:1px dotted #fff8e980}
+.draw-note .credit:hover,.draw-note .credit:focus-visible{opacity:1;color:#ffdf79}

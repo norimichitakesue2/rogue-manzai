@@ -1,0 +1,25 @@
+/* 決勝の審査発表：5位から順に（finale.js） */
+.fn-board{margin:14px auto 10px;width:min(100%,440px)}
+.fn-board ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.fn-row{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 12px;border-radius:9px;background:#ffffff0d;border:1px solid #ffffff1f;color:#8d84ad;transition:background .2s}
+.fn-row b{font-size:15px}
+.fn-name{font-weight:bold;overflow-wrap:anywhere}
+.fn-name small{margin-left:6px;padding:1px 6px;border-radius:4px;background:#ffd54a;color:#241737;font-size:11px}
+.fn-pt{font:bold 17px/1 monospace;white-space:nowrap}
+.fn-row.counting .fn-pt{color:#fff;animation:fnRoll .09s steps(2) infinite}
+@keyframes fnRoll{50%{translate:0 -2px}}
+.fn-row.locked .fn-pt{color:#ffe08a;animation:fnLock .3s cubic-bezier(.3,1.8,.5,1)}
+@keyframes fnLock{0%{scale:1.5}100%{scale:1}}
+.fn-row.on{color:#fff;background:#2a2142;animation:fnPop .42s cubic-bezier(.3,1.5,.5,1) both}
+.fn-row.on .fn-pt{color:#ffe08a}
+.fn-row.mine{border:2px solid #ffd54a}
+.fn-row.mine.on{background:#4a3a1c;box-shadow:0 0 18px #ffd54a55}
+.fn-row.top{padding:13px 12px}
+.fn-row.top b,.fn-row.top .fn-name{font-size:18px}
+.fn-row.top.on{animation:fnWin .6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes fnPop{0%{scale:.92;opacity:.4}60%{scale:1.04;opacity:1}100%{scale:1}}
+@keyframes fnWin{0%{scale:.8;opacity:.3}55%{scale:1.1;opacity:1}100%{scale:1}}
+.announce-status.fn-drum{animation:fnDrum .5s ease-in-out infinite alternate}
+@keyframes fnDrum{from{opacity:.45}to{opacity:1}}
+.fn-row.locked:not(.on) .fn-name{color:#cfc4ec}
+@media (prefers-reduced-motion:reduce){.fn-row.counting .fn-pt,.fn-row.locked .fn-pt,.fn-row.on,.fn-row.top.on,.announce-status.fn-drum{animation:none}}

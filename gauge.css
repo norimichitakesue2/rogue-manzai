@@ -1,0 +1,36 @@
+/* ゲージ表記の修正（stage.css の後に読み込む） */
+@property --target{syntax:'<percentage>';inherits:true;initial-value:50%}
+#game .meter.target{transition:--target .5s ease,opacity .2s}
+/* 小さな⚑チップをやめ、数字の直後に「/50」を添える */
+#game .meter.target .flag,#game .target.primed .flag,.at-goal .flag{margin-left:2px;background:none;box-shadow:none;padding:0;color:#c9c2e6;font:600 13px/1.2 sans-serif}
+.at-goal .flag:before,#game .air .flag:before{content:none}
+#game .target.reached .flag{color:#ffd54a;font-size:15px}
+/* ラインの先を金色のゾーンにする。三角のピンは大ボケのアイコンに置き換える */
+#game .meter.target .track{background:linear-gradient(90deg,#0c0921 var(--target),#4a3a1c var(--target));box-shadow:0 0 0 1px #56506d}
+#game .meter.target .track:after{display:none}
+#game .meter.target .track:before{left:var(--target);background:#ffd54a;opacity:.9}
+#game .meter.target .goal{position:absolute;left:var(--target);top:50%;width:20px;height:20px;transform:translate(-50%,-50%);z-index:3;filter:saturate(.35) brightness(.95);opacity:.9;transition:filter .2s,opacity .2s}
+#game .meter.target .goal svg{display:block;width:100%;height:100%}
+/* 届いたら、ゲージ・アイコン・帯・札が同じ金色で光る */
+#game .target.at-goal .track,#game .meter.primed .track{box-shadow:0 0 0 1px #56506d}
+#game .target.reached .track{background:linear-gradient(90deg,#0c0921 var(--target),#8a6a1e var(--target));box-shadow:0 0 0 2px #ffdb52,0 0 12px #ffda5590}
+#game .target.reached .goal{filter:drop-shadow(0 0 4px #ffd54a);opacity:1}
+@keyframes goalBurst{0%{transform:translate(-50%,-50%) scale(1)}30%{transform:translate(-50%,-50%) scale(1.8) rotate(-12deg)}60%{transform:translate(-50%,-50%) scale(.9)}100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes trackFlash{0%{box-shadow:0 0 0 2px #fff6c2,0 0 22px #ffe46d}100%{box-shadow:0 0 0 2px #ffdb52,0 0 12px #ffda5590}}
+#game .target.burst .goal{animation:goalBurst .6s ease}
+#game .target.burst .track{animation:trackFlash .7s ease}
+/* A setup allows a second route but does not disable the draw effect. */
+#game .target.idle .goal{opacity:.55}
+#game #meterHint{white-space:pre-line}
+/* 帯：先頭に同じアイコン。届いたら一度はねる */
+#game #condition{display:flex;align-items:center;justify-content:center;gap:5px}
+#game #condition .ri{flex:none;width:16px;height:16px;filter:saturate(.35) brightness(.95)}
+#game #condition .ri svg{display:block;width:100%;height:100%}
+#game #condition.go .ri{filter:none}
+@keyframes gaugePop{0%{transform:scale(1)}35%{transform:scale(1.06)}100%{transform:scale(1)}}
+#game #condition.pop{animation:gaugePop .45s ease}
+@media (prefers-reduced-motion:reduce){#game .meter.target{transition:none}#game #condition.pop,#game .target.burst .goal,#game .target.burst .track{animation:none}}
+@media (max-width:380px){#game .meter.target .flag{font-size:12px}#game .target.reached .flag{font-size:14px}#game .meter.target .goal{width:18px;height:18px}}
+/* 相方の特性の行（拾う余力・泳がせ中・正統派の加点など）は隠しパラメータにする */
+#game #duoState{display:none}
+@media (max-width:850px){#game .duocard{display:none}}
