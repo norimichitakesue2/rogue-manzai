@@ -225,9 +225,11 @@ function showShareCard(v,best,first){
    <div class="share-pager"><button data-prev aria-label="前の場面">‹</button><b aria-live="polite"></b><button data-next aria-label="次の場面">›</button></div>
    <div class="share-copy"><div></div><small></small></div>
    <div class="share-actions">
-    <button data-send hidden>画像付きで共有</button>
+    <button data-send hidden disabled>画像付きで共有</button>
+    <button data-paste hidden disabled>画像をコピーしてXへ ↗</button>
+    <small class="share-steps" role="status"></small>
     <button data-save disabled>画像を保存</button><button data-copy>投稿文をコピー</button>
-    <button type="button" data-post>Xの投稿画面へ ↗</button>
+    <button type="button" data-post>文章とリンクだけでXへ ↗</button>
     <div class="share-retry" hidden>
      <small role="status"></small>
      <a target="_self" rel="noreferrer">このタブでXを開く</a>
@@ -246,10 +248,19 @@ function showShareCard(v,best,first){
  if(!v.best.result.gain)top.textContent='最初の一幕';
 
  let turn=best,version=0,url='',file=null,message='';
- const hint='Xの投稿画面には文章とリンクが入ります。画像は保存してから添付してください。';
+ const paste=find('[data-paste]'),steps=find('.share-steps');
+ const canPaste=!!(window.isSecureContext&&window.ClipboardItem&&navigator.clipboard?.write);
+ const hint='画像を保存 → Xを開く → 写真ボタンから添付';
+ let png=null;
+ function launch(){
+  const launched=openComposer(direct.href);
+  retry.hidden=false;
+  feedback.textContent=launched?'Xが表示されない場合は、下のリンクをお試しください。':'新しいタブを開けませんでした。下のリンクからXを開けます。';
+  if(!launched)retry.scrollIntoView({block:'nearest'});
+ }
  function clear(){
   if(url)URL.revokeObjectURL(url);
-  url='';file=null;img.hidden=true;img.removeAttribute('src');
+  url='';file=null;png=null;img.hidden=true;img.removeAttribute('src');
  }
  async function select(index){
   const key=++version;
@@ -260,47 +271,62 @@ function showShareCard(v,best,first){
   find('.share-copy small').textContent=link;
   message=text+'\n'+link;
   body.textContent=text;direct.href=shareURL(text,link);
-  retry.hidden=true;post.textContent='Xの投稿画面へ ↗';
+  retry.hidden=true;post.textContent='文章とリンクだけでXへ ↗';
   top.setAttribute('aria-pressed',String(index===best));
   only.setAttribute('aria-pressed',String(!scene));
   pager.textContent=scene?(turn+1)+' / '+total+' ターン　＋'+scene.gain+'点':'セリフなし';
-  native.hidden=true;save.disabled=true;copy.textContent='投稿文をコピー';
+  native.hidden=paste.hidden=native.disabled=paste.disabled=save.disabled=true;copy.textContent='投稿文をコピー';
   status.textContent='画像を準備中…';status.hidden=false;
-  notice.textContent=hint;
+  notice.textContent='';steps.textContent='';
   const blob=await (index===best?first:renderPoster(v,scene).catch(()=>null));
   if(key!==version||!panel.open)return;
   if(!blob){status.textContent='画像を作成できませんでした';notice.textContent='文章とリンクでシェアできます。';return}
   url=URL.createObjectURL(blob);
+  png=blob;steps.textContent=hint;
   img.alt=duoName()+'　'+(scene?v.topic+'　'+[scene.setup,scene.action,scene.line,scene.reply].join(' '):'')+'　'+v.style.title+'　'+shareResult(v)+' '+v.score+'点';
   img.src=url;img.hidden=false;status.hidden=true;save.disabled=false;
   if(navigator.canShare&&navigator.share&&typeof File==='function'){
    try{
     const f=new File([blob],'manzai-'+v.score+'.png',{type:'image/png'});
-    if(navigator.canShare({files:[f],text:message})){file=f;native.hidden=false}
+    if(navigator.canShare({files:[f],text:message})){
+     file=f;native.disabled=native.hidden=false;
+     steps.textContent='共有先でXを選び、画像と本文を確認。本文が入らないときは「投稿文をコピー」を使えます。';
+    }
    }catch{}
+  }
+  if(!file&&canPaste){
+   paste.hidden=paste.disabled=false;
+   steps.textContent='Xが開いたら、投稿欄に画像を貼り付けてください。';
   }
  }
  find('[data-prev]').onclick=()=>select((turn+total-1)%total);
  find('[data-next]').onclick=()=>select((turn+1)%total);
  top.onclick=()=>select(best);only.onclick=()=>select(null);
- post.onclick=()=>{
-  const launched=openComposer(direct.href);
-  post.textContent='Xをもう一度開く ↗';
-  retry.hidden=false;
-  feedback.textContent=launched?'Xが表示されない場合は、下のリンクをお試しください。':'別タブを開けませんでした。下のリンクを使うか、投稿文をコピーしてXに貼り付けてください。';
-  retry.scrollIntoView({block:'nearest'});
+ post.onclick=launch;
+ paste.onclick=async()=>{
+  const key=version;
+  if(!png)return;
+  paste.disabled=true;
+  try{
+   await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);
+   if(key!==version||!panel.open)return;
+   steps.textContent='画像をコピーしました。Xの投稿欄で貼り付けてください。';
+   launch();
+  }catch{
+   if(key===version)steps.textContent='画像をコピーできませんでした。'+hint;
+  }finally{if(key===version)paste.disabled=false}
  };
  save.onclick=()=>{
   if(!url)return;
   const link=document.createElement('a');
   link.href=url;link.download='manzai-'+(v.stage+1)+'-'+v.score+'.png';panel.append(link);link.click();link.remove();
-  notice.textContent='保存した画像を投稿画面で添付してください。保存できない場合は画像を長押ししてください。';
+  steps.textContent='Xの写真ボタンから保存した画像を添付。保存できない場合は画像を長押ししてください。';
  };
  native.onclick=async()=>{
   if(!file)return;
   const key=version;
   try{await navigator.share({files:[file],text:message})}
-  catch(err){if(key===version&&err.name!=='AbortError')notice.textContent='画像を保存してから、投稿文をコピーして共有してください。'}
+  catch(err){if(key===version&&err.name!=='AbortError')steps.textContent='画像共有を開けませんでした。'+hint}
  };
  copy.onclick=async()=>{
   const key=version;

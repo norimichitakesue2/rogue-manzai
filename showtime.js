@@ -14,11 +14,13 @@
   const el=document.createElement('div');
   el.className='st-seq';el.setAttribute('aria-modal','true');$('modal').inert=true;el.setAttribute('role','dialog');el.setAttribute('aria-label',v.name+'　'+topic+'　開演');
   el.innerHTML='<div class="st-light" style="--at:'+stage+'"></div>'
-   +'<p class="st-kicker">'+(stage+1)+' / 3 ステージ</p>'
+   +'<p class="st-kicker">'+(run.guide&&!stage?'目指せ、漫才の頂点！':(stage+1)+' / 3 ステージ')+'</p>'
    +'<ol class="st-plates">'+venues.map((x,i)=>'<li class="'+(i<stage?'done':i===stage?'now':'next')+'" style="--i:'+i+'"><b>'+(i<stage?'✓ ':'')+esc(x.name)+'</b><small>'+(i===stage?'いまここ':sub(i))+'</small></li>').join('')+'</ol>'
    +'<div class="st-title"><strong>'+esc(v.name)+'</strong><span>「'+esc(topic)+'」</span><small>'+sub(stage)+'</small></div>'
+   +stageBrief()
    +'<div class="st-judges"></div>'
-   +'<button type="button" class="st-go">舞台に立つ</button>';
+   +'<button type="button" class="st-go">舞台に立つ</button>'
+   +(run.guide&&!stage?'<button class="st-skip" type="button">ガイドをスキップ</button>':'');
   document.body.append(el);
   try{chime('card')}catch(e){}
   const tA=setTimeout(()=>{try{chime('ready')}catch(e){}},950);
@@ -28,13 +30,19 @@
   let ended=false;
   const end=()=>{if(ended)return;ended=true;clearTimeout(tA);removeEventListener('keydown',key,true);el.classList.add('st-out');setTimeout(()=>{el.remove();$('modal').inert=false;done()},260)};
   go.addEventListener('click',e=>{e.stopPropagation();if(Number(getComputedStyle(go).opacity)<.2)skip();else end()});
+  const optOut=el.querySelector('.st-skip');
+  if(optOut)optOut.onclick=e=>{
+   e.stopPropagation();run.guide=false;rememberGuide();skip();end();
+  };
   el.addEventListener('click',()=>{if(busy())skip()});
   const key=e=>{
+   if(e.key==='Tab'&&optOut){e.preventDefault();e.stopPropagation();skip();(document.activeElement===go?optOut:go).focus();return}
+   if(e.target===optOut&&['Enter',' '].includes(e.key)){e.stopPropagation();return}
    if(['Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();busy()?skip():end()}
    else if(e.key==='Escape'||e.key==='Tab'){e.preventDefault();e.stopPropagation();skip();go.focus()}
   };
   addEventListener('keydown',key,true);
-  setTimeout(()=>go.focus({preventScroll:true}),1700);
+  setTimeout(()=>{if(!ended&&document.activeElement!==optOut)go.focus({preventScroll:true})},1700);
  }
  const lobby=showLobby;
  showLobby=function(...a){

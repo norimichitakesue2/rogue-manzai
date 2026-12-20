@@ -1,17 +1,42 @@
-/* 初回ガイド（gauge.css の後に読み込む） */
-.fg-layer{position:fixed;inset:0;z-index:9999;cursor:pointer}
-.fg-spot{position:fixed;border-radius:10px;box-shadow:0 0 0 200vmax rgba(12,7,28,.74);outline:2px solid #ffd54a;outline-offset:0;pointer-events:none;transition:left .25s,top .25s,width .25s,height .25s}
-.fg-tip{position:fixed;background:#fff8dc;color:#2a1838;border:3px solid #241737;border-radius:10px;padding:12px 14px 10px;box-shadow:0 6px 0 #241737,0 10px 24px #0008;cursor:default;font-size:15px;line-height:1.55}
-.fg-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}
-.fg-title{font-size:18px}
-.fg-count{font-size:13px;color:#6b5a78}
-.fg-body{margin:0 0 10px}
-.fg-body b{color:#c1271f}
-.fg-ic{display:inline-block;width:18px;height:18px;vertical-align:-3px}
-.fg-ic svg{display:block;width:100%;height:100%}
-.fg-foot{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.fg-skip{background:none;border:0;color:#6b5a78;font-size:14px;padding:10px 4px;min-height:44px;cursor:pointer;text-decoration:underline}
-.fg-next{background:#ffd54a;color:#241737;border:3px solid #241737;border-radius:8px;font-weight:bold;font-size:16px;padding:8px 22px;min-height:44px;box-shadow:0 3px 0 #241737;cursor:pointer}
-.fg-next:focus-visible,.fg-skip:focus-visible{outline:3px solid #6ad7ff;outline-offset:2px}
-@media (max-width:380px){.fg-tip{font-size:14px;padding:10px 12px 8px}.fg-title{font-size:16px}}
-@media (prefers-reduced-motion:reduce){.fg-spot{transition:none}}
+/* Opening brief, non-blocking hints and quick reference. */
+.st-seq:has(.debut){gap:12px}
+.st-seq:has(.debut) .st-kicker{font-size:clamp(18px,5.3vw,24px);font-weight:800;color:#ffdf79}
+.debut{position:relative;z-index:1;text-align:center;background:#fff5dc;color:#30193e;border:2px solid #ffd66e;border-radius:10px;padding:10px 8px;width:min(100%,410px);line-height:1.5;animation:stUp .35s 1.12s both}
+.debut strong{font-size:18px}
+.debut p{font-size:16px;margin:4px 0}
+.debut b{color:#aa2d36}
+.debut small{font-size:13px;color:#533d63}
+.st-seq:has(.debut) .st-title small{display:none}
+.st-skip{position:relative;z-index:1;color:#e0d3f2;font-size:14px;padding:8px 18px;min-height:38px;text-decoration:underline;text-underline-offset:4px;animation:stUp .3s 1.7s both}
+#game #desk #coach:not([hidden]){background:#392947;border:1px solid #efbd56;gap:4px}
+#game #desk #guideText{line-height:1.35;color:#ffe096;text-align:center;padding:4px 1px;line-break:strict}
+#game #desk #guideSkip{min-width:45px;color:#eee0fa}
+#game #desk #handHint.lesson-note{font-size:clamp(13px,3.45vw,16px);line-height:1.4;text-align:center;color:#fff0c8;background:#372945;border-radius:6px;padding:5px 8px;line-break:strict;text-wrap:balance;gap:0}
+#handHint.lesson-note:before,#handHint.lesson-note:after{display:none}
+#game[data-lesson=first] .turn,#game[data-lesson=points] .scoring,#game[data-lesson=chance] #expectInfo,#game[data-lesson=tension] #tensionInfo{outline:2px solid #ffdc65;outline-offset:1px;box-shadow:0 0 12px #ffca3977}
+#game #desk[data-lesson=first] #basicBoke{background:linear-gradient(#fff3aa,#ffc351);outline:3px solid #fffde4;box-shadow:0 0 12px #ffcc53ab,0 4px #a75816}
+#game #desk[data-lesson=first] #basicBoke .pix{animation:hintHop .65s ease-in-out infinite alternate}
+.modal.result .debut-result{color:#ffeab7;font-size:14px;line-height:1.55;margin:10px 0}
+.modal.help .how-goal{padding:12px 14px;border-radius:8px;border:1px solid #9a784d;background:#392842;text-align:left}
+.modal.help .how-goal strong{color:#ffdf75;font-size:clamp(15px,4.25vw,19px)}
+.modal.help .book .how-goal p{margin:5px 0 0}
+.modal.help .book h3{text-align:left;margin:16px 0 6px;font-size:17px;color:#ffdf7b}
+.how-choice{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:11px;padding:9px 4px;text-align:left;font-size:15px;line-height:1.55;border-bottom:1px solid #ffffff21}
+.how-choice .pix{width:32px;height:32px}
+.how-choice span{display:block;font-size:14px;color:#fff9ef}
+.modal.help .book .how-foot{color:#d7c8e9;font-size:13px}
+.modal.help .book summary{font-weight:bold;line-height:1.55;padding:3px 0;color:#f0dcff}
+.modal.help .book #guideAgain{margin:8px 0}
+@media(max-height:710px){.st-seq:has(.debut){gap:7px;padding:37px 12px 8px}.debut{padding:7px}.debut p{margin:2px 0;font-size:15px}.st-seq:has(.debut) .st-go{min-height:46px;padding:7px 20px}}
+@media(max-width:365px){.modal.help .book .steps span{font-size:12px;padding-inline:1px}.modal.help .book .steps{gap:2px}.modal.help .book .steps i{font-size:10px}.debut small{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.debut,.st-skip,#game #desk[data-lesson=first] #basicBoke .pix{animation:none}}
+
+.share-card .share-actions [data-paste]{grid-column:1/-1;background:#ffdc64;border-color:#ffe594;color:#23132d}
+.share-card .share-steps{grid-column:1/-1;text-align:left;font-size:14px;line-height:1.42;color:#ffe597}
+.share-steps:empty,.share-tip:empty{display:none}
+.share-card .share-actions [data-post]{font-size:14px}
+
+.modal.help .how-crowd{background:#241c39;padding:10px 12px;border-left:3px solid #5de5c3;border-radius:5px;text-align:left}
+.modal.help .how-crowd b{font-size:15px;color:#8af4dd}
+.modal.help .book .how-crowd p{margin:3px 0 0}
+.modal.help .book p,.modal.help .how-choice span{line-break:strict;text-wrap:pretty}

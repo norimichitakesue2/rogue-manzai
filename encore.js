@@ -95,6 +95,7 @@ function showResult(){
  <small>${v.rows?'決勝　全5組':'通過ライン　'+v.target+'点'}</small>
  </div></div>
  <div id="percentile" aria-live="polite">${standingLabel(v)}</div>
+ ${next&&s.guided?'<p class="debut-result">持ちネタを選ぶと、次の舞台の最初の手札に加わります。</p>':''}
  ${pass?(next?'<button class="primary" id="nextReward">持ちネタを選ぶ</button>':''):retryMarkup(v)}
  <div class="signature">
  <small>${esc(duoName())} の芸風</small><strong>${esc(style.title)}</strong>
@@ -104,6 +105,7 @@ function showResult(){
  ${highlightCard(best)}
  <section class="judge"><div class="judge-title">${badgeJudge()}<div><b>審査員のひとこと</b><small>${judge}</small></div><button id="judgeMoment">${advice.turn+1}ターン目を見る</button></div>
  <p>${esc(advice.note)}</p></section>
+ ${s.guided?'<p class="debut-result">笑いがふたりの経験値に！ レベルが上がるとスキルを覚えます。</p>':''}
  ${growthStrip(v)}
  <div class="result-buttons">
  ${pass&&!next?'<button class="primary" id="again">タイトルに戻る</button>':''}

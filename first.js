@@ -1,6 +1,6 @@
 'use strict';
 // Only preferences and guide completion are stored. Names, scores and skills stay in the current game.
-const gameURL='https://norimichitakesue2.github.io/rogue-manzai/?v=3';
+const gameURL='https://norimichitakesue2.github.io/rogue-manzai/?v=27';
 function readOption(key){try{return localStorage.getItem('manzai.'+key)}catch{return null}}
 function saveOption(key,value){try{localStorage.setItem('manzai.'+key,value)}catch{}}
 let guidePending=readOption('intro1')!=='done',cardNotes=readOption('explain')!=='off';
@@ -120,18 +120,11 @@ function playTip(){const q=currentTip();if(q)act(q.slot)}
 function wireFirst(){
  $('crowd').innerHTML=Array.from({length:13},(_,i)=>`<i style="--delay:-${(i*133)%650}ms;--tilt:${i%2?-1:1};--size:${i%3===0?1.12:i%3===1?.97:.9}"></i>`).join('');
  $('doPlay').onclick=playTip;$('dismissTip').onclick=clearTip;
- $('guideText').onclick=()=>{s.dismissedTurn=s.turn;renderFirst()};
- $('guideSkip').onclick=()=>{s.guided=false;renderFirst()};
+ $('guideText').onclick=()=>{s.dismissedTurn=s.turn;render()};
+ $('guideSkip').onclick=()=>{s.guided=false;render()};
  $('howCards').onclick=()=>{cardNotes=!cardNotes;saveOption('explain',cardNotes?'on':'off');clearTip()};
 }
 function readyForBig(){return !!bigRoute(s.expect,s.tension)}
-function tutorial(big,chance){
- if(!canAct()||!s.guided||s.turn>2||s.dismissedTurn===s.turn)return '';
- if(!s.turn)return '話を受けて期待をためよう';
- if(chance)return 'フリ成功！ 大ボケへ';
- if(s.turn===1)return big?'ここは「軽くボケる」':'「受けて続ける」でフリを作ろう';
- return '光る札で話を広げよう';
-}
 // The same history is used to warn before a move and score it after the choice.
 function lightCue(){
  if(!canAct())return null;
@@ -148,7 +141,6 @@ function renderFirst(){
  const live=canAct(),desk=$('desk'),intro=s.opening,tip=currentTip(),big=readyForBig();
  const reads=s.hand.map(c=>c&&quickRead(c));
  const chance=big&&s.hand.some((c,i)=>c&&boldMove(c.id)&&reads[i]?.fits&&!reads[i].rhythm);
- const guide=tutorial(big,chance);
  const rhythm=lightCue(),fixed=$('basicBoke');
  const subtitle=fixed.querySelector('small');
  subtitle.textContent=rhythm?rhythmLabel(rhythm):'小さくズラす';
@@ -159,21 +151,17 @@ function renderFirst(){
  desk.classList.toggle('intro',intro);
  $('prelude').hidden=!intro;
  if(intro)$('openingDots').innerHTML=s.openingQueue.map(()=>'<i></i>').join('')+'<i class="current"></i>';
- $('coach').hidden=!guide;
+
  $('selection').hidden=intro||!cardNotes;
  $('handHint').textContent=live?'札をタップで解説　·　もう一度で使う':'手札は次のフリで使えます';
  const boost=live&&s.tension>=deviation.min&&s.turn<TOTAL_TURNS-1;
  $('handHint').classList.toggle('boosted',boost);
  if(boost)$('handHint').textContent='ズレ23以上　大ボケ・回収系が来やすい！';
- $('guideText').textContent=guide;
- $('guideText').setAttribute('aria-label',guide+'。この案内を閉じる');
  $('explain').hidden=!tip;
  $('howCards').textContent='解説 '+(cardNotes?'ON':'OFF');
  $('howCards').setAttribute('aria-pressed',String(cardNotes));
  $('howCards').title=cardNotes?'タップで効果を確認。OFFならすぐに使えます':'手札をすぐに使う。ONで効果を確認できます';
- $('basicPass').classList.toggle('suggest',!!guide&&(!s.turn||s.turn===1&&!big));
  $('basicPass').title=effectOf('basicPass');fixed.title=rhythm?rhythmHint(rhythm):effectOf('basicBoke');
- const hints=guide&&!chance&&s.turn===2?guidePicks():[];
  for(const [i,c] of s.hand.entries()){
   if(!c)continue;
   const button=$('hand').children[i],d=D(c.id),read=reads[i];
@@ -181,26 +169,18 @@ function renderFirst(){
   if(favorite&&!button.querySelector('.affinity'))button.insertAdjacentHTML('beforeend','<span class="affinity" aria-hidden="true">'+styleIcon(run.duo.boke)+'</span>');
   const bold=boldMove(c.id),early=bold&&!big;
   const usable=chance&&bold&&read?.fits&&!read.rhythm;
-  const fit=hints.includes(i);
-  const light=usable||fit;
   button.classList.toggle('early',early);
-  button.classList.toggle('suggest',!!light);
+  button.classList.toggle('suggest',!!usable);
   button.classList.toggle('picked',tip?.slot===i);
   const tell=read&&!d.bit&&(read.rhythm||!(bold&&(early||usable)))?handSignal(c,read):null;
   if(tell)button.dataset.signal=tell.tone;else delete button.dataset.signal;
-  if(!d.bit)button.querySelector('.tag').textContent=tell?tell.label:early?'まだ早い':usable?'好機！':fit?'合いそう':specials.has(c.id)?'特殊':d.cat;
-  button.setAttribute('aria-label',name(c)+'、'+d.cat+(tell?'、'+tell.label:'')+(early?'、まだ早い':light?'、おすすめ':'')+(d.bit&&read?.link?'、回収チャンス':'')+'。'+(tell?.note||effectOf(c.id)));
+  if(!d.bit)button.querySelector('.tag').textContent=tell?tell.label:early?'まだ早い':usable?'好機！':specials.has(c.id)?'特殊':d.cat;
+  button.setAttribute('aria-label',name(c)+'、'+d.cat+(tell?'、'+tell.label:'')+(early?'、まだ早い':usable?'、おすすめ':'')+(d.bit&&read?.link?'、回収チャンス':'')+'。'+(tell?.note||effectOf(c.id)));
   button.setAttribute('aria-pressed',String(tip?.slot===i));
   if(tip?.slot===i){
    showExplanation(i,c,read);
 
   }
- }
- const suggestSmall=!!guide&&!chance&&(s.turn===1&&big||s.turn===2&&!hints.length);
- $('basicBoke').classList.toggle('suggest',suggestSmall);
- if(suggestSmall&&s.turn===2){
-  $('guideText').textContent='迷ったら「軽くボケる」';
-  $('guideText').setAttribute('aria-label',$('guideText').textContent+'。この案内を閉じる');
  }
  if(live){
   if(!tip&&!s.beat.pickup&&!s.beat.final&&!(s.held&&s.beat.requires.includes(s.held.fact))&&s.phase==='ready'){
@@ -210,6 +190,7 @@ function renderFirst(){
   }
   if(!tip&&s.beat.pickup)$('prompt').textContent='「'+castText(s.beat.recalled)+'」の続き、どうする？';
  }
+ paintGuide(live,chance,tip);
  updateMeters(live);
  $('game').classList.toggle('big-time',big);
  $('ef').parentElement.parentElement.classList.toggle('at-goal',s.expect>=50);

@@ -55,7 +55,7 @@
   [...rack.children].forEach((p,i)=>p.className=closing||i+1<n?'lit':i+1===n?'now':'');
   clearTimeout(burstTimer);bar.classList.remove('rolling');strip.classList.remove('jumping');
   if(intro||closing)return;
-  strip.textContent=last?'★ ラストターン ★':n+' ターン目';
+  strip.textContent=last?'★ 最終ターン ★':n===TOTAL_TURNS-2?'残り３ターン！':n+' ターン目';
   if(!reduced()){
    void bar.offsetWidth;
    bar.classList.add('rolling');strip.classList.add('jumping');

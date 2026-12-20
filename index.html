@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100927">
 <title>ローグ漫才｜即興漫才カードゲーム</title>
-<link rel="canonical" href="https://norimichitakesue2.github.io/rogue-manzai/?v=3">
+<link rel="canonical" href="https://norimichitakesue2.github.io/rogue-manzai/?v=27">
 <meta name="description" content="相方のフリに、どう返す？ 10ターンの漫才で客席を沸かせ、ふたりの持ちネタを育てて優勝を狙おう。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ローグ漫才">
 <meta property="og:title" content="ローグ漫才｜即興漫才カードゲーム">
 <meta property="og:description" content="相方のフリに、どう返す？ 10ターンの漫才で客席を沸かせ、ふたりの持ちネタを育てて優勝を狙おう。">
-<meta property="og:url" content="https://norimichitakesue2.github.io/rogue-manzai/?v=3">
-<meta property="og:image" content="https://norimichitakesue2.github.io/rogue-manzai/art/og.png?v=3">
+<meta property="og:url" content="https://norimichitakesue2.github.io/rogue-manzai/?v=27">
+<meta property="og:image" content="https://norimichitakesue2.github.io/rogue-manzai/art/share-v27.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ローグ漫才｜即興漫才カードゲーム">
 <meta name="twitter:description" content="相方のフリに、どう返す？ 10ターンの漫才で客席を沸かせ、ふたりの持ちネタを育てて優勝を狙おう。">
-<meta name="twitter:image" content="https://norimichitakesue2.github.io/rogue-manzai/art/og.png?v=3">
+<meta name="twitter:image" content="https://norimichitakesue2.github.io/rogue-manzai/art/share-v27.png">
 <meta name="twitter:image:alt" content="ローグ漫才　即興漫才カードゲーム">
 <link rel="icon" href="art/player0.webp?v=3">
 <link rel="preload" href="art/dialogue.woff" as="font" type="font/woff" crossorigin>
@@ -35,7 +35,6 @@
 <link rel="stylesheet" href="first.css">
 <link rel="stylesheet" href="stage.css">
 <link rel="stylesheet" href="gauge.css">
-<link rel="stylesheet" href="firstguide.css">
 <link rel="stylesheet" href="showtime.css">
 <link rel="stylesheet" href="judges.css">
 <link rel="stylesheet" href="sfx.css">
@@ -47,7 +46,8 @@
 <link rel="stylesheet" href="dialogue.css">
 <link rel="stylesheet" href="festival.css">
 <link rel="stylesheet" href="credit.css">
-<link rel="stylesheet" href="save.css">
+<link rel="stylesheet" href="save.css?v=27">
+<link rel="stylesheet" href="firstguide.css?v=27">
 </head>
 <body>
 <div id="theatre" aria-hidden="true"></div>
@@ -100,7 +100,7 @@
   <div class="desk" id="desk" data-state="wait">
    <div class="cue"><b id="promptTag" role="status" aria-live="polite"></b><span id="prompt"></span><button id="skipIntro" class="quiet">導入をスキップ</button><button id="nextLine" class="quiet">次のセリフ</button></div>
    <div id="prelude" hidden><span>導入中</span><div id="openingDots"></div><small>相方のフリが始まると手札が出ます</small></div>
-   <div id="coach" hidden><button id="guideText"></button><button id="guideSkip">スキップ</button></div>
+   <div id="coach" aria-live="polite" hidden><button id="guideText"></button><button id="guideSkip" aria-label="この舞台のガイドを終了">スキップ</button></div>
 
    <div class="basicbar" role="group" aria-label="基本行動"><button class="basicbtn" id="basicBoke" aria-keyshortcuts="Q" disabled><span>軽くボケる</span><small>小さくズラす</small><kbd>Q</kbd></button><button class="basicbtn pass" id="basicPass" aria-keyshortcuts="W" disabled><span>受けて続ける</span><small>期待を上げる</small><kbd>W</kbd></button></div>
    <div id="selection" hidden>
@@ -125,21 +125,21 @@
 <script src="rhythm.js"></script>
 <script src="judging.js"></script>
 <script src="styles.js"></script>
-<script src="encore.js"></script>
+<script src="encore.js?v=27"></script>
 <script src="growth.js"></script>
 <script src="material.js"></script>
-<script src="first.js"></script>
+<script src="first.js?v=27"></script>
 <script src="inn.js"></script>
 <script src="benchmark.js"></script>
-<script src="social.js"></script>
-<script src="coach.js"></script>
+<script src="social.js?v=27"></script>
+<script src="coach.js?v=27"></script>
 <script src="repertoire.js"></script>
 <script src="stories.js"></script>
 <script src="improv.js"></script>
 <script src="show.js"></script>
 <script src="gauge.js"></script>
-<script src="firstguide.js"></script>
-<script src="showtime.js"></script>
+<script src="firstguide.js?v=27"></script>
+<script src="showtime.js?v=27"></script>
 <script src="lines.js"></script>
 <script src="cards.js"></script>
 <script src="judges.js"></script>
@@ -149,7 +149,7 @@
 <script src="growthfx.js"></script>
 <script src="theater.js"></script>
 <script src="audience.js"></script>
-<script src="festival.js"></script>
-<script src="save.js"></script>
+<script src="festival.js?v=27"></script>
+<script src="save.js?v=27"></script>
 </body>
 </html>
