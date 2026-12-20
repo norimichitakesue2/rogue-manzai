@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100927">
+<title>ローグ漫才｜予選敗退</title>
+<link rel="canonical" href="https://norimichitakesue2.github.io/rogue-manzai/r30/q-04.html">
+<meta name="description" content="相方のフリに、どう返す？ 10ターンの漫才で客席を沸かせ、ふたりの持ちネタを育てて優勝を狙おう。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ローグ漫才">
+<meta property="og:title" content="ローグ漫才｜予選敗退">
+<meta property="og:description" content="相方のフリに、どう返す？ 10ターンの漫才で客席を沸かせ、ふたりの持ちネタを育てて優勝を狙おう。">
+<meta property="og:url" content="https://norimichitakesue2.github.io/rogue-manzai/r30/q-04.html">
+<meta property="og:image" content="https://norimichitakesue2.github.io/rogue-manzai/r30/q-04.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="ローグ漫才のふたりと大会結果　予選敗退">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ローグ漫才｜予選敗退">
+<meta name="twitter:description" content="相方のフリに、どう返す？ 10ターンの漫才で客席を沸かせ、ふたりの持ちネタを育てて優勝を狙おう。">
+<meta name="twitter:image" content="https://norimichitakesue2.github.io/rogue-manzai/r30/q-04.jpg">
+<meta name="twitter:image:alt" content="ローグ漫才のふたりと大会結果　予選敗退">
+<link rel="icon" href="art/player0.webp?v=3">
+<link rel="preload" href="art/dialogue.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="art/stage.webp" as="image">
+<link rel="preload" href="art/title.webp?v=3" as="image">
+<link rel="stylesheet" href="show.css">
+<link rel="stylesheet" href="arcade.css">
+<link rel="stylesheet" href="rhythm.css">
+<link rel="stylesheet" href="encore.css">
+<link rel="stylesheet" href="growth.css">
+<link rel="stylesheet" href="first.css">
+<link rel="stylesheet" href="stage.css">
+<link rel="stylesheet" href="gauge.css">
+<link rel="stylesheet" href="showtime.css">
+<link rel="stylesheet" href="judges.css">
+<link rel="stylesheet" href="sfx.css">
+<link rel="stylesheet" href="bubbletail.css">
+<link rel="stylesheet" href="growthfx.css">
+<link rel="stylesheet" href="finale.css">
+<link rel="stylesheet" href="wrapfix.css">
+<link rel="stylesheet" href="theater.css">
+<link rel="stylesheet" href="dialogue.css">
+<link rel="stylesheet" href="festival.css">
+<link rel="stylesheet" href="credit.css">
+<link rel="stylesheet" href="save.css?v=29">
+<link rel="stylesheet" href="firstguide.css?v=30">
+</head>
+<body>
+<div id="theatre" aria-hidden="true"></div>
+<section id="welcome" hidden aria-label="ローグ漫才">
+ <div class="splash" id="splash">
+  <div id="stars" aria-hidden="true"></div>
+  <h1><img src="art/title.webp?v=3" alt="ローグ漫才"></h1>
+  <div class="genre">即興漫才カードゲーム</div>
+  <div class="lead lead-l"><img src="art/player0.webp?v=3" alt=""><span>どうも〜！</span></div>
+  <div class="lead lead-r"><img src="art/player3.webp?v=3" alt=""><span>お願いします！</span></div>
+  <div class="stand" aria-hidden="true"></div>
+ </div>
+ <div class="start-actions">
+  <button class="primary" id="recruitDraw"><span>スタート</span></button>
+  <div id="plays" hidden></div>
+  <div class="draw-note"><button id="rates">コンビの抽選について</button><a class="credit" href="https://norimichitakesue2.github.io/entertainment-lab/" target="_blank" rel="noopener">制作：Norimichi Takesue</a></div>
+ </div>
+ <div class="utility"><button id="welcomeSound" class="quiet sound-toggle"></button><button class="quiet how" id="duoHelp">遊び方</button></div>
+</section>
+<div class="shell" id="game" hidden>
+ <header><img class="brand" alt="ローグ漫才" src="art/title.webp?v=3"><div class="route" id="route"></div>
+ <div class="tools"><button id="voice" class="quiet sound-toggle"></button><button id="help" class="quiet how">遊び方</button><button id="pause" class="quiet">一時停止</button></div></header>
+ <main>
+  <div class="board">
+   <div class="row stagetop"><h2 id="topic"></h2><span id="scene"></span><span class="turn">ターン <b id="clock"></b></span></div>
+   <div class="stage" id="stage">
+    <div class="dialogue" id="dialogue" aria-live="polite"></div>
+    <div class="actors"><div class="actor" id="actorL"><img id="spriteL" alt=""><label id="actorNameL"></label></div>
+    <div class="stand" aria-hidden="true"></div><div class="actor right" id="actorR"><img id="spriteR" alt=""><label id="actorNameR"></label></div></div>
+    <div class="crowd" id="crowd" aria-hidden="true"></div><div class="reaction" id="reaction"></div><div id="pop" aria-hidden="true"></div>
+   </div>
+   <div id="memoryStrip" hidden></div>
+   <div id="feedback" class="feedback" aria-live="polite"></div>
+  </div>
+  <aside>
+   <section class="scoring"><div class="scorehead">笑いポイント</div><span class="secret-note">得点は発表で</span><div class="points"><b id="score">0</b> <small id="goal"></small></div><div class="track"><div id="progress"></div></div></section>
+   <section class="air">
+    <div class="row"><h3>会場の空気</h3><strong id="airLabel"></strong></div>
+    <div class="meters">
+     <div class="meter laughs"><label>笑い <span id="lv"></span></label><div class="track"><div class="fill laughfill" id="lf"></div></div></div>
+     <button class="meter target" id="expectInfo" style="--target:50%" aria-expanded="false"><span class="metric">期待 <b id="ev"></b><i class="flag">/50</i></span><span class="track"><span class="fill expectfill" id="ef"></span></span></button>
+     <button class="meter target" id="tensionInfo" style="--target:23%" aria-expanded="false"><span class="metric">ズレ <b id="tv"></b><i class="flag">/23</i></span><span class="track"><span class="fill tensionfill" id="tf"></span></span></button>
+    </div>
+    <button id="condition" aria-expanded="false"></button>
+    <button id="meterHint" hidden aria-live="polite"></button>
+   </section>
+   <section class="duocard"><div id="profile"></div><button type="button" id="duoState" aria-label="相方の特性を詳しく見る"></button></section>
+   <div class="memory"><h3>客席が覚えていること</h3><div id="facts"></div></div>
+  </aside>
+  <div class="desk" id="desk" data-state="wait">
+   <div class="cue"><b id="promptTag" role="status" aria-live="polite"></b><span id="prompt"></span><button id="skipIntro" class="quiet">導入をスキップ</button><button id="nextLine" class="quiet">次のセリフ</button></div>
+   <div id="prelude" hidden><span>導入中</span><div id="openingDots"></div><small>相方のフリが始まると手札が出ます</small></div>
+   <div id="coach" aria-live="polite" hidden><button id="guideText"></button><button id="guideSkip" aria-label="この舞台のガイドを終了">スキップ</button></div>
+
+   <div class="basicbar" role="group" aria-label="基本行動"><button class="basicbtn" id="basicBoke" aria-keyshortcuts="Q" disabled><span>軽くボケる</span><small>小さくズラす</small><kbd>Q</kbd></button><button class="basicbtn pass" id="basicPass" aria-keyshortcuts="W" disabled><span>受けて続ける</span><small>話に乗る</small><kbd>W</kbd></button></div>
+   <div id="selection" hidden>
+    <div id="explain" role="group" aria-label="手札の説明" hidden>
+     <button id="doPlay"><small id="likelihood"></small><b id="playLabel">使う</b></button>
+     <div id="cardTip" aria-live="polite"></div><button id="dismissTip" aria-label="説明を閉じる">×</button>
+    </div>
+    <div id="handHint"></div>
+   </div>
+   <div class="hand" id="hand" role="group" aria-label="手札"></div>
+   <div class="toolbar">
+    <button id="deckBtn">山札 <b id="deckN"></b>　捨て札 <b id="discardN"></b></button>
+    <span id="cardnotice"></span><button id="howCards" aria-pressed="true">解説 ON</button><button id="skillBtn">スキル成長</button><button id="logBtn">会話履歴</button>
+   </div>
+  </div>
+ </main>
+</div>
+<div class="overlay off" id="overlay"><section class="modal" id="modal" role="dialog" tabindex="-1" aria-modal="true"></section></div>
+<script src="icons.js"></script>
+<script src="manzai.js?v=29"></script>
+<script src="wrapfix.js"></script>
+<script src="rhythm.js"></script>
+<script src="judging.js"></script>
+<script src="styles.js"></script>
+<script src="encore.js?v=29"></script>
+<script src="growth.js"></script>
+<script src="material.js"></script>
+<script src="first.js?v=30"></script>
+<script src="inn.js"></script>
+<script src="benchmark.js"></script>
+<script src="social.js?v=30"></script>
+<script src="coach.js?v=30"></script>
+<script src="repertoire.js"></script>
+<script src="stories.js"></script>
+<script src="improv.js"></script>
+<script src="show.js?v=29"></script>
+<script src="gauge.js"></script>
+<script src="firstguide.js?v=29"></script>
+<script src="showtime.js?v=29"></script>
+<script src="lines.js"></script>
+<script src="cards.js"></script>
+<script src="judges.js"></script>
+<script src="finale.js"></script>
+<script src="sfx.js"></script>
+<script src="bubbletail.js"></script>
+<script src="growthfx.js"></script>
+<script src="theater.js"></script>
+<script src="audience.js"></script>
+<script src="festival.js?v=29"></script>
+<script src="save.js?v=29"></script>
+</body>
+</html>
