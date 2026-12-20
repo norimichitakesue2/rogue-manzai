@@ -1,6 +1,6 @@
 'use strict';
 // Only preferences and guide completion are stored. Names, scores and skills stay in the current game.
-const gameURL='https://norimichitakesue2.github.io/rogue-manzai/?v=27';
+const gameURL='https://norimichitakesue2.github.io/rogue-manzai/?v=30';
 function readOption(key){try{return localStorage.getItem('manzai.'+key)}catch{return null}}
 function saveOption(key,value){try{localStorage.setItem('manzai.'+key,value)}catch{}}
 let guidePending=readOption('intro1')!=='done',cardNotes=readOption('explain')!=='off';

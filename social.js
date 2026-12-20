@@ -103,9 +103,21 @@ function shareText(v,scene){
  candidates.push(style+'\n'+summary,style+'\n'+score+'・'+result);
  return candidates.map(t=>t+'\n#ローグ漫才').find(t=>Array.from(t).length<=120);
 }
+// A static result page has its own card, even when X only receives the URL.
+// Keep the player's name, dialogue and individual score out of the path.
+function resultPath(v){
+ const l=['orthodox','absurd','schemer'].indexOf(run.duo.boke);
+ const r=['instant','pickup','wait'].indexOf(run.duo.partner);
+ const key=v.stage===0?(v.pass?'s':'q'):v.stage===1?(v.pass?'f':'m'):
+  (v.tie&&v.place<5?'t':'p')+v.place;
+ if(l<0||r<0||!/^(?:[qsmf]|p[1-5]|t[1-4])$/.test(key))return null;
+ return 'r30/'+key+'-'+l+(r+3);
+}
 function playLink(v,scene){
+ const path=resultPath(v),link=new URL(path?path+'.html':gameURL,gameURL);
  const id=packs.findIndex(p=>p.title===v.topic);
- return scene&&id>=0?gameURL+'&n='+id:gameURL;
+ if(scene&&id>=0)link.searchParams.set('n',id);
+ return link.href;
 }
 const shareURL=(text,link)=>'https://x.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(link);
 
@@ -225,11 +237,16 @@ function showShareCard(v,best,first){
    <div class="share-pager"><button data-prev aria-label="前の場面">‹</button><b aria-live="polite"></b><button data-next aria-label="次の場面">›</button></div>
    <div class="share-copy"><div></div><small></small></div>
    <div class="share-actions">
-    <button data-send hidden disabled>画像付きで共有</button>
-    <button data-paste hidden disabled>画像をコピーしてXへ ↗</button>
+    <button data-send hidden disabled>この画像を共有</button>
+    <button data-paste hidden disabled>画像をコピーしてXを開く</button>
     <small class="share-steps" role="status"></small>
     <button data-save disabled>画像を保存</button><button data-copy>投稿文をコピー</button>
-    <button type="button" data-post>文章とリンクだけでXへ ↗</button>
+    <button type="button" data-attach hidden>投稿文を入れてXを開く</button>
+    <section class="link-card">
+     <img class="link-art" alt="リンク用の大会結果画像">
+     <div><b>リンク用の画像</b><p>コンビと大会結果を表示</p></div>
+     <button type="button" data-post>Xで投稿（文章とリンク）</button>
+    </section>
     <div class="share-retry" hidden>
      <small role="status"></small>
      <a target="_self" rel="noreferrer">このタブでXを開く</a>
@@ -245,12 +262,17 @@ function showShareCard(v,best,first){
  const retry=find('.share-retry'),direct=find('a'),feedback=find('.share-retry small');
  const top=find('[data-best]'),only=find('[data-only]'),pager=find('.share-pager b'),body=find('.share-copy div');
  const total=s.history.length;
+ const attach=find('[data-attach]'),linkArt=find('.link-art');
+ const path=resultPath(v);
+ if(path){linkArt.src=path+'.jpg';linkArt.alt=shareResult(v)+' リンク用画像'}
+ else linkArt.hidden=true;
+
  if(!v.best.result.gain)top.textContent='最初の一幕';
 
  let turn=best,version=0,url='',file=null,message='';
  const paste=find('[data-paste]'),steps=find('.share-steps');
  const canPaste=!!(window.isSecureContext&&window.ClipboardItem&&navigator.clipboard?.write);
- const hint='画像を保存 → Xを開く → 写真ボタンから添付';
+ const hint='画像を保存し、Xの写真ボタンから添付してください。';
  let png=null;
  function launch(){
   const launched=openComposer(direct.href);
@@ -271,7 +293,7 @@ function showShareCard(v,best,first){
   find('.share-copy small').textContent=link;
   message=text+'\n'+link;
   body.textContent=text;direct.href=shareURL(text,link);
-  retry.hidden=true;post.textContent='文章とリンクだけでXへ ↗';
+  retry.hidden=true;attach.hidden=true;
   top.setAttribute('aria-pressed',String(index===best));
   only.setAttribute('aria-pressed',String(!scene));
   pager.textContent=scene?(turn+1)+' / '+total+' ターン　＋'+scene.gain+'点':'セリフなし';
@@ -285,24 +307,28 @@ function showShareCard(v,best,first){
   png=blob;steps.textContent=hint;
   img.alt=duoName()+'　'+(scene?v.topic+'　'+[scene.setup,scene.action,scene.line,scene.reply].join(' '):'')+'　'+v.style.title+'　'+shareResult(v)+' '+v.score+'点';
   img.src=url;img.hidden=false;status.hidden=true;save.disabled=false;
-  if(navigator.canShare&&navigator.share&&typeof File==='function'){
+  if(navigator.share&&typeof File==='function'){
    try{
     const f=new File([blob],'manzai-'+v.score+'.png',{type:'image/png'});
-    if(navigator.canShare({files:[f],text:message})){
-     file=f;native.disabled=native.hidden=false;
-     steps.textContent='共有先でXを選び、画像と本文を確認。本文が入らないときは「投稿文をコピー」を使えます。';
+    const data={files:[f],text:message};
+    if(navigator.canShare?.(data))file=data;
+    else if(navigator.canShare?.({files:[f]}))file={files:[f]};
+    if(file){
+     native.disabled=native.hidden=false;
+     native.textContent=file.text?'この画像と投稿文を共有':'この画像を共有';
+     steps.textContent=file.text?'Xでこの縦長画像が付いているか確認。横長のリンク画像しか出ないときは、画像を保存して添付してください。':'「投稿文をコピー」してから画像を共有し、Xで本文を貼り付けてください。';
     }
    }catch{}
   }
   if(!file&&canPaste){
    paste.hidden=paste.disabled=false;
-   steps.textContent='Xが開いたら、投稿欄に画像を貼り付けてください。';
+   steps.textContent='Xの投稿欄に画像を貼り付けると、この縦長画像を載せられます。';
   }
  }
  find('[data-prev]').onclick=()=>select((turn+total-1)%total);
  find('[data-next]').onclick=()=>select((turn+1)%total);
  top.onclick=()=>select(best);only.onclick=()=>select(null);
- post.onclick=launch;
+ attach.onclick=post.onclick=launch;
  paste.onclick=async()=>{
   const key=version;
   if(!png)return;
@@ -320,12 +346,12 @@ function showShareCard(v,best,first){
   if(!url)return;
   const link=document.createElement('a');
   link.href=url;link.download='manzai-'+(v.stage+1)+'-'+v.score+'.png';panel.append(link);link.click();link.remove();
-  steps.textContent='Xの写真ボタンから保存した画像を添付。保存できない場合は画像を長押ししてください。';
+  attach.hidden=false;steps.textContent='次にXを開き、写真ボタンから保存した画像を添付してください。保存できないときは画像を長押し。';attach.scrollIntoView({block:'nearest'});
  };
  native.onclick=async()=>{
   if(!file)return;
   const key=version;
-  try{await navigator.share({files:[file],text:message})}
+  try{await navigator.share(file)}
   catch(err){if(key===version&&err.name!=='AbortError')steps.textContent='画像共有を開けませんでした。'+hint}
  };
  copy.onclick=async()=>{

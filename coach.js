@@ -142,7 +142,7 @@ function openPlaybook(){
  <p>「割り込みOK」なら、相方の話を遮ってボケられるよ。「あなたの番」では選ぶまで待ってくれる。</p>
  <p>解説中は「使う」か、同じ札をもう一度押すと決定。解説OFFならタップですぐ使えるよ。</p>
  <p>Q・W で基本行動、1〜5 で手札を選択。Esc で札の解説を閉じる。</p></details>
- <details><summary>プレイ記録とシェア</summary><p>ガイドと解説の設定はこのブラウザに保存されます。シェア画像と投稿文にはコンビ名が入ります。「結果だけ」ならネタとセリフは載りません。</p><p>一幕を選ぶと、リンク先で同じネタに挑戦できます。手札や会話は毎回変わります。</p></details>
+ <details><summary>プレイ記録とシェア</summary><p>ガイドと解説の設定はこのブラウザに保存されます。シェア画像と投稿文にはコンビ名が入ります。「結果だけ」ならネタとセリフは載りません。</p><p>リンクの画像にはコンビと大会結果が表示されます。セリフや得点を画像に入れたい場合は、縦長の画像を添付してください。一幕を選ぶと、リンク先で同じネタに挑戦できます。手札や会話は毎回変わります。</p></details>
  ${s&&!s.ended&&s.phase==='ready'&&!paused?'<button class="primary" id="tourAgain">画面の説明をもう一度見る</button>':''}
  ${s&&!s.ended?'<button class="secondary" id="guideAgain">'+(s.guided?'この舞台のガイドを終了':'この舞台でガイドを再開')+'</button>':!s?'<button class="secondary" id="guideAgain">次のコンビで初回ガイドを見る</button>':''}
  <button class="primary" id="back">${close}</button></div>`,'help');

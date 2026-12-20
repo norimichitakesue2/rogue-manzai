@@ -90,3 +90,14 @@ html:has(#stageTour[open]){overflow:hidden}
 #stageTour .tour-scroll{overflow-y:auto}
 #stageTour .tour-scroll:before{display:none}
 #tourCopy b{word-break:keep-all}
+
+
+.share-card .link-card,.share-card [data-attach]{grid-column:1/-1}
+.share-card .link-card{background:#130c23;border:1px solid #75658a;border-radius:8px;display:grid;grid-template-columns:37% 1fr;align-items:center;gap:7px 10px;padding:8px}
+.share-card .link-art{width:100%;aspect-ratio:2;display:block;border-radius:4px}
+.share-card .link-card div{font-size:14px;line-height:1.45;text-align:left;color:#fff1ce}
+.share-card .link-card p{font-size:13px;color:#dfd0fc;margin:2px 0 0}
+.share-card .link-card [data-post]{width:100%}
+.share-card .share-actions [data-attach]{color:#241632;background:#7cf1d2}
+.share-card .share-actions:not(:has([data-send]:not([hidden]),[data-paste]:not([hidden]))) [data-save]{color:#241632;background:#ffdc64}
+@media(max-width:680px){.share-card .share-art{width:min(100%,29dvh)}}
