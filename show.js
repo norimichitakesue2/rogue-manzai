@@ -41,11 +41,13 @@ function returnLine(id,b,prev){
   if(last&&line&&!s.seen.has(line[0]))return certify({line:line[0],reply:line[1],kind:'link',pose:'',fact:null},b,{deviation:'link',requires:[last.label],recalled:last.label});
  }
  let last=s.shared.findLast(x=>x.turn===s.turn-1&&!x.withdrawn&&sharedHas(x.label));
+ // Only a joke is worth saying twice. A plain answer is not quoted back.
+ if(prev&&prev.root===b.root&&last&&(prev.fit<.65||['basicPass','serious'].includes(prev.id)))return authored('small');
  if(prev&&prev.root===b.root&&last){
   const echo=prev.line.replace(/（.*?）/g,'').split(/[。！]/).filter(Boolean).at(-1);
-  if(echo&&echo.length<=26){
+  if(echo&&echo.length<=26&&!/[「」『』]/.test(echo)){
    const retorts={station:'駅までに同じ話、何周してんねん！',walls:'隣の人も二回聞いとるぞ！',owner:'家賃みたいに毎月その話すんの？',menu:'その話のおかわりは頼んでへん！',drink:'飲み放題にそのくだりも入ってんの？',robot:'お前の方がリピート再生しとるやん！',boss:'社長の話は長いって、こういうことか！',chair:'同じ話で座り直さすな！',resume:'その一行、太字にしといたらええやろ！'};
-   return certify({line:'「'+echo+'」ですからね。'+b.normal,reply:retorts[b.root]||'そこ、もう一回言うほど大事やったん？',kind:'build',pose:'',fact:b.ordinary},b,{deviation:'echo',requires:[last.label],recalled:last.label,commit:b.ordinary});
+   return certify({line:(/です$/.test(echo)?'「'+echo.slice(0,-2)+'」ですからね。':'もう一回言いますけど、「'+echo+'」。')+b.normal,reply:retorts[b.root]||'そこ、もう一回言うほど大事やったん？',kind:'build',pose:'',fact:b.ordinary},b,{deviation:'echo',requires:[last.label],recalled:last.label,commit:b.ordinary});
   }
   return authored('small');
  }
@@ -96,7 +98,7 @@ function showLobby(fresh=false){
  ${run.stage?`<div class="marquee-name">${esc(duoName())}</div>`:nameField()}
  <div class="duo-grid">${person('boke')}${person('partner')}</div>
  <div class="rank-note">Aは得意技が強く、Cは成長が速い${run.guide?'　<span>初回ガイド付き</span>':''}</div>
- <div class="ticket"><div><small>${venue.name}　10ターン　ネタ変更</small>${topicSelector()}</div><div>${isFinal()?'<small>優勝条件</small><strong>5組中1位</strong>':'<small>通過ライン</small><strong>'+stageTargets[run.stage]+'点</strong>'}</div></div>
+ <div class="ticket"><div><small>${venue.name}　10ターン　お題</small><strong>${wheelDone()?esc(run.order[run.stage].title):'ルーレットで決定！'}</strong></div><div>${isFinal()?'<small>優勝条件</small><strong>5組中1位</strong>':'<small>通過ライン</small><strong>'+stageTargets[run.stage]+'点</strong>'}</div></div>
  ${bitBanner()}
  ${isFinal()?rivalLineup():''}
  ${run.bonus?'<button class="bonus" id="getBonus">'+glyph('gift')+'進出ボーナスを選ぶ<small>今回の開演前まで</small></button>':run.bonusText?'<div class="bonus-done">'+esc(run.bonusText)+'</div>':''}
@@ -104,11 +106,11 @@ function showLobby(fresh=false){
  <div class="sub-actions"><button class="secondary" id="viewDeck">${glyph('deck')}デッキ確認</button><button class="secondary" id="viewSkills">${glyph('growth')}スキル成長</button></div>
  `,'duo');
  wireName();
- wireTopic();
+
  if($('bitExplain'))$('bitExplain').onclick=()=>{const t=$('bitHint');t.hidden=!t.hidden;$('bitExplain').setAttribute('aria-expanded',String(!t.hidden))};
  $('viewDeck').onclick=()=>showPreparation('deck');
  $('viewSkills').onclick=()=>showPreparation('skills');
- $('stageStart').onclick=()=>{if(!run.stage)confirmName();chime('buy');startStage()};
+ $('stageStart').onclick=()=>{if(!run.stage)confirmName();chime('tap');showRehearsal()};
  if($('getBonus'))$('getBonus').onclick=rewards;
  if(fresh){$('modal').classList.add('dealing');confetti($('modal'),22)}
 }
@@ -174,13 +176,14 @@ function cue(){
 
  const rhythm=lightCue();
  if(s.beat.final)return [key,rhythm?'小ボケは読まれ気味。どう締める？':'最後のひと言。どんなオチで締める？'];
- if(s.beat.pickup)return [key,'相方が拾った「'+castText(s.beat.recalled)+'」を広げるチャンス'];
- if(s.held&&s.beat.requires.includes(s.held.fact))return [key,'「'+castText(s.held.fact)+'」を泳がせ中！'];
+ if(s.beat.pickup)return [key,'相方が拾った「'+innerQuote(castText(s.beat.recalled))+'」を広げるチャンス'];
+ if(s.held&&s.beat.requires.includes(s.held.fact))return [key,'「'+innerQuote(castText(s.held.fact))+'」を泳がせ中！'];
  if(s.tension>58&&s.expect<28)return [key,'客席が困惑ぎみ。自然な会話で立て直せる'];
  if(s.phase==='talk')return [key,'話の途中から選べます'];
+ if(s.beat.iv?.turn===6)return [key,jobQuestion(s.beat.iv)];
  if(rhythm?.pattern)return [key,'同じ流れの'+rhythm.pattern.cycle+'周目。次はどう崩す？'];
  if(rhythm)return [key,'小ボケ'+rhythm.streak+'連続になるよ。間を変える？'];
- if(s.beat.recalled||s.beat.active)return [key,'「'+castText(s.beat.recalled||s.beat.fact)+'」の続き、どう返す？'];
+ if(s.beat.recalled||s.beat.active)return [key,'「'+innerQuote(castText(s.beat.recalled||s.beat.fact))+'」の続き、どう返す？'];
  if(s.straight)return [key,'フリが効いている。次はどうズラす？'];
  if(!s.turn)return [key,'相方のフリにどう返す？'];
  return [key,'基本行動か、手札を1枚選ぼう'];
@@ -188,7 +191,7 @@ function cue(){
 function render(){
  if(!s)return;
  const b=s.beat,mode=run.duo.partner;
- $('scene').textContent=s.opening?'導入':s.closing||s.ended?'終演':b?.name||'';
+ renderSituation();
  $('stage').dataset.phase=s.phase;
  $('actorL').className='actor '+s.pose+(s.speaking==='L'?' speaking':'');
  $('actorR').className='actor right'+(s.speaking==='R'?' speaking':'')+(s.opening&&s.speechId<=2?' bow':'');
@@ -282,7 +285,7 @@ function nextVenue(){
 function rewards(){
  if(!run.bonus)return;
  rewardOptions=run.bonus;
- modal(`<div class="eyebrow">進出ボーナス</div><h2>デッキを整える</h2><p>${venues[run.stage].name}のネタは「${run.order[run.stage].title}」。開演前にひとつ選べます。</p>
+ modal(`<div class="eyebrow">進出ボーナス</div><h2>デッキを整える</h2><p>${venues[run.stage].name}のお題は${wheelDone()?'「'+run.order[run.stage].title+'」':'ルーレットで決まります'}。開演前にひとつ選べます。</p>
  ${rewardOptions.map((r,i)=>{const id=r.id||run.deck[r.idx].id;return `<button class="reward" data-cat="${D(id).cat}" data-r="${i}"><span>${glyph(id)}</span><div>${D(id).n}<small>${r.type==='add'?D(id).cat+' ｜ '+esc(effectOf(id)):r.type==='upgrade'?'札を1枚強化。話に合うと獲得点がアップ。':'この札を1枚外し、ほかの札を引きやすくする。'}</small></div><b>${r.type==='add'?'追加':r.type==='upgrade'?'強化':'削除'}</b></button>`}).join('')}
  <button class="secondary" id="skip">今は選ばずに開演前へ</button>`,'reward');
  $('modal').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>reward(+b.dataset.r));$('skip').onclick=()=>showLobby()
@@ -308,6 +311,8 @@ document.addEventListener('keydown',e=>{
  if($('stageTour')||e.isComposing||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
  if(e.key==='Escape'){
   if(!modalMode&&!$('meterHint').hidden){hideHint();return}
+  if(modalMode==='rehearsal'){$('rhBack').click();return}
+  if(modalMode==='wheel'){$('twBack').click();return}
   if(modalMode==='lesson'){showResult();return}
   if(!modalMode&&s?.inspected){clearTip();return}
   if(modalMode==='announcement')$('skipReveal').click();

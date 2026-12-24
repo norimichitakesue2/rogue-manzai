@@ -43,7 +43,7 @@ function basis(v){
 function showStanding(v){return v.percentile.percent<=50}
 function standingLabel(v){
  if(!showStanding(v))return '';
- return 'この舞台で上位 '+v.percentile.percent+'%　<small>'+basis(v)+'同点含む</small>';
+ return (v.percentile.actual?'この舞台で上位 ':'テストプレイと比べて上位 ')+v.percentile.percent+'%　<small>'+basis(v)+'</small>';
 }
 
 // The whole share is derived locally from the played turn, including interruptions.
@@ -192,7 +192,7 @@ async function renderPoster(v,scene){
    label('▶ '+scene.action,221,351,33,272);
   }
  }else{
-  label('ふたりの芸風',540,342,45,915,mint);
+  label('ふたりの芸風は「'+styleType(v.style)[0]+'」',540,342,45,915,mint);
   if(Array.from(v.style.title).length<=14)label(v.style.title,540,483,94,913,gold);
   else lines(v.style.title,540,495,910,216,92,gold);
  }
@@ -211,6 +211,84 @@ async function renderPoster(v,scene){
  return new Promise((ok,fail)=>canvas.toBlob(blob=>blob?ok(blob):fail(Error('PNG')),'image/png'));
 }
 
+// The whole act as a script: every question, answer and comeback, in order.
+// Only lines already shown on stage are used; nothing about the player is added.
+function scriptRecap(){return typeof stageReview==='function'&&s.history.length?stageReview():null}
+function scriptText(v){
+ const r=scriptRecap(),title=r?'『'+r.title+'』':'',team='「'+duoName()+'」';
+ const options=[
+  '【'+v.topic+'】'+title+'\n'+team+'で10往復のネタを作りました。\n'+v.score+'点・'+shareResult(v),
+  '【'+v.topic+'】'+title+'\n'+team+' '+v.score+'点・'+shareResult(v),
+  title+'\n'+v.score+'点・'+shareResult(v)];
+ return options.map(t=>t+'\n#ローグ漫才').find(t=>Array.from(t).length<=120)||options.at(-1);
+}
+async function renderScript(v){
+ const load=src=>new Promise((ok,fail)=>{const img=new Image();img.onload=()=>ok(img);img.onerror=fail;img.src=src});
+ const [logo]=await Promise.all([load('art/title.webp?v=3'),document.fonts?.load('700 48px "Yose Maru"','漫才').catch(()=>{})]);
+ const r=scriptRecap(),marks=new Map((r?.items||[]).map(x=>[x.turn,x.label]));
+ const turns=s.history.map((_,t)=>shareScene(v,t)).filter(Boolean);
+ const W=1080,ink='#190e2b',gold='#ffdc62',cream='#fff6df',mint='#7cffe0',sky='#bfe6ff';
+ const font=n=>'700 '+n+'px "Yose Maru","Hiragino Sans","Yu Gothic",sans-serif';
+ const probe=document.createElement('canvas').getContext('2d');
+ function wrap(txt,size,w){
+  probe.font=font(size);
+  const units=speechLayout.unitsOf(txt),widths=[0];
+  for(const u of units)widths.push(widths.at(-1)+probe.measureText(u.value).width);
+  const cuts=[0,...speechLayout.breaks(units,widths,w),units.length];
+  return cuts.slice(1).map((end,i)=>units.slice(cuts[i],end).map(u=>u.value).join('')).filter(Boolean);
+ }
+ // Lay out once, then draw on a canvas of the measured height.
+ const L=168,TW=W-L-64,who=[actorName('R'),actorName('L'),actorName('R')];
+ let size=34;
+ const layout=()=>turns.map(x=>{
+  const rows=[[x.setup||'（相方の話に割り込む）',size-4,sky,0],[x.line,size,cream,1],[x.reply,size,gold,2]]
+   .map(([txt,n,c,k])=>({k,n,c,rows:wrap(txt,n,TW-118)}));
+  return {x,rows,h:rows.reduce((a,b)=>a+b.rows.length*b.n*1.32,0)+30};
+ });
+ let blocks=layout(),body=blocks.reduce((a,b)=>a+b.h,0);
+ while(body>2050&&size>26){size-=2;blocks=layout();body=blocks.reduce((a,b)=>a+b.h,0)}
+ const head=r?.sub?380:330,WAVE=190,H=Math.ceil(head+body+210+WAVE);
+ const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
+ const g=canvas.getContext('2d');
+ const box=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+ function label(txt,x,y,n,max,color,align='center'){
+  g.font=font(n);g.textBaseline='middle';g.textAlign=align;g.fillStyle=color;
+  const width=g.measureText(txt).width;
+  if(width>max)g.font=font(Math.floor(n*max/width));
+  g.fillText(txt,x,y,max);
+ }
+ box(0,0,W,H,ink);box(15,15,W-30,H-30,gold);box(22,22,W-44,H-44,'#27193e');
+ g.drawImage(logo,46,34,300,100);
+ label(duoName(),700,86,50,620,cream);
+ box(60,152,W-120,4,'#77537a');
+ label(r?'演目「'+v.topic+'」　ネタ台本':'ネタ台本',W/2,196,34,940,gold);
+ label(r?'『'+r.title+'』':'演目「'+v.topic+'」',W/2,262,60,960,cream);
+ if(r?.sub)label(r.sub,W/2,322,30,940,mint);
+ let y=head;
+ for(const [i,b] of blocks.entries()){
+  if(i)box(L-8,y-14,W-L-56,2,'#4a3560');
+  const t=b.x.turn,mark=marks.get(t);
+  label('T'+(t+1),104,y+22,34,90,mark?gold:'#a98fbf');
+  if(mark)label(mark,104,y+62,24,100,mint);
+  for(const part of b.rows){
+   const step=part.n*1.32;
+   label(who[part.k],L,y+step/2,Math.round(part.n*.8),108,part.k===1?mint:'#c9b4dc','left');
+   part.rows.forEach((row,j)=>label(row,L+118,y+step*(j+.5),part.n,TW-118,part.c,'left'));
+   y+=step*part.rows.length;
+  }
+  y+=30;
+ }
+ // The laugh of each turn as one thin row of bars, tallest in gold.
+ const wy=H-190-24,gains=s.history.map(x=>Math.max(0,x.gain)),peak=Math.max(1,...gains),slot=(W-L-64)/gains.length;
+ label('ウケの波',104,wy-70,24,100,gold);
+ gains.forEach((n,i)=>{const h=Math.max(4,Math.round(n/peak*104)),x=L+slot*i;box(x+8,wy-34-h,slot-16,h,n===peak?gold:marks.has(i)?mint:'#5b4580');label('T'+(i+1),x+slot/2,wy-14,22,slot,n===peak?gold:'#a98fbf')});
+ box(28,H-190,W-56,6,gold);
+ label(shareResult(v),360,H-126,46,600,mint);
+ box(700,H-172,4,96,'#765486');
+ label(v.score+'点',880,H-126,80,300,gold);
+ label('#ローグ漫才',W/2,H-56,26,600,'#c9b4dc');
+ return new Promise((ok,fail)=>canvas.toBlob(blob=>blob?ok(blob):fail(Error('PNG')),'image/png'));
+}
 function bindSharing(v){
  const button=$('sharePeek'),thumb=button.querySelector('img');
  const best=v.best.result.gain>0?v.best.turn:0;
@@ -229,11 +307,11 @@ function showShareCard(v,best,first){
  panel.className='share-card';
  panel.setAttribute('aria-labelledby','shareCaption');
  panel.innerHTML=`<button class="share-close" aria-label="閉じる">×</button>
- <h2 id="shareCaption">どの一幕をシェアする？</h2>
+ <h2 id="shareCaption">何をシェアする？</h2>
  <div class="share-grid">
   <div class="share-art"><img hidden alt=""><span role="status">画像を準備中…</span></div>
   <div class="share-controls">
-   <div class="share-tabs"><button data-best>今日のベスト</button><button data-only>結果だけ</button></div>
+   <div class="share-tabs"><button data-script>ネタ台本</button><button data-best>今日のベスト</button><button data-only>結果だけ</button></div>
    <div class="share-pager"><button data-prev aria-label="前の場面">‹</button><b aria-live="polite"></b><button data-next aria-label="次の場面">›</button></div>
    <div class="share-copy"><div></div><small></small></div>
    <div class="share-actions">
@@ -260,7 +338,7 @@ function showShareCard(v,best,first){
  const find=sel=>panel.querySelector(sel),img=find('img'),status=find('.share-art span'),notice=find('.share-tip');
  const save=find('[data-save]'),native=find('[data-send]'),copy=find('[data-copy]'),post=find('[data-post]');
  const retry=find('.share-retry'),direct=find('a'),feedback=find('.share-retry small');
- const top=find('[data-best]'),only=find('[data-only]'),pager=find('.share-pager b'),body=find('.share-copy div');
+ const top=find('[data-best]'),only=find('[data-only]'),scriptTab=find('[data-script]'),pager=find('.share-pager b'),body=find('.share-copy div');
  const total=s.history.length;
  const attach=find('[data-attach]'),linkArt=find('.link-art');
  const path=resultPath(v);
@@ -287,25 +365,27 @@ function showShareCard(v,best,first){
  async function select(index){
   const key=++version;
   clear();
-  const scene=shareScene(v,index);
+  const script=index==='script';
+  const scene=script?null:shareScene(v,index);
   if(scene)turn=index;
-  const text=shareText(v,scene),link=playLink(v,scene);
+  const text=script?scriptText(v):shareText(v,scene),link=playLink(v,scene);
   find('.share-copy small').textContent=link;
   message=text+'\n'+link;
   body.textContent=text;direct.href=shareURL(text,link);
   retry.hidden=true;attach.hidden=true;
   top.setAttribute('aria-pressed',String(index===best));
-  only.setAttribute('aria-pressed',String(!scene));
-  pager.textContent=scene?(turn+1)+' / '+total+' ターン　＋'+scene.gain+'点':'セリフなし';
+  only.setAttribute('aria-pressed',String(!scene&&!script));
+  scriptTab.setAttribute('aria-pressed',String(script));
+  pager.textContent=script?total+'往復の台本':scene?(turn+1)+' / '+total+' ターン　＋'+scene.gain+'点':'セリフなし';
   native.hidden=paste.hidden=native.disabled=paste.disabled=save.disabled=true;copy.textContent='投稿文をコピー';
   status.textContent='画像を準備中…';status.hidden=false;
   notice.textContent='';steps.textContent='';
-  const blob=await (index===best?first:renderPoster(v,scene).catch(()=>null));
+  const blob=await (script?renderScript(v).catch(()=>null):index===best?first:renderPoster(v,scene).catch(()=>null));
   if(key!==version||!panel.open)return;
   if(!blob){status.textContent='画像を作成できませんでした';notice.textContent='文章とリンクでシェアできます。';return}
   url=URL.createObjectURL(blob);
   png=blob;steps.textContent=hint;
-  img.alt=duoName()+'　'+(scene?v.topic+'　'+[scene.setup,scene.action,scene.line,scene.reply].join(' '):'')+'　'+v.style.title+'　'+shareResult(v)+' '+v.score+'点';
+  img.alt=script?duoName()+'のネタ台本　'+v.topic+'　'+s.history.map(x=>castText(x.line)+' '+castText(x.reply)).join(' '):duoName()+'　'+(scene?v.topic+'　'+[scene.setup,scene.action,scene.line,scene.reply].join(' '):'')+'　'+v.style.title+'　'+shareResult(v)+' '+v.score+'点';
   img.src=url;img.hidden=false;status.hidden=true;save.disabled=false;
   if(navigator.share&&typeof File==='function'){
    try{
@@ -327,7 +407,7 @@ function showShareCard(v,best,first){
  }
  find('[data-prev]').onclick=()=>select((turn+total-1)%total);
  find('[data-next]').onclick=()=>select((turn+1)%total);
- top.onclick=()=>select(best);only.onclick=()=>select(null);
+ top.onclick=()=>select(best);only.onclick=()=>select(null);scriptTab.onclick=()=>select('script');
  attach.onclick=post.onclick=launch;
  paste.onclick=async()=>{
   const key=version;
@@ -367,5 +447,5 @@ function showShareCard(v,best,first){
  find('.share-close').onclick=()=>panel.close();
  panel.onkeydown=e=>e.stopPropagation();
  panel.onclose=()=>{version++;clear();panel.remove()};
- panel.showModal();select(best);
+ panel.showModal();select(s.history.length>=3?'script':best);
 }

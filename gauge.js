@@ -17,7 +17,7 @@
  function burst(meter){meter.classList.remove('burst');void meter.offsetWidth;meter.classList.add('burst')}
  function applyGauge(){
   if(!s||!$('expectInfo'))return;
-  const E=Math.round(s.expect),T=Math.round(s.tension),setup=afterSetup()&&bigRoute(s.expect,s.tension)!=='release';
+  const E=Math.round(s.expect),T=Math.round(s.tension),setup=(afterSetup()||plannedBig())&&bigRoute(s.expect,s.tension)!=='release';
   const ei=$('expectInfo'),ti=$('tensionInfo'),ef=ei.querySelector('.flag'),tf=ti.querySelector('.flag');
   goal(ei);goal(ti);
   const eGoal=setup?35:50,eOk=E>=eGoal,tOk=T>=deviation.min;
@@ -45,10 +45,11 @@
   }
   const lit=[...$('hand').children].some((b,i)=>b.classList.contains('suggest')&&s.hand[i]&&boldMove(s.hand[i].id));
   const key=s.closing||s.ended?'end':route?(lit?'go':'wait'):'line';
+  const holding=s.hand.some(c=>c&&boldMove(c.id)),lastTurn=s.turn>=TOTAL_TURNS-1;
   const text=key==='end'?'演技終了　審査中':key==='go'?
-   (route==='release'?'ズレ解放！ 光る札で大ボケ':'フリ成功！ 光る札で大ボケ'):
-   key==='wait'?canAct()?'大ボケの条件達成　手札待ち':'大ボケの条件達成':
-   (setup?'期待あと'+(35-E)+'で大ボケ':tOk?'期待あと'+(50-E)+'でズレ解放':eOk?'ズレあと'+(23-T)+'で解放':'期待50・ズレ23で大ボケ');
+   (route==='release'?'大チャンス！ 光る札で大ボケ':'今が好機！ 光る札で大ボケ'):
+   key==='wait'?!canAct()?'大ボケの準備OK':lastTurn?'最後は、今の話に合う札で':holding?'準備OK　今の大ボケ札は話に合わない':'準備OK　大ボケ札が来たら好機':
+   (setup?'期待があと'+(35-E)+'で大ボケの好機':tOk?'期待があと'+(50-E)+'で大ボケの好機':eOk?'ズレがあと'+(23-T)+'で大ボケの好機':'期待50とズレ23で大ボケの好機');
   // coach.js 側が毎回 textContent を書き換えるので、文言で比べる
   if(r.dataset.say!==key||r.textContent!==text||!r.querySelector('.ri')){
    const wasGo=r.dataset.say==='go'||r.dataset.say==='wait';

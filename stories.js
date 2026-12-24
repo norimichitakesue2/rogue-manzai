@@ -13,6 +13,11 @@ function welcomeInvite(){
 function tourOrder(){
  const list=shuffle(packs.slice(0,-1)).slice(0,3);
  if(Math.random()<1/3)list[2]=packs.at(-1);
+ if(!invitedTopic){
+  const i=list.indexOf(packs[2]);
+  if(i>0)list[i]=list[0];
+  list[0]=packs[2];
+ }
  if(invitedTopic){
   const dest=invitedTopic.finalOnly?2:0,old=list.indexOf(invitedTopic);
   if(old>=0)list[old]=list[dest];
@@ -20,19 +25,6 @@ function tourOrder(){
   invitedTopic=null;
  }
  return list;
-}
-function topicSelector(){
- const played=run.order.slice(0,run.stage);
- const choices=packs.map((p,i)=>played.includes(p)||p.finalOnly&&!isFinal()?'':`<option value="${i}" ${p===run.order[run.stage]?'selected':''}>${p.finalOnly?'【決勝限定】':''}${esc(p.title)}</option>`);
- return `<label class="pick-topic"><strong id="playTitle">${esc(run.order[run.stage].title)}</strong><select id="pickTopic" aria-label="今回のネタを変更">${choices.join('')}</select></label>`;
-}
-function wireTopic(){
- $('pickTopic').onchange=e=>{
-  const p=packs[+e.target.value],i=run.order.indexOf(p);
-  if(!p||p.finalOnly&&!isFinal()||i>=0&&i<run.stage)return;
-  if(i>run.stage)run.order[i]=run.order[run.stage];
-  run.order[run.stage]=p;$('playTitle').textContent=p.title;chime('card');
- };
 }
 function openingFor(pack){
  const pi=packs.indexOf(pack),entry=pick(repertoire[pi].opens);
@@ -84,6 +76,7 @@ function returnToStory(pi,t,line){
  if(pi===6&&/十秒前|十年前|喫茶店|戻す|戻った|挨拶|「ど」|もう一人/.test(line))return line;
  if(t===8&&pi===7&&sawCue('tanaka'))return '田中さんのことやけど、'+line;
  if(t===8&&pi===7&&sharedHas(repertoire[7].light)&&!sharedHas(routines[7][0].fact)&&!sharedHas(routines[7][2].fact))return '半額シールの人やけど、'+line;
+ if(/^(お|あ|さあ|ほな)、/.test(line))return line;
  if(/レシート|喫茶店|予選|準決勝|ズボン|靴|船長|配膳ロボ|証拠|朝は|退去|部屋の鍵|昇進|騒音|合否|家の前|マイクに向き|ごちそうさま|画面|映像|背中|カード一周/.test(line))return line;
  if(t===2&&pi===8&&!sawCue('shoes')&&!sharedHas(routines[8][0].fact))return '靴をそろえる速さで勝負やな。'+line;
  return setting+line;

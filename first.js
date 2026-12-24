@@ -15,58 +15,60 @@ const favoured={
  schemer:['serious','ask','rewind','repeat','encore','whisper']
 };
 const cardNotesById={
- basicBoke:'手札の「小ボケ」と合わせて3連続目から、少しずつ客席が慣れる。',
+ basicBoke:'話に沿ってひと笑い。「小ボケ」と合わせて3回続くと、客席が慣れてくる。',
  basicPass:'相方の話に乗って会話を続ける。手札はそのまま。',
- small:'「軽くボケる」より基礎点は2点高い。客席には同じリズムで聞こえる。',
- big:'フリ直後に＋9点。ズレ解放なら最大＋26点。',
- ride:'相方の話に乗って設定を広げ、ズレをためる。',
- serious:'真面目に答えて期待とズレを上げる。次の大ボケの準備に。',
- tease:'今の質問に絡めて相方をいじる。話が進むと効果的。',
- rewind:'最初の話題を別の場面に持ち込んで伏線を回収。',
- repeat:'同じ話題が続く間に、直前のひと言をもう一度。',
- change:'話題の終わりに切り替えて、次のフリを作る。',
- exaggerate:'話のスケールを一気に広げる。フリの直後が狙い目。',
- reverse:'契約や注文、面接の途中で立場を入れ替える。',
- retract:'同じ話題の中で直前に作った設定を取り消す。',
- anger:'不安や苦情に逆ギレ。普通に答えた直後が狙い目。',
- praise:'履歴書や採用の話で相方を大げさに褒める。',
- cry:'別れや不採用に涙ぐむ。最後のひと言にも使える。',
- bossy:'仕事や契約の話で、相方より上の立場に立つ。',
- lecture:'仕事や暮らしへのこだわりを熱く語る。',
- fear:'音や審査の話で怖がってみせる。',
- song:'おすすめや自己紹介をメロディーに乗せる。',
- dance:'移動や配膳、座り方をダンスで再現。',
- sleep:'寝室や夜の話に合わせて、寝心地を実演。',
- leave:'帰り道や別れの話で、答える前に帰ろうとする。',
- mic:'聞こえ方や声の話で、マイクを相手に謝る。',
- stare:'人目や審査の話で、客席の反応を確かめる。',
- persona:'大家や社長の話で、本人になりきる。',
- exist:'将来や自分の話で、自分がいるか疑い始める。',
- clap:'採用や合格の話に、早まって拍手を送る。',
- silence:'少し休んで期待を上げる。笑いが残っていると有利。',
- ask:'質問を聞き返して次のボケへの期待とズレを上げる。',
- whisper:'家賃や合否など、秘密にしたい話でフリを作る。',
- explain:'説明を求められたときに、笑いどころまで解説。',
- restart:'話題が終わるところで、最初からやり直す。',
- selflaugh:'面白さや好みを聞かれたら、先に自分で笑う。',
- bow:'不安や苦情に、ズレが20以上で全力の謝罪。',
- audience:'客席に質問を振って次の笑いを仕込む。',
- ignore:'聴こえ方や返事の話で、わざと無視する。',
- count:'金額や時間を指で数えて次のフリを作る。',
- imitate:'相方の質問をそっくり真似して返す。',
- apologize:'不安や苦情に、ズレが20以上で平謝り。',
- confess:'仕事や手続きの話で、隠していた事情を打ち明ける。',
+ small:'「軽くボケる」より少し強い。続けて使うと、客席に先を読まれる。',
+ big:'「好機！」の時に使うと大きく笑える。早いと控えめ。',
+ ride:'相方の話に乗って設定を広げる。ズレがたまる。',
+ serious:'普通に答えて、期待とズレを上げる。次の大ボケの準備に。',
+ tease:'質問に答えながら、相方をいじる。',
+ rewind:'前に出した話を、もう一度持ち出す。ズレもたまる。',
+ repeat:'さっきの自分のひと言を重ねる。ズレもたまる。',
+ change:'関係ない話を始めて、期待とズレを上げる。',
+ exaggerate:'話を思いきり大げさにする。「好機！」の時ほど強い。',
+ reverse:'聞く側と答える側を入れ替える。「好機！」の時ほど強い。',
+ retract:'さっき言ったことを取り消して笑わせる。',
+ anger:'質問に逆ギレで返す。',
+ praise:'答える前に、相方を大げさに褒める。',
+ cry:'急に泣き出す。',
+ bossy:'答えたあと、急に偉そうになる。',
+ lecture:'答えたあと、熱く語り出す。',
+ fear:'急に怖がり出す。',
+ song:'急に歌い出す。',
+ dance:'急に踊り出す。',
+ sleep:'急に寝る。',
+ leave:'急に帰ろうとする。',
+ mic:'相方ではなく、マイクに話しかける。',
+ stare:'客席をじっと見渡す。',
+ persona:'別人の声で答える。',
+ exist:'急に、おかしなことを疑い始める。',
+ clap:'急に拍手をする。',
+ silence:'黙って間をとる。大きくウケた直後は、期待が上がる。',
+ ask:'聞き返して、期待とズレを上げる。次の大ボケの準備に。',
+ whisper:'小声で気を引いて、期待とズレを上げる。',
+ explain:'自分のボケを解説してしまう。',
+ restart:'最初からやり直して、期待とズレを上げる。',
+ selflaugh:'先に自分で笑ってしまう。',
+ bow:'急に土下座する。',
+ audience:'客席に話しかけて、期待とズレを上げる。',
+ ignore:'相方を見ずに、よそへ話しかける。',
+ count:'急に数え始めて、期待とズレを上げる。',
+ imitate:'相方の聞き方をまねしてから答える。',
+ apologize:'急に平謝りする。',
+ confess:'答えたあと、秘密を打ち明ける。「好機！」の時ほど強い。',
  sleepAgain:'さっきの居眠りを、同じ流れでもう一度。',
  rageWake:'寝た直後に起き上がって逆ギレする。',rageSong:'怒りを直前の歌に乗せてもう一度。',
- pillow:'寝る流れで相方の肩を枕にする。',rush:'大きなボケを重ねる。直前のフリを活かそう。',
- musical:'注文や自己紹介の続きを歌い上げる。',rageFlip:'真面目な受け答えから急にキレる。',
+ pillow:'寝る流れで相方の肩を枕にする。',rush:'大きなボケを重ねる。「好機！」の時ほど強い。',
+ musical:'注文や自己紹介の続きを歌い上げる。',rageFlip:'普通に答えた直後、急にキレる。',
  danceBow:'踊りや謝罪の直後に二つを合わせる。',micSolo:'マイクに謝った直後に、そのまま漫才を始める。',
  encore:'前の話題を呼び戻して、もう一度笑いを狙う。',freeze:'静かさの話で完全に動きを止める。',
  neverStop:'歌の流れのまま、さらに歌い続ける。'
 };
+// かぎかっこの中に、もう一度かぎかっこが来る時の書き方
+const innerQuote=t=>String(t??'').replace(/「/g,'『').replace(/」/g,'』');
 function effectOf(id){
  const bit=D(id)?.bit;
- return bit?bit.source+'の持ちネタ。'+motifs[bit.kind].condition+'で回収！':cardNotesById[id]||'今の話に合わせて使おう。';
+ return bit?bit.source+'の持ちネタ。'+motifs[bit.kind].condition+'が使いどき！':cardNotesById[id]||'今の話に合わせて使おう。';
 }
 // Extra physical comedy still needs a connection to what the partner actually asked.
 const acts={
@@ -78,7 +80,7 @@ const acts={
  sleep:{chair:['（目を閉じる）この椅子、二次面接まで寝て待てます。','そこまで座り心地よくせんでええ！']},
  cry:{owner:['（涙ぐんで）家賃の話になると、大家さんの涙が止まらなくて。','泣きたいの払う方や！']},
  mic:{
-  walls:['（マイクに）すみません。壁が薄いので今日からお休みです。','この部屋、マイクいらんのか！'],
+  walls:['（マイクに）お隣さん、聞こえてますー？ ……壁から返事が来ました。','マイク、いらんやん！'],
   boss:['（マイクに）すみません。社長、声が大きくて。','マイクにもパワハラか！']
  },
  ignore:{walls:['（相方を無視）ほら、防音は完璧です。','聞こえへんふりやろ！']},
@@ -107,7 +109,7 @@ function quickRead(c){
  if(!canAct())return null;
  const o=partnerResponse(c,performCard(c));
  const rescued=o.partnerEvent==='pickup',repeated=s.seen.has(o.line)&&o.kind!=='link';
- return {rhythm:crowdRhythm(c.id,o),fits:!rescued&&!repeated&&o.fit>=.8&&o.kind!=='rest',rescued,subject:castText(o.thread?.data.fact||o.context?.recalled||''),event:o.partnerEvent,echo:o.echo,repeated,fit:o.fit,link:o.kind==='link',kind:o.kind};
+ return {threadFit:o.threadFit,rhythm:crowdRhythm(c.id,o),fits:(!s.beat.iv||o.threadFit==='direct'||o.context?.deviation==='straight')&&!rescued&&!repeated&&o.fit>=.8&&o.kind!=='rest',rescued,subject:castText(o.thread?.data.fact||o.context?.recalled||''),event:o.partnerEvent,echo:o.echo,repeated,fit:o.fit,link:o.kind==='link',kind:o.kind};
 }
 function currentTip(){const q=s?.inspected;return q&&canAct()&&q.turn===s.turn&&s.hand[q.slot]?.uid===q.uid?q:null}
 function tapHand(slot){
@@ -143,7 +145,10 @@ function renderFirst(){
  const chance=big&&s.hand.some((c,i)=>c&&boldMove(c.id)&&reads[i]?.fits&&!reads[i].rhythm);
  const rhythm=lightCue(),fixed=$('basicBoke');
  const subtitle=fixed.querySelector('small');
- subtitle.textContent=rhythm?rhythmLabel(rhythm):'小さくズラす';
+ const aim=live&&s.beat?.iv?ivHint({id:'basicBoke'}):'';
+ fixed.parentElement.classList.toggle('has-aim',!!aim);
+ subtitle.textContent=aim||(s.beat?.planStart?'楽屋のボケ':rhythm?rhythmLabel(rhythm):'小さくズラす');
+ 
  if(rhythm)fixed.dataset.rhythm=rhythm.percent>=50?'bored':'fading';
  else delete fixed.dataset.rhythm;
  fixed.setAttribute('aria-label','軽くボケる。'+subtitle.textContent);
@@ -156,6 +161,8 @@ function renderFirst(){
  $('handHint').textContent=live?'札をタップで解説　·　もう一度で使う':'手札は次のフリで使えます';
  const boost=live&&s.tension>=deviation.min&&s.turn<TOTAL_TURNS-1;
  $('handHint').classList.toggle('boosted',boost);
+ if(live&&s.beat.planStart&&!s.beat.iv)$('handHint').textContent='「'+currentApproach(packIdx()).title+'」なら軽くボケる';
+ if(live&&s.riffSlot)$('handHint').textContent='「'+name(s.riffSlot.one)+'」はこのターン限定！';
  if(boost)$('handHint').textContent='ズレ23以上　大ボケ・回収系が来やすい！';
  $('explain').hidden=!tip;
  $('howCards').textContent='解説 '+(cardNotes?'ON':'OFF');
@@ -175,7 +182,30 @@ function renderFirst(){
   const tell=read&&!d.bit&&(read.rhythm||!(bold&&(early||usable)))?handSignal(c,read):null;
   if(tell)button.dataset.signal=tell.tone;else delete button.dataset.signal;
   if(!d.bit)button.querySelector('.tag').textContent=tell?tell.label:early?'まだ早い':usable?'好機！':specials.has(c.id)?'特殊':d.cat;
-  button.setAttribute('aria-label',name(c)+'、'+d.cat+(tell?'、'+tell.label:'')+(early?'、まだ早い':usable?'、おすすめ':'')+(d.bit&&read?.link?'、回収チャンス':'')+'。'+(tell?.note||effectOf(c.id)));
+  const direction=ivHint(c),chip=button.querySelector('.tag');
+  const preview=!!(live&&direction&&direction!=='今だけ'&&direction!==d.n&&!d.bit);
+  // The action has a permanent name. Its target changes with the scene,
+  // while timing and availability remain on a separate badge.
+  button.classList.toggle('iv-context',preview);
+  button.classList.toggle('iv-signal',preview&&!!(tell||early||usable));
+  let caption=button.querySelector('.iv-aim');
+  if(preview){
+   if(!caption){
+    caption=document.createElement('span');
+    caption.className='iv-aim';
+    button.append(caption);
+   }
+   if(caption.textContent!==direction){
+    const split=direction.length>=5&&direction.match(/^(.{1,2}[をにでとが])(.{2,4})$/);
+    if(split){
+     caption.replaceChildren(...split.slice(1).map(word=>{const span=document.createElement('span');span.textContent=word;return span}));
+    }else caption.textContent=direction;
+   }
+  }else{
+   caption?.remove();
+   if(direction==='今だけ')chip.textContent=direction;
+  }
+  button.setAttribute('aria-label',name(c)+'、'+(direction?direction+'、':'')+d.cat+(tell?'、'+tell.label:'')+(early?'、まだ早い':usable?'、おすすめ':'')+(d.bit&&read?.link?'、回収チャンス':'')+'。'+(tell?.note||effectOf(c.id)));
   button.setAttribute('aria-pressed',String(tip?.slot===i));
   if(tip?.slot===i){
    showExplanation(i,c,read);
@@ -188,13 +218,17 @@ function renderFirst(){
    else if(!rhythm&&reads.some(r=>r?.rescued))$('prompt').textContent=actorName('R')+'が拾える　残り'+s.pickEnergy+'回';
    else if(!rhythm&&reads.some(r=>r?.echo))$('prompt').textContent='さっきの奇行をもう一度使える';
   }
-  if(!tip&&s.beat.pickup)$('prompt').textContent='「'+castText(s.beat.recalled)+'」の続き、どうする？';
+  if(!tip&&s.beat.pickup)$('prompt').textContent='「'+innerQuote(castText(s.beat.recalled))+'」の続き、どうする？';
  }
  paintGuide(live,chance,tip);
  updateMeters(live);
  $('game').classList.toggle('big-time',big);
  $('ef').parentElement.parentElement.classList.toggle('at-goal',s.expect>=50);
  $('tf').parentElement.parentElement.classList.toggle('at-goal',s.tension>=23);
+ if(live&&s.beat.iv&&!tip&&!s.guided&&!s.riffSlot&&!boost){
+  $('handHint').textContent=s.turn===0?(s.beat.planStart?'楽屋の「'+currentApproach(packIdx()).title+'」でどう返す？':'最初の返しで、話の方向が決まるかも'):s.turn===9?'どの話で締める？':'札をタップで解説　·　もう一度で使う';
+ }
+ if(live&&s.beat.iv&&!tip&&rhythm&&!s.guided&&!s.riffSlot)$('handHint').textContent='小ボケは'+rhythmLabel(rhythm)+'。リズムを変えてみる？';
  const facts=allFacts().slice(0,3);
  $('memoryStrip').hidden=intro;
  $('memoryStrip').innerHTML='<b>客席の記憶</b><div>'+(facts.map(f=>'<span>'+esc(castText(f))+'</span>').join('')||'<small>これから話が広がります</small>')+'</div>';

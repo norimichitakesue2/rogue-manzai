@@ -42,8 +42,8 @@
  // セリフと「話に合うか」を決める
  const perform=performCard;
  performCard=function(c){
-  if(!IDS.includes(c.id))return perform.apply(this,arguments);
-  const lines=LINES[c.id],row=lines[Math.min(lines.length-1,count(c.id))],line=row[0];
+  if(!IDS.includes(c.id)||s.beat.iv&&(c.id==='poker'||c.id==='zureCash'&&s.tension>=23))return perform.apply(this,arguments);
+  const lines=LINES[c.id],row=lines[(showVary()+count(c.id))%lines.length],line=row[0];
   const reply=row[{instant:1,pickup:2,wait:3}[run&&run.duo&&run.duo.partner]||1];
   const ok=c.id==='poker'||(c.id==='zureCash'?s.tension>=23:lastBad());
   if(c.id==='zureCash'&&ok&&s.beat.scripted&&s.beat.recalled&&!s.beat.pickup){

@@ -132,7 +132,7 @@ function growthPanel(){
   <div class="artist-face"><img src="${sprite(d[side])}" alt=""><div><small>${castRole(side)}</small><h3>${d[side+'Name']}</h3></div>${badge(rank)}</div>
   <div class="grow-top"><b>Lv.${a.level}</b><span>${a.xp} ${goal?'/ '+goal:'・ MAX'} EXP</span></div>
   ${xpMeter(a.level,a.xp)}
-  <small class="xp-rate">経験値 ${rateFor(rank)}％ ・ ${goal?(over?'今回の最終記録':'次まで '+(goal-a.xp)):'最高レベル'}</small>
+  <small class="xp-rate">もらえる経験値 ${rateFor(rank)}％ ・ ${goal?(over?'今回の最終記録':'次まで '+(goal-a.xp)):'最高レベル'}</small>
   ${report?`<div class="xp-math">${venues[latest.stage].name}　＋${report.earned} EXP<small>笑い ${latest.score} × ${report.speed}％ ＋ 活躍 ${report.bonus}</small></div>`:''}
   <p class="natural"><b>持ち味</b>　${rankDetail(side,{rank,type:d[side]})}</p>
   ${a.learned.length?[...a.learned].reverse().map(t=>`<div class="learned"><div><b>${talentInfo[t.id][0]}</b><small>Lv.${t.level}</small></div><p>${talentInfo[t.id][1]}</p><small>${venues[t.stage].name} ・ ${t.reason}</small></div>`).join(''):`<div class="to-learn"><b>Lv.2 で最初のスキル</b><p>${side==='boke'?'小ボケを重ねて「職人芸」、割り込みを続けて「食い気味」など。':'相方の芸風や、前の話を拾った回数などで覚える技が変わります。'}</p></div>`}
@@ -174,6 +174,7 @@ const extraLines={
 const boldMove=id=>['big','exaggerate','rush'].includes(id);
 function learnedRetort(c,o){
  if(o.fit<.6||s.seen.has(o.line)||o.kind==='setup'||o.kind==='rest')return o;
+ if(s.beat.iv)return o;
  const root=s.beat.root;
  if(skill('tease')&&c.id==='tease'&&playAlong[root])return {...o,reply:playAlong[root],retort:'tease'};
  if(skill('volley')&&boldMove(c.id)&&!s.beat.pickup&&extraLines[root]){

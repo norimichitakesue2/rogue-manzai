@@ -62,7 +62,7 @@ function alternateFor(options,chosen){
   if(opt.empty||opt.id==='basicPass'||opt.key===chosen.key||opt.id===chosen.id&&opt.level===chosen.level)continue;
   const c={id:opt.id,level:opt.level||0};
   const o=partnerResponse(c,performCard(c));
-  if(o.fit<.65||o.kind==='setup'||o.kind==='rest')continue;
+  if(o.threadFit==='aside'||o.threadFit==='shift'||o.fit<.65||o.kind==='setup'||o.kind==='rest')continue;
   const r=outcome(c,o,true);
   if(!r.bad&&!r.rhythm&&(!best||r.gain>best.gain))best={id:opt.id,label:opt.label,key:opt.key,gain:r.gain,steps:r.steps,recalled:o.context?.recalled,line:castText(o.line)};
  }

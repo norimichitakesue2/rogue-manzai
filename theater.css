@@ -108,3 +108,5 @@ img[src*="art/player"],.actors .actor::after{image-rendering:pixelated}
 
 #welcome .genre.invited{font-size:clamp(11px,min(3.6vw,2.45cqh),25px);letter-spacing:.01em;color:#ffe681}
 #welcome .genre.invited:before,#welcome .genre.invited:after{display:none}
+
+.share-card .share-tabs{grid-template-columns:repeat(3,1fr)}

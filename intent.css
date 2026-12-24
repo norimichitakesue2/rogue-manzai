@@ -1,0 +1,112 @@
+.festival #game #desk .hand .action.iv-context .iv-aim{font-size:clamp(12px,3.45vw,15px);letter-spacing:0;line-height:1.13;padding:2px 1px;text-wrap:balance;word-break:normal;line-break:strict}
+#game #desk .hand .action.iv-context.iv-signal .tag{background:#892442;color:#fff}
+#jobRecap{margin:12px 0;padding:13px 14px;border:1px solid #8a6084;border-radius:13px;background:linear-gradient(125deg,#352444,#191730 78%);color:#fff8ee;text-align:left;line-height:1.5}
+#jobRecap header,#jobRecap button{display:flex;align-items:center;gap:6px}
+#jobRecap header{justify-content:space-between;flex-wrap:wrap;color:#ffdb80;font-size:14px}
+#jobRecap small{font-size:11px;color:#d8c9e7}
+#jobRecap h3{font-size:clamp(16px,4.4vw,20px);line-height:1.45;text-wrap:balance;margin:10px -5px 3px;color:#fff3be}
+#jobRecap p{margin:5px 0 10px;font-size:14px;line-height:1.6;overflow-wrap:anywhere;color:#f8f0fb}
+#jobRecap button{border:0;border-radius:0;background:none;box-shadow:none;border-top:1px solid #fff2;width:100%;min-height:43px;padding:7px 0;text-align:left;font-size:13px;line-height:1.45;color:#fff9ec;font-weight:500}
+#jobRecap button:is(:hover,:focus-visible){background:#fff1}
+#jobRecap .job-style{margin:8px 0 16px;padding:10px 12px;border-radius:10px;background:#7cffe014}
+#jobRecap .job-style small{display:block;color:#c9b4dc}
+#jobRecap .job-style b{font-size:18px;line-height:1.4;color:#93f2e9}
+#jobRecap .job-style p{display:flex;flex-wrap:wrap;gap:0 8px;margin:1px 0 0;font-size:13px}
+#jobRecap .job-style p span{color:#c9b4dc;font-size:12px}
+#jobRecap .job-style em{display:block;margin-top:5px;font-style:normal;font-size:12px;color:#ffe69b}
+#jobRecap .job-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 8px;margin:0 0 4px;font-size:13px}
+#jobRecap .job-head b{font-size:14px;color:#ffdc62}
+#jobRecap .job-step{position:relative}
+#jobRecap .job-step:not(:last-child)::after{content:'';position:absolute;left:30px;top:32px;bottom:-9px;border-left:2px solid #ffdc6277;pointer-events:none}
+#jobRecap .job-step button{display:grid;grid-template-columns:62px 1fr 14px;align-items:start;gap:0 9px;border:0;min-height:48px;padding:8px 0;font-size:14px}
+#jobRecap .job-step b{padding:1px 0;border-radius:6px;background:#3d2a5c;text-align:center;font-size:12px;line-height:20px;color:#93f2e9}
+#jobRecap .job-step.top b{background:#ffdc62;color:#27193e}
+#jobRecap .job-step button span small{display:block;color:#b8a4cc}
+#jobRecap .job-step i{line-height:21px;font-size:10px;color:#ffe69b;font-style:normal}
+#jobRecap .job-gap{display:grid;gap:7px;margin:0 0 12px 71px;padding:10px 12px;border-radius:9px;background:#120b22}
+#jobRecap .job-gap span{font-size:13px;line-height:1.45;color:#bfe6ff}
+#jobRecap .job-gap small{display:block;color:#b8a4cc}
+#jobRecap .job-gap .gap-plain{color:#b8a9c8}
+#jobRecap .job-gap .gap-boke{font-size:16px;font-weight:700;color:#fff}
+#jobRecap .job-gap .gap-reply{color:#ffdc62}
+#jobRecap .job-note{margin:6px 0 0;padding:9px 11px;font-size:13px;background:#0e102c8a;border-radius:8px}
+#jobRecap .job-note b{color:#ffda84}
+.rep-card .rep-aim{display:block;font-size:11px;color:inherit;line-height:1.25;margin:2px 0}
+#game #desk .hand .action.iv-context .tag{visibility:visible;display:block}
+#game #desk .hand .action.iv-context:enabled .fresh-mark{display:none}
+#game #desk .hand .action.iv-context[data-signal="now"] .tag{background:#1b5658;color:#c0fff4}
+#game #desk .hand .action.iv-context.suggest .tag{background:#ab1b42;color:#fff8c1}
+#game #desk .hand .action.iv-context .tag{line-height:1.13;padding:2px 3px}
+#game #desk .basicbar.has-aim #basicBoke small{display:inline;font-size:clamp(11px,3vw,13px);line-height:1.1;font-weight:700}
+@media(max-width:650px){
+ #game #desk .basicbar.has-aim #basicBoke{display:grid;grid-template-columns:max-content max-content;grid-template-rows:auto auto;align-content:center;gap:0 6px;line-height:1.05;padding:1px 2px}
+ #game #desk .basicbar.has-aim #basicBoke>.pix{grid-row:1/3}
+ #game #desk .basicbar.has-aim #basicBoke small{grid-column:2}
+ #game #desk .basicbar.has-aim #basicBoke>span{font-size:14px}
+}
+#jobRecap header{margin:0;padding:0;min-height:0;height:auto;position:static;background:none;box-shadow:none;border:0;display:flex}
+#jobRecap h3{margin-top:8px}
+.festival #game #desk .hand .action.iv-context .iv-aim:has(span){display:flex;flex-flow:column nowrap;align-items:center;justify-content:center;gap:0}
+#game #desk .hand .action.iv-context .iv-aim span{font:inherit;letter-spacing:0;white-space:nowrap}
+@media(max-width:360px){.festival #game #desk .hand .action.iv-context .iv-aim:has(span){font-size:11.7px}}
+#game #desk .hand .action[data-signal="now"]:enabled .fresh-mark{display:none}
+#game #desk .hand .action[data-signal="now"]:enabled .tag{visibility:visible}
+
+/* The selector is the first control after the page title. */
+.modal.rehearsal .rh-head+.rh-topic{margin-top:0;margin-bottom:13px}
+.modal.rehearsal .rh-room+.rh-row{margin-top:14px}
+@media(max-height:755px){
+ .modal.rehearsal .rh-head+.rh-topic{margin-bottom:9px}
+ .modal.rehearsal .rh-room+.rh-row{margin-top:9px}
+}
+/* Keep the card identity on the light face and the intent in the dark bar. */
+.festival #game #desk .hand .action.iv-context{
+ grid-template-rows:1fr auto auto;container-type:inline-size
+}
+.festival #game #desk .hand .action.iv-context .action-name{
+ font-size:clamp(12px,20cqi,17px);font-weight:700;line-height:1.12;
+ min-height:0;color:#21162e;text-shadow:0 1px #fff7;
+ padding:1px 0 3px;letter-spacing:0;background:none;box-shadow:none;border:0;
+ text-wrap:balance;overflow-wrap:anywhere
+}
+.festival #game #desk .hand .action.iv-context .iv-aim{
+ background:var(--fade);color:#fffaf0;min-height:clamp(34px,4.3svh,43px);
+ border-top:2px solid var(--edge);display:grid;place-items:center;
+ text-shadow:0 1px #120b26;align-self:stretch
+}
+.festival #game #desk .hand .action.iv-context.suggest:not(.picked) .iv-aim{background:#9e213e}
+.festival #game #desk .hand .action.iv-context:not(.iv-signal) .tag{display:none}
+.festival #game #desk .hand .action.iv-context .glyph{padding:0;min-height:0;margin:0}
+.festival #game #desk .hand .action.iv-context .glyph .pix{width:clamp(26px,4.6svh,48px);height:clamp(26px,4.6svh,48px)}
+@media(max-width:850px){
+ .festival #game #desk .hand .action.iv-context .glyph .pix{width:clamp(20px,3.25svh,30px);height:clamp(20px,3.25svh,30px)}
+ .festival #game #desk .hand .action.iv-context.iv-signal .glyph{padding-top:16px}
+ .festival #game #desk .hand .action.iv-context.iv-signal .affinity{display:none}
+ .festival #game #desk .hand .action.iv-context .action-name{font-size:clamp(12px,20cqi,14px)}
+ .festival #game #desk .hand .action.iv-context .iv-aim{min-height:34px}
+}
+@media(max-width:850px) and (max-height:650px){
+ .festival #game #desk .hand .action.iv-context .iv-aim{min-height:30px;padding:0}
+ .festival #game #desk .hand .action.iv-context .action-name{padding-block:0 2px}
+ .festival #game #desk .hand .action.iv-context.iv-signal .glyph{padding-top:14px}
+ .festival #game #desk .hand .action.iv-context.iv-signal .tag{font-size:10px;padding-block:1px}
+}
+@container (min-width: 112px){
+ .festival #game #desk .hand .action.iv-context .iv-aim:has(span){flex-direction:row}
+}
+@container (min-width: 95px) and (max-width: 146px){
+ .festival #game #desk .hand .action.iv-context.iv-signal .glyph{padding-top:18px}
+ .festival #game #desk .hand .action.iv-context.iv-signal .affinity{display:none}
+}
+
+#jobRecap .job-sub{display:block;margin:0 0 2px;font-size:12px;color:#93f2e9}
+#jobRecap .job-wave{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:0 0 14px}
+#jobRecap .job-wave button{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:3px;height:64px;min-height:0;padding:0;border:0}
+#jobRecap .job-wave i{margin:0;border-radius:3px 3px 0 0;background:#6a5290}
+#jobRecap .job-wave .on i{background:#7cffe0}
+#jobRecap .job-wave .peak i{background:#ffdc62}
+#jobRecap .job-wave small{text-align:center;line-height:14px;color:#b8a4cc}
+#jobRecap .job-wave .peak small{color:#ffdc62}
+/* 札の目印の色：赤と金＝今が使いどき、緑＝次につながる、暗い色＝ウケは控えめ */
+#game #desk .hand .action.iv-context[data-signal="assist"] .tag,#game #desk .hand .action[data-signal="assist"] .tag{background:#1b5658;color:#c0fff4}
+#game #desk .hand .action.iv-context[data-signal="off"] .tag{background:#2c243c;color:#f3e6fa}

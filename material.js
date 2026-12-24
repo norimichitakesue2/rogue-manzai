@@ -60,13 +60,15 @@ function composeBits(turns){
  const last=pool.find(x=>x!==headline&&x!==again&&x.points>0&&x.reply!==again.reply&&x.reply.length<=29)||pool.find(x=>x!==headline&&x!==again);
  return [headline,again,last].map((e,i)=>{
   const topic=callbacksByRoot[e.root];
-  const title=i===0?(e.seed?specialBits[e.root][0]:topic[0]):motifs[i].name;
+  const memory=s.history[e.turn]?.cue?.iv&&s.history[e.turn]?.fact;
+  const title=i===0&&memory?memory:i===0?(e.seed?specialBits[e.root][0]:topic[0]):motifs[i].name;
   const repeat=run.deck.some(c=>D(c.id)?.bit?.title===title);
   const icon=i===0?topic[1]:i===1?'encore':'tease';
-  return {...e,kind:i,title:repeat?(i===1?'おかわり②':'相方の逆襲②'):title,icon,id:'bit'+run.stage+'_'+i};
+  return {...e,custom:!!memory,kind:i,title:repeat?(i===1?'おかわり②':'相方の逆襲②'):title,icon,id:'bit'+run.stage+'_'+i};
  });
 }
 function bitText(bit,dest){
+ if(bit.custom&&bit.kind===0)return [bit.line,'面接の続き、ここでやるんかい！'];
  if(dest>=4||bit.pack>=4)return touringBit(bit,dest);
  if(bit.kind===0)return bit.seed?specialBits[bit.root][dest+1]:callbacksByRoot[bit.root][dest+2];
  if(bit.kind===1){
@@ -95,15 +97,14 @@ function pickMaterial(){
  if(!run||!s?.ended)return;
  const v=resultOfStage();
  if(!v?.bits||v.received)return;
- const title=run.order[run.stage+1].title;
  modal(`<div class="prep-top"><h2>持ちネタを選ぶ</h2><button class="quiet" id="backResult">結果に戻る</button></div>
- <p class="pick-desc">次の舞台は「${esc(title)}」。1枚選ぶとデッキに加わり、最初の手札に必ず入ります。</p>
+ <p class="pick-desc">次の舞台のお題は、ルーレットで決まります。1枚選ぶとデッキに加わり、最初の手札に必ず入ります。</p>
  <div class="bit-options">${v.bits.map((bit,i)=>`<button class="bit-option" data-bit="${i}">
  <span class="art-frame">${glyph(bit.icon)}</span><div><small>${motifs[i].hint}</small><b>${esc(bit.title)}</b>
  <span class="bit-quote">${esc(bit.kind===2?bit.reply:bit.line)}</span>
- <span class="bit-when">${motifs[i].condition}で回収</span></div>
- <span class="bit-points">T${bit.turn+1}<b>${bit.points}点</b></span></button>`).join('')}</div>
- <small class="pick-foot">右上は元のターンと得点。次の舞台で札が光ったら回収のチャンス！</small>`,'material');
+ <span class="bit-when">${motifs[i].condition}が使いどき</span></div>
+ <span class="bit-points">${bit.turn+1}ターン目<b>${bit.points}点</b></span></button>`).join('')}</div>
+ <small class="pick-foot">右上は、前の舞台で使ったターンと得点。次の舞台で札が光ったら使いどき！</small>`,'material');
  $('backResult').onclick=showResult;
  for(const el of $('modal').querySelectorAll('[data-bit]'))el.onclick=()=>receiveBit(+el.dataset.bit);
 }
@@ -119,14 +120,14 @@ function receiveBit(i){
 }
 function bitBanner(){
  const bit=D(run.pinned)?.bit;
- return bit?`<button type="button" id="bitExplain" class="bit-banner" aria-expanded="false">${glyph(bit.icon)}<div><small>持ちネタ獲得 ・ 初手確定　？</small><b>${esc(bit.title)}</b>　${motifs[bit.kind].condition}で回収<span id="bitHint" hidden>前の舞台で使ったネタ。条件を満たしてもう一度使うと加点！</span></div></button>`:'';
+ return bit?`<button type="button" id="bitExplain" class="bit-banner" aria-expanded="false">${glyph(bit.icon)}<div><small>持ちネタ ・ 最初の手札に入ります　？</small><b>${esc(bit.title)}</b>　${motifs[bit.kind].condition}が使いどき<span id="bitHint" hidden>前の舞台で使ったネタ。使いどきにもう一度使うと加点！</span></div></button>`:'';
 }
 function carryCards(cards){
  const list=cards.filter(c=>c&&D(c.id)?.bit);
  if(!list.length)return '';
  return '<div class="carry-list">'+list.map(c=>{
   const bit=D(c.id).bit;
-  return `<div class="carry-item"><div>${glyph(bit.icon)}<b>${esc(bit.title)}</b><small>${motifs[bit.kind].condition}で回収</small></div>${bitBack(bit)}</div>`;
+  return `<div class="carry-item"><div>${glyph(bit.icon)}<b>${esc(bit.title)}</b><small>${motifs[bit.kind].condition}が使いどき</small></div>${bitBack(bit)}</div>`;
  }).join('')+'</div>'
 }
 function updateBits(){
@@ -139,8 +140,9 @@ function updateBits(){
  }
  if(canAct()&&available.length&&!s.beat.pickup&&!(s.held&&s.beat.requires.includes(s.held.fact))){
   const active=available.filter(x=>motifs[x.bit.kind].ready());
-  if(active.length)$('prompt').textContent=active.length===1?'「'+active[0].bit.title+'」で伏線回収！':'光っている持ちネタで伏線回収！';
-  else if(!s.turn)$('prompt').textContent='「'+available[0].bit.title+'」は'+motifs[available[0].bit.kind].condition+'で回収';
+  // 毎ターン言い続けると、相方のフリへの案内が隠れる。光り始めたターンだけ知らせる
+  if(active.length&&(s.bitTold??=s.turn)===s.turn)$('prompt').textContent=active.length===1?'「'+innerQuote(active[0].bit.title)+'」で伏線回収！':'光っている持ちネタで伏線回収！';
+  else if(!s.turn)$('prompt').textContent='「'+innerQuote(available[0].bit.title)+'」は'+motifs[available[0].bit.kind].condition+'が使いどき';
  }
 }
 

@@ -1,12 +1,6 @@
 /* Opening brief, non-blocking hints and quick reference. */
-.st-seq:has(.debut){gap:12px}
-.st-seq:has(.debut) .st-kicker{font-size:clamp(18px,5.3vw,24px);font-weight:800;color:#ffdf79}
-.debut{position:relative;z-index:1;text-align:center;background:#fff5dc;color:#30193e;border:2px solid #ffd66e;border-radius:10px;padding:10px 8px;width:min(100%,410px);line-height:1.5;animation:stUp .35s 1.12s both}
-.debut strong{font-size:18px}
-.debut p{font-size:16px;margin:4px 0}
-.debut b{color:#aa2d36}
-.debut small{font-size:13px;color:#533d63}
-.st-seq:has(.debut) .st-title small{display:none}
+.st-seq:has(.st-skip){gap:16px}
+.st-seq:has(.st-skip) .st-kicker{font-size:clamp(18px,5.3vw,24px);font-weight:800;color:#ffdf79}
 .st-skip{position:relative;z-index:1;color:#e0d3f2;font-size:14px;padding:8px 18px;min-height:38px;text-decoration:underline;text-underline-offset:4px;animation:stUp .3s 1.7s both}
 #game #desk #coach:not([hidden]){background:#392947;border:1px solid #efbd56;gap:4px}
 #game #desk #guideText{line-height:1.35;color:#ffe096;text-align:center;padding:4px 1px;line-break:strict}
@@ -27,9 +21,9 @@
 .modal.help .book .how-foot{color:#d7c8e9;font-size:13px}
 .modal.help .book summary{font-weight:bold;line-height:1.55;padding:3px 0;color:#f0dcff}
 .modal.help .book #guideAgain{margin:8px 0}
-@media(max-height:710px){.st-seq:has(.debut){gap:7px;padding:37px 12px 8px}.debut{padding:7px}.debut p{margin:2px 0;font-size:15px}.st-seq:has(.debut) .st-go{min-height:46px;padding:7px 20px}}
-@media(max-width:365px){.modal.help .book .steps span{font-size:12px;padding-inline:1px}.modal.help .book .steps{gap:2px}.modal.help .book .steps i{font-size:10px}.debut small{font-size:12px}}
-@media(prefers-reduced-motion:reduce){.debut,.st-skip,#game #desk[data-lesson=first] #basicBoke .pix{animation:none}}
+@media(max-height:710px){.st-seq:has(.st-skip){gap:10px;padding:37px 12px 8px}.st-seq:has(.st-skip) .st-go{min-height:46px;padding:7px 20px}}
+@media(max-width:365px){.modal.help .book .steps span{font-size:12px;padding-inline:1px}.modal.help .book .steps{gap:2px}.modal.help .book .steps i{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.st-skip,#game #desk[data-lesson=first] #basicBoke .pix{animation:none}}
 
 .share-card .share-actions [data-paste]{grid-column:1/-1;background:#ffdc64;border-color:#ffe594;color:#23132d}
 .share-card .share-steps{grid-column:1/-1;text-align:left;font-size:14px;line-height:1.42;color:#ffe597}
@@ -90,8 +84,6 @@ html:has(#stageTour[open]){overflow:hidden}
 #stageTour .tour-scroll{overflow-y:auto}
 #stageTour .tour-scroll:before{display:none}
 #tourCopy b{word-break:keep-all}
-
-
 .share-card .link-card,.share-card [data-attach]{grid-column:1/-1}
 .share-card .link-card{background:#130c23;border:1px solid #75658a;border-radius:8px;display:grid;grid-template-columns:37% 1fr;align-items:center;gap:7px 10px;padding:8px}
 .share-card .link-art{width:100%;aspect-ratio:2;display:block;border-radius:4px}

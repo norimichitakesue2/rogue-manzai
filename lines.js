@@ -218,7 +218,7 @@
 ["何のカウント始まったん！","何のカウント始まったん！","一緒に数えよか……って、何の数やねん！","急にカウントダウンて、この話、爆発でもするんか！"]];
  const MAP=new Map(ROWS.map(([o,ret,line,i,p,w])=>[o,{ret,line,r:{instant:i,pickup:p,wait:w}}]));
  const RMAP=REPLIES.map(([ret,i,p,w])=>({ret,r:{instant:i,pickup:p,wait:w}}));
- const pick=r=>{if(run?.duo?.partner!=='pickup')return r[run?.duo?.partner]||r.instant;return r.pickup.replace('……って、',['……って、','。いや、','……待てよ。','……あかん、'][s.turn%4])};
+ const pick=r=>{if(run?.duo?.partner!=='pickup')return r[run?.duo?.partner]||r.instant;return r.pickup.replace('……って、',[/[？！]……って、/.test(r.pickup)?'……って、':'。いや、','……って、','……待てよ。','……あかん、'][s.turn%4])};
  function replace(o,ret,to){
   if(o.reply===ret){o.reply=to;return true}
   if(typeof o.reply==='string'&&o.reply.endsWith(ret)){o.reply=o.reply.slice(0,-ret.length)+to;return true}

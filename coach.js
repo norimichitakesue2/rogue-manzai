@@ -4,9 +4,15 @@ function afterSetup(){
  const prev=previous();
  return prev?.id==='basicPass'||['small','straight'].includes(prev?.deviation);
 }
+// A big move written into a dedicated route is the story's own next step.
+function plannedBig(){
+ const b=s?.beat,iv=b?.iv;
+ if(!iv||iv.early||b.final)return false;
+ return !!iv.origin||iv.turn===6&&!!jobMove({id:'big',level:0},b);
+}
 function bigRoute(expect,tension){
  if(expect>=deviation.expect&&tension>=deviation.min)return 'release';
- return expect>=35&&afterSetup()?'setup':'';
+ return expect>=35&&afterSetup()?'setup':expect>=35&&plannedBig()?'planned':'';
 }
 function shouldRoar(res){
  return (!res.rhythm||res.gain>=23)&&!res.bad&&!res.heldGain&&!hasStep(res,/泳がせ：/)&&(res.gain>=30||hasStep(res,/緊張からの解放|自然な会話からの大きなズレ/));
@@ -22,12 +28,16 @@ function guidePicks(){
  return options.filter((o,i)=>!i||o.id!==options[0].id&&o.gain>=options[0].gain-4).slice(0,2).map(o=>o.i);
 }
 function handSignal(c,r){
+ if(c===s.riffSlot?.one)return {label:'今だけ',tone:'now',note:effectOf(c.id)};
  if(r.rhythm)return {label:rhythmLabel(r.rhythm),tone:'fading',note:rhythmHint(r.rhythm)};
  if(r.rescued)return {label:'拾える',tone:'assist',note:'次は「'+r.subject+'」の話へ。相方の余力−1。'};
  if(c.id==='reopen')return r.fit>=.6?{label:'今だけ',tone:'now',note:'直前のスベりを笑いに。ズレ−10、期待＋8。'}:{label:'条件外',tone:'off',note:'スベった直後の1ターンだけ有効。'};
- if(c.id==='zureCash')return r.fit>=.6?{label:'回収可',tone:'now',note:'ズレ'+Math.round(s.tension)+'を笑いに変え、ズレを0に戻す。'}:{label:'あと'+(23-Math.round(s.tension)),tone:'off',note:'ズレ23から使いどき。今はズレが足りない。'};
+ if(c.id==='zureCash')return r.fit>=.6?{label:'回収可',tone:'now',note:'ズレ'+Math.round(s.tension)+'を笑いに変え、ズレを0に戻す。'}:{label:'ズレ不足',tone:'off',note:'ズレ23から使える。今は'+Math.round(s.tension)+'なので、あと'+(23-Math.round(s.tension))+'。'};
  if(r.echo)return {label:'再演',tone:'now',note:'相方が拾った「'+r.subject+'」を今の話に重ねる。'};
  if(r.event==='release')return {label:'回収可',tone:'now',note:'相方が泳がせていた話をここで回収できる。'};
+ if(r.threadFit==='shift')return {label:'話が変わる',tone:'off',note:'質問には答えるが、ここまでの話から離れる。ウケは少し控えめ。'};
+ if(r.threadFit==='aside'&&r.kind==='setup')return {label:'フリになる',tone:'assist',note:effectOf(c.id)};
+ if(r.threadFit==='aside')return {label:'脱線気味',tone:'off',note:effectOf(c.id)+'質問には答えないので、ウケは控えめ。'};
  if(r.event==='hold')return {label:'泳がす',tone:'assist',note:'相方はツッコミを保留。続きの話で回収を狙える。'};
  return null;
 }
@@ -40,7 +50,10 @@ function showExplanation(i,c,read){
  tray.style.setProperty('--slot',i+1);
  $('likelihood').textContent=word;
  $('playLabel').textContent=s.phase==='talk'?'割り込む':'使う';
- $('cardTip').innerHTML='<b>'+esc(name(c))+'</b> '+esc(tell?.note||effectOf(c.id));
+ const angle=ivHint(c);
+ // A big move can suit the story and still be early. Say both.
+ const timing=early?(read.fits?'話には合っている。':'')+'受けて続けるか軽いボケの直後なら、大きく笑える。':'';
+ $('cardTip').innerHTML='<b>'+esc(name(c)+(angle&&angle!=='今だけ'?'・'+angle:''))+'</b> '+esc(tell?.note||timing||effectOf(c.id));
  $('doPlay').setAttribute('aria-label',word+'　'+name(c)+'を'+(s.phase==='talk'?'割り込んで':'')+'使う');
 }
 const definitions={
@@ -49,7 +62,7 @@ const definitions={
   const t=s.tension, boost=t>=deviation.min;
   const intro=s.turn>=TOTAL_TURNS-1?'最終ターン。補充した札は次に使えません。':
    boost?'大ボケ・回収系が出やすい！ 抽選の重み ×'+Number(deviation.weight(t).toFixed(2)):'あと'+(deviation.min-t)+'で大ボケ・回収系が出やすくなります。';
-  const line=boost?(s.expect>=deviation.expect?'話に合う大ボケで解放！ 約＋'+Math.round(deviation.bonus(t))+'点':'ズレ23以上のまま期待をあと'+(deviation.expect-s.expect)+'上げると解放。'):'期待50以上・ズレ23以上で解放。最大＋26点。';
+  const line=boost?(s.expect>=deviation.expect?'話に合う大ボケで、約＋'+Math.round(deviation.bonus(t))+'点':'ズレ23以上のまま期待をあと'+Math.ceil(deviation.expect-s.expect)+'上げると、大ボケの好機。'):'期待50以上・ズレ23以上がそろうと、大ボケに最大＋26点。';
   const hint=s.hand?.some(c=>c?.id==='zureCash')?'「ぜんぶ伏線でした」はズレ23以上なら期待不問。':!s.discoveries?.has('zureCash')&&s.turn<9?'初めて23に届くと「ぜんぶ伏線でした」が手札へ。':'「真顔で続ける」で＋11、「受けて続ける」で−6。';
   return intro+'\n'+line+'\n'+hint;
  },
@@ -92,11 +105,11 @@ function wireCoach(){
 function updateMeters(live){
  const route=bigRoute(s.expect,s.tension);
  const ribbon=$('condition'),hasBig=s.hand.some(c=>c&&boldMove(c.id));
- const prompt=route==='release'?'期待50 ＋ ズレ23':route==='setup'?'フリ直後・期待35以上':'フリ後に期待35 ／ 期待50＋ズレ23';
+ const prompt=route==='release'?'期待50 ＋ ズレ23':route==='setup'?'フリ直後・期待35以上':route==='planned'?'話の流れ・期待35以上':'フリ後に期待35 ／ 期待50＋ズレ23';
  ribbon.textContent=route?prompt+(hasBig?'　大ボケOK！':'　好機！'):prompt;
  ribbon.classList.toggle('go',!!route);
  ribbon.setAttribute('aria-label',ribbon.textContent+'。大ボケの条件を見る');
- $('expectInfo').classList.toggle('primed',route==='setup');
+ $('expectInfo').classList.toggle('primed',route==='setup'||route==='planned');
 
  for(const id of ['feedback','memoryStrip']){
   const active=id==='memoryStrip'?!s.opening:(/伏線回収/.test($('feedback').textContent)||!!(s.phase==='reaction'&&s.pending?.res?.rhythm));
@@ -125,6 +138,9 @@ function openPlaybook(){
  <div class="how-choice">${glyph('deck')}<div><b>手札を使う</b><span>「好機！」が出たら大ボケを狙おう。<br>${cardNotes?'タップで効果を確認、もう一度で決定。':'今は解説OFF。札をタップするとすぐに使うよ。'}</span></div></div>
  <p class="how-foot">「軽くボケる」「受けて続ける」は何度でも。手札は使った札だけ入れ替わるよ。</p>
  <div class="how-crowd"><b>客席の顔を見てみよう</b><p>ウケた分だけ得点アップ！ 真顔が続いたら、話を受けてリズムを変えてみよう。</p></div>
+ <details><summary>ネタ合わせで何が変わる？</summary>
+ <p>同じお題でも、選んだ方向に合わせて相方の最初のフリと、あなたのボケの中身が変わるよ。楽屋では何度でも試せるから、返してみたいフリを探そう。</p>
+ <p>本番でどう返すかは自由。話が広がると、その場限りの札が出ることも。出だしから即興でやるなら「成り行きでいく」を選ぼう。</p></details>
  <details><summary>大ボケはいつ狙う？</summary>
  <p>小ボケやふたりの掛け合いに、客席の<b>期待</b>が高まったら手札に注目。「好機！」が出たら、話の流れに乗って大ボケを狙えるよ。</p>
  <p>「乗っかる」などで話が意外な方向に進むと、<b>ズレ</b>がたまる。大ボケや回収の札を引きやすくなり、期待も高ければ大きな笑いに！</p>

@@ -17,7 +17,6 @@
    +'<p class="st-kicker">'+(run.guide&&!stage?'目指せ、漫才の頂点！':(stage+1)+' / 3 ステージ')+'</p>'
    +'<ol class="st-plates">'+venues.map((x,i)=>'<li class="'+(i<stage?'done':i===stage?'now':'next')+'" style="--i:'+i+'"><b>'+(i<stage?'✓ ':'')+esc(x.name)+'</b><small>'+(i===stage?'いまここ':sub(i))+'</small></li>').join('')+'</ol>'
    +'<div class="st-title"><strong>'+esc(v.name)+'</strong><span>「'+esc(topic)+'」</span><small>'+sub(stage)+'</small></div>'
-   +stageBrief()
    +'<div class="st-judges"></div>'
    +'<button type="button" class="st-go">舞台に立つ</button>'
    +(run.guide&&!stage?'<button class="st-skip" type="button">ガイドをスキップ</button>':'');
@@ -47,7 +46,7 @@
  const lobby=showLobby;
  showLobby=function(...a){
   lobby.apply(this,a);
-  const b=$('stageStart');if(b)b.textContent='開演へ進む';
+  const b=$('stageStart');if(b)b.textContent='楽屋でネタ合わせ';
  };
  const begin=startStage;
  startStage=function(...a){

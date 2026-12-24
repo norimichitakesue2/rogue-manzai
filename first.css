@@ -233,7 +233,7 @@
  #game #stage{min-height:201px}
  #game #stage .actors{min-height:94px}
  #game #stage .dialogue{padding-top:5px;gap:4px;min-height:98px}
- #game #stage .bubble.previous{-webkit-line-clamp:1}
+ #game #stage .bubble.previous{display:block;white-space:nowrap;text-overflow:ellipsis}
  #game .duocard{display:none}
  #game .feedback{min-height:27px;padding-block:3px;font-size:13px}
  #game #memoryStrip{min-height:24px;padding-block:2px}

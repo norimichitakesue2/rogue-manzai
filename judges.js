@@ -148,7 +148,7 @@
    const scene=h.favorite?(h.favorite.turn+1)+'ターン目「'+esc(h.favorite.label)+'」':'';
    return '<li class="jg-row"><span class="jg-face" aria-hidden="true">'+j.icon+'</span>'
     +'<div class="jg-name"><b>'+esc(j.name)+'</b><small>'+esc(j.type)+'</small></div>'
-    +'<div class="jg-mark"><span class="jg-score"><b>＋'+h.pt+'</b>点</span>'+badge(k)+'</div>'
+    +'<div class="jg-mark"><span class="jg-score"><b>＋'+h.pt+'</b>点<small>満点'+full(h)+'</small></span>'+badge(k)+'</div>'
     +'<div class="jg-text"><p class="jg-say">「'+esc(say)+'」</p>'
     +'<small class="jg-item">'+(scene?'<span>'+scene+'</span>':'')+'<span>'+esc(j.likes)+' × '+h.n+'回</span></small></div></li>'}).join('');
   // 得点の内訳：お客さんのウケ＋審査員の評価＝合計
@@ -157,7 +157,7 @@
    +'<div><dt>お客さんのウケ</dt><dd>'+(v.score-judge)+'点</dd></div>'
    +'<div><dt>審査員の評価</dt><dd>＋'+judge+'点</dd></div>'
    +'<div class="sum"><dt>合計</dt><dd>'+v.score+'点</dd></div></dl></div>';
-  anchor.insertAdjacentHTML('beforebegin','<section class="judges">'+head+'<div class="jg-head"><h3>審査員の講評</h3></div><ol class="jg-list">'+rows+'</ol></section>');
+  anchor.insertAdjacentHTML('beforebegin','<section class="judges">'+head+'<div class="jg-head"><h3>審査員の講評</h3><small>満点の65%でA、45%でB</small></div><ol class="jg-list">'+rows+'</ol></section>');
   mergeTip(document.querySelector('section.judges'),js.map(j=>j.id),ranks);
   // 項目別の評価は、審査員の評価と中身が重なるので出さない。下の「最大◯連鎖・特殊カード◯枚・受け答え◯回」の行だけ採点の下に残す
   const old=document.querySelector('.grades'),sum=old&&old.querySelector('.summary');

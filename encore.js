@@ -85,8 +85,8 @@ function highlightCard(best){
 }
 function showResult(){
  const v=resultOfStage(),{pass,score,style,best,advice}=v;
- const next=pass&&!v.rows;
- const judge=advice.alt?'ここを変えるなら':pass?'次の舞台に向けて':'次はここを試そう';
+ const next=pass&&!v.rows,recap=jobRecap(v);
+ const judge=advice.alt?'ここを変えるなら':pass?(v.rows?'次に挑むときは':'次の舞台に向けて'):'次はここを試そう';
  modal(`<div class="verdict">
  <div class="announce-top">${venues[run.stage].name}　◆　${esc(v.topic)}</div>
  <div class="verdict-photo">${duoArt()}<h2>${verdictText(v)}</h2>
@@ -97,28 +97,30 @@ function showResult(){
  <div id="percentile" aria-live="polite">${standingLabel(v)}</div>
  ${next&&s.guided?'<p class="debut-result">持ちネタを選ぶと、次の舞台の最初の手札に加わります。</p>':''}
  ${pass?(next?'<button class="primary" id="nextReward">持ちネタを選ぶ</button>':''):retryMarkup(v)}
- <div class="signature">
- <small>${esc(duoName())} の芸風</small><strong>${esc(style.title)}</strong>
- <span>${style.detail}</span></div>
- <button type="button" id="sharePeek"><img hidden alt=""><span><b>この一幕をシェア</b><small>好きな場面を選んで画像に</small></span><i aria-hidden="true">›</i></button>
+ ${recap}
+ ${recap?'':`<div class="signature">
+ <small>${esc(duoName())} の芸風</small><strong>${styleType(style)[0]}</strong>
+ <span>${styleType(style)[1]}（${style.detail}）</span><span>人呼んで「${esc(style.title)}」</span></div>`}
+ <button type="button" id="sharePeek"><img hidden alt=""><span><b>このネタをシェア</b><small>10往復の台本か、好きな一幕を画像に</small></span><i aria-hidden="true">›</i></button>
  ${v.rows?boardMarkup(v):''}
- ${highlightCard(best)}
+ ${recap.includes('job-gap')?'':highlightCard(best)}
  <section class="judge"><div class="judge-title">${badgeJudge()}<div><b>審査員のひとこと</b><small>${judge}</small></div><button id="judgeMoment">${advice.turn+1}ターン目を見る</button></div>
  <p>${esc(advice.note)}</p></section>
  ${s.guided?'<p class="debut-result">笑いがふたりの経験値に！ レベルが上がるとスキルを覚えます。</p>':''}
  ${growthStrip(v)}
  <div class="result-buttons">
  ${pass&&!next?'<button class="primary" id="again">タイトルに戻る</button>':''}
- <div><button id="scorebook" class="secondary">得点内訳</button><button id="review" class="secondary">▶ リプレイ</button></div></div>
+ <div><button id="scorebook" class="secondary">ターン別の点</button><button id="review" class="secondary">▶ リプレイ</button></div></div>
  <details class="grades"><summary>項目別の評価<span>${v.evaluation.map(x=>badge(x.rank)).join('')}</span></summary>
  <div class="eval-list">${v.evaluation.map(x=>`<div class="eval-row"><div><b>${x.label}</b><small>${x.detail}</small></div>${badge(x.rank)}</div>`).join('')}</div>
- <div class="summary">最大 ${s.maxChain} 連鎖　・　特殊カード ${s.discoveries.size} 枚　・　受け答え ${s.accepts} 回</div></details>
+ <div class="summary">続けてウケた 最大 ${s.maxChain} 回　・　舞台で生まれた札 ${s.discoveries.size} 枚　・　受けて続けた ${s.accepts} 回</div></details>
 `,'result');
  $('modal').classList.toggle('passed',pass);
  if(!s.applauded){s.applauded=true;if(pass){chime('win');confetti($('modal'),25)}}
  $('castProgress').onclick=()=>viewGrowth(true);
  if(next)$('nextReward').onclick=pickMaterial;else if($('again'))$('again').onclick=startRecruit;
  bindResult(v);bindSharing(v);
+ document.querySelectorAll('#jobRecap [data-turn]').forEach(el=>el.onclick=()=>openReplay(Number(el.dataset.turn)));
  $('review').onclick=()=>openReplay();
  $('scorebook').onclick=()=>openReplay(best.turn,true);
  $('judgeMoment').onclick=()=>openReplay(advice.turn,true);
@@ -179,7 +181,7 @@ function replayDetail(f){
  const kept=losses.length&&losses.every(x=>/温存/.test(x.label));
  const component=(label,value,cls)=>'<div class="'+cls+'"><span>'+label+'</span><b>'+value+'</b></div>';
  const reason=scoreReason(r);
- const line=r.context?.recalled?'<div class="recall">活かした話　「'+esc(castText(r.context.recalled))+'」</div>':'';
+ const line=r.context?.recalled?'<div class="recall">活かした話　「'+esc(innerQuote(castText(r.context.recalled)))+'」</div>':'';
  const a=resultOfStage().advice;
  const tip=f.turn===a.turn&&a.alt?`<div class="what-if"><b>この一手を変えた場合</b>
  <div>${esc(r.chosen.label)}　${r.gain}点　／　${esc(a.alt.label)}　${a.alt.gain}点</div>
@@ -198,7 +200,7 @@ function replaySummary(){
  const turns=s.replayEvents.filter(e=>e.type==='result');
  const top=resultOfStage().best;
  return '<div class="slip-head"><b>ターン別の得点</b><small>選ぶと採点で一時停止</small></div><div id="scoreTurns">'+turns.map(({turn,result:r})=>
-  `<button type="button" data-turn="${turn}" class="${turn===top.turn&&r.gain?'peak':''}" aria-label="${turn+1}ターン目 ${esc(r.chosen.label)} ${r.gain}点の内訳"><small>T${turn+1}</small><b>${r.gain}</b></button>`).join('')+'</div>';
+  `<button type="button" data-turn="${turn}" class="${turn===top.turn&&r.gain?'peak':''}" aria-label="${turn+1}ターン目 ${esc(r.chosen.label)} ${r.gain}点の内訳"><small>${turn+1}</small><b>${r.gain}</b></button>`).join('')+'</div>';
 }
 function gotoScore(turn){
  replay.playing=false;
@@ -213,7 +215,7 @@ function initSheet(){
  };
  $('repSheet').onclick=()=>{
   if($('modal').classList.contains('ledger')){
-   $('modal').classList.remove('ledger');$('repSheet').textContent='得点内訳';$('modal').scrollTop=0;replayControls();
+   $('modal').classList.remove('ledger');$('repSheet').textContent='ターン別の点';$('modal').scrollTop=0;replayControls();
   }else gotoScore(clamp(replay.frames[replay.index].turn,0,TOTAL_TURNS-1));
  };
  $('repDetail').addEventListener('toggle',e=>{
@@ -234,7 +236,7 @@ function showSheet(f){
  if($('playOne'))$('playOne').onclick=()=>{
   replay.playing=true;
   $('modal').classList.remove('ledger');
-  replayGoto(replay.frames.findIndex(x=>x.turn===f.turn));$('repSheet').textContent='得点内訳';$('modal').scrollTop=0;
+  replayGoto(replay.frames.findIndex(x=>x.turn===f.turn));$('repSheet').textContent='ターン別の点';$('modal').scrollTop=0;
  };
  $('repMini').hidden=!r;
  if(r)$('repMini').innerHTML='<b>＋'+r.gain+'点</b><span>'+esc(scoreReason(r))+'</span><em>内訳</em>';

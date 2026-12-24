@@ -186,18 +186,19 @@ function pickupBeat(base){
 function partnerResponse(c,o){
  const mode=run.duo.partner,b=s.beat;
  if(o.bit)return o;
- if((mode==='pickup'||skill('cover')&&D(c.id).cat==='奇行')&&o.fit<.6&&!b.final&&!b.pickup&&b.part<2&&s.pickEnergy>0&&!s.pickUsed.has(pickupKey(c.id))){
+ if(b.iv)o=assessInterview(c,o,b);
+ if((mode==='pickup'||skill('cover')&&D(c.id).cat==='奇行')&&(o.fit<.6||o.threadFit==='aside'&&o.kind==='hit')&&!b.final&&!b.pickup&&b.part<2&&s.pickEnergy>0&&!s.pickUsed.has(pickupKey(c.id))){
   let key=pickupKey(c.id),data=pickups[packIdx()][key]||(skill('pickupPlus')&&key==='leave'?exitLines[packIdx()]:null);
   if(data)return {...o,reply:data.reply,originalFit:o.fit,fit:.72,aligned:true,kind:'hit',fact:data.fact,commit:data.fact,partnerEvent:'pickup',thread:{key,data,turn:s.turn+1},context:{question:b.questionKey,matched:false,required:[],missing:[],recalled:null,commit:data.fact,deviation:'rescued',originalFit:o.fit,partner:'相方が意味を作った'}};
  }
  if(mode==='wait'&&o.fit>=.65&&o.kind!=='setup'&&o.kind!=='rest'){
   let held=s.held,recalled=o.context?.recalled,required=o.context?.required||[];
   if(held&&(recalled===held.fact||required.includes(held.fact))&&sharedHas(held.fact))
-   return {...o,reply:'待て待て！ '+o.reply,partnerEvent:'release',context:{...o.context,partner:'泳がせた「'+held.fact+'」を回収'}};
-  let canFollow=!b.final&&!b.pickup&&b.part<2&&o.commit&&(o.commit===b.fact||followContext[b.root]?.[b.part]?.[o.commit]);
+   return {...o,reply:'待て待て！ '+plainVoice(o.reply),partnerEvent:'release',context:{...o.context,partner:'泳がせた「'+held.fact+'」を回収'}};
+  let canFollow=b.iv?!!o.commit&&b.iv.early&&b.part<2:!b.final&&!b.pickup&&b.part<2&&o.commit&&(o.commit===b.fact||followContext[b.root]?.[b.part]?.[o.commit]);
   if(!held&&canFollow&&o.kind!=='link'){
    let replies=holdLines;
-   return {...o,reply:replies[s.heldCount%replies.length],partnerEvent:'hold',context:{...o.context,partner:'相方がツッコまず泳がせた'}};
+   return {...o,reply:b.iv&&quietVoice(o.reply)||replies[(showVary()+s.heldCount)%replies.length],partnerEvent:'hold',context:{...o.context,partner:'相方がツッコまず泳がせた'}};
   }
  }
  return learnedRetort(c,o);
@@ -217,7 +218,7 @@ const openingLines=[
 // A straight conversation exists before a joke. Each phrase is an actual interruption window.
 function replayBoard(){return {laugh:s.laugh,tension:s.tension,expect:s.expect,score:s.score}}
 function replayOptions(){
- const make=(c,key,fixed=false)=>c?{key,id:c.id,label:name(c),glyph:D(c.id).i,cat:D(c.id).cat,level:c.level,fixed,special:specials.has(c.id)}:{key,label:'空き',glyph:'—',empty:true};
+ const make=(c,key,fixed=false)=>c?{key,id:c.id,label:name(c),intent:ivHint(c),glyph:D(c.id).i,cat:D(c.id).cat,level:c.level,fixed,special:specials.has(c.id)}:{key,label:'空き',glyph:'—',empty:true};
  return [make({id:'basicBoke',level:0},'basicBoke',true),make({id:'basicPass',level:0},'basicPass',true),...s.hand.map((c,i)=>make(c,'slot'+i))]
 }
 function recordReplay(type,data={}){
@@ -634,21 +635,38 @@ function selectBeat(){
  return pickupBeat(contextForTurn(base,ch,part,active,s.scene));
 }
 
+const offReplies={pass:'流すな、ちゃんと答えて！',change:'話変えるの早すぎるやろ！',ignore:'こっち見て答えて！',selflaugh:'自分で笑うな！',restart:'もう始まってるわ！',fear:'何がそんな怖いねん！',rageWake:'寝てたんかい！'};
+// After an off-topic act, the partner closes it in a word and returns to the talk.
+const offCarry={dance:'ステップはもうええから。',danceBow:'踊りはもうええから。',bow:'顔上げてください。',apologize:'謝らんでええから。',clap:'拍手はもうええわ。',freeze:'動いてください。',ignore:'こっち向いてください。',stare:'こっち向いてください。',audience:'お客さんやなくて、僕に。',mic:'マイクやなくて、僕に。',micSolo:'マイクやなくて、僕に。',fear:'怖がらんでええから。',explain:'解説はええから。',change:'その話はあとで。',pass:'流さんといて。',selflaugh:'笑てんと聞いて。',restart:'もう始まってますよ。',rageWake:'まあ落ち着いて。',cry:'泣かんでええから。',exist:'ちゃんとおるから大丈夫。',ask:'こっちが聞いてるんです。',whisper:'普通の声でええから。',count:'数えんでええから。',reopen:'はい、切り替えて。',zureCash:'はい、切り替えて。'};
+function showVary(){
+ // One number per show, taken from the shuffled deck, so previews and the real line agree.
+ if(s.vary==null)s.vary=[...s.deck,...s.hand].filter(Boolean).reduce((n,c,i)=>(n*31+(c.id.length*7+c.id.charCodeAt(0))*(i+1))%9973,run.stage+1);
+ return s.vary;
+}
+const offCarryMore={reopen:['次、行こか。','ほな、続けるで。'],zureCash:['話、戻すで。','ほな、続けるで。'],dance:['もう踊らんでええから。','息、整えて。'],whisper:['もっと大きい声で。','みんなに聞こえる声で。'],ask:['聞き返さんといて。','質問で返さんといて。'],apologize:['もう謝らんといて。']};
+function offCarryLine(id){
+ const more=[offCarry[id],...(offCarryMore[id]||[])].filter(Boolean);
+ return more.length?more[(showVary()+s.turn)%more.length]:'';
+}
 function startTalk(){
- s.beat=selectBeat();
+ s.beat=rehearseBeat(selectBeat(),packIdx(),s.turn);
+ openRiff();
  let line=s.beat.prompt;
  if(s.turn>0){
   const last=previous();
   // A small transition acknowledges ongoing physical acting without repeating the last question.
-  const carry=last?.pose==='sleep'?'起きてくださいよ。':last?.pose==='leave'?'戻ってきてください。':last?.pose==='sing'?'はい、歌はそこまで。':'';
-  if(carry&&!s.beat.pickup)line=carry+line;
+  const carry=last?.pose==='sleep'?'起きてくださいよ。':last?.pose==='leave'?'戻ってきてください。':last?.pose==='sing'?'はい、歌はそこまで。':
+   last&&(last.fit<.6||last.fit<.8&&!['change','restart','reopen','zureCash'].includes(last.id))&&offCarryLine(last.id)||'';
+  // Close the act first, then name the subject being returned to.
   if(!s.beat.pickup&&s.thread?.turn===s.turn-1)line=returnToStory(packIdx(),s.turn,line);
+  if(carry&&!s.beat.pickup)line=carry+line;
  }
  s.prompt=line;s.phase='talk';s.flowRequested=false;s.pose='';s.segmentQuestion=true;
  s.lastDraw=-1;
  utter('R',line);render()
 }
 function advanceTurn(){
+ restoreRiff();
  s.pending=null;s.flowRequested=false;s.pose='';s.speaking='';
  s.turn++;
  if(s.held&&s.turn-s.held.turn>holdLimit()){s.held=null;s.missedHolds++;s.feedback='フリの回収期限が過ぎた…';s.feedbackKind='bad'}
@@ -722,7 +740,7 @@ function finishAccept(){
  s.expect=cap(s.expect+boost);s.tension=cap(s.tension-6);s.laugh=cap(s.laugh*.74);s.chain=0;
  const line=s.beat.normal,reply=s.beat.reply;
  commitShared(s.beat.ordinary,'ordinary');
- s.history.push({id:'basicPass',line,reply,cue:s.beat.normalCue,gain:0,developed:s.beat.pickup?s.beat.recalled:null,fact:null,root:s.beat.root,scene:s.scene,fit:1,pose:''});
+ s.history.push({id:'basicPass',line,reply,cue:s.beat.normalCue,asked:s.prompt,normal:s.beat.normal,gain:0,developed:s.beat.pickup?s.beat.recalled:null,fact:null,root:s.beat.root,scene:s.scene,fit:1,pose:''});
  s.feedback=(skill('bFlow1')?'✦ フリ上手！':'話を受けた！')+'　期待 ＋'+Math.min(boost,Math.round(s.expect-s.replayChoice.before.expect));s.feedbackKind='good';s.phase='acceptReply';utter('R',reply).feedback=s.feedback;
  recordOutcome({steps:[{label:skill('bFlow1')?'スキル：フリ上手（期待をさらに＋3）':'普通の受け答え（期待を高める）',delta:0}],fit:null,bad:false,context:{recalled:s.beat.recalled,commit:s.beat.ordinary,deviation:'straight'}});render()
 }
@@ -812,6 +830,8 @@ function authored(id){
 function performCard(c){
  let id=c.id,d=D(id),b=s.beat,prev=previous(),p=b.prompt,lastSame=prev?.id===id;
  if(d.bit)return bitMove(d.bit);
+ if(b.iv){const move=ivAnswer(c,b);if(move)return move}
+ if(b.livePlan?.id===id)return playRiff(b.livePlan);
  const special=bringBack(id,b)||stageImprovisation(id,b);if(special)return special;
  let o={line:d.line,reply:d.reply,next:s.scene,fact:null,kind:d.mode,fit:.23,pose:d.pose||'',reason:'唐突な振る舞い'};
  const set=(line,reply,fit,kind=d.mode,fact=null)=>Object.assign(o,{line,reply,fit,kind,fact});
@@ -893,7 +913,8 @@ function performCard(c){
  else if(o.fit<.6&&offBeat[pickupKey(id)])o.reply=offBeatReply(id,o.reply);
  else if(o.fit<.6&&s.turn>0&&!['repeat','rewind','encore','song','sleep'].includes(id)){
   const responses=['今はそれ聞いてへんねん。','ちょっと待って、話と関係ないやろ。','何の流れでそうなるん！？'];
-  o.reply=responses[(s.turn+id.length)%responses.length];
+  // A few acts get the line that names what was done.
+  o.reply=offReplies[id]||responses[(s.turn+id.length)%responses.length];
  }
  if(!o.line)o.line='（'+d.n+'）';
  if(!o.reply)o.reply='それ、今やることか？';
@@ -935,7 +956,7 @@ function crowdRhythm(id,o){
  const rate=pattern?Math.min(48,26+10*(pattern.cycle-3)):
   [0,0,0,15,34,55,72,82,87,90,92][Math.min(10,streak)];
  const callback=o.kind==='link';
- const percent=Math.round(rate*(callback ? .84 : 1));
+ const percent=Math.round(rate*(o.ivStep&&o.context?.recalled?.length ? .5 : callback ? .84 : 1));
  const name=group==='light'?'小ボケ':group==='bold'?'大ボケ':D(id).n;
  return {streak,percent,callback,name,group,pattern};
 }
@@ -961,7 +982,7 @@ function outcome(c,o,preview=false){
   gain+=novel?2:0;mark('新しい設定');
   gain*=((fit-.5)*1.25+.4);mark('文脈とのつながり補正');
   const setup=bigRoute(E,T);
-  if(heavy){if(setup==='release'){gain+=deviation.bonus(T);mark('緊張からの解放');tag='ズレ'+T+'を笑いに変えた！';dt=-Math.min(T,26);}else if(setup==='setup'){gain+=9;mark('自然な会話からの大きなズレ');tag='フリを活かした大ボケ！';dt=-12;}else{gain*=.78;mark('フリ不足');dt=-8;tag='大きなズレ：まだフリが足りない';}}
+  if(heavy){if(setup==='release'){gain+=deviation.bonus(T);mark('緊張からの解放');tag='ズレ'+T+'を笑いに変えた！';dt=-Math.min(T,26);}else if(setup==='setup'){gain+=9;mark('自然な会話からの大きなズレ');tag='フリを活かした大ボケ！';dt=-12;}else if(setup==='planned'){gain+=9;mark('話の流れに乗った大ボケ');tag='流れを活かした大ボケ！';dt=-12;}else{gain*=.78;mark('フリ不足');dt=-8;tag='大きなズレ：まだフリが足りない';}}
   else if(built){gain+=4;mark('展開ボーナス');dt=15;de=7;tag='ナイス展開！';}
   else{dt=-8;de=4;tag=id==='basicBoke'?'自然な小ボケ！':'文脈に乗ったボケ！';}
   if(o.context?.recalled&&!callback){gain+=3;mark('実際に共有した設定を活かす');de+=2;}
@@ -1004,12 +1025,22 @@ function outcome(c,o,preview=false){
  if(!bad&&!isSetup&&!rest)for(const [ability,value] of skillScores(c,o,steps,fit,E)){
   gain+=value;mark('スキル：'+talentInfo[ability][0])
  }
+ if(o.ivStep&&!bad&&!isSetup&&!rest&&o.partnerEvent!=='hold'){
+  gain+=o.ivStep[1];mark(o.ivStep[0]);
+ }
  let chain=s.chain;
  if(fit>=.65&&gain>=13)chain=L>=15?chain+1:1;else if(gain<8)chain=0;
  if(!preview){s.chain=chain;s.maxChain=Math.max(s.maxChain,chain)}
+ // An act that does not answer the question gets its laugh from the comeback only.
+ if(fit<.8&&gain>12&&(actNouns[id]||id==='imitate')){gain=12;mark('フリへの答えではないので控えめ')}
  gain=Math.max(0,Math.round(gain));mark('端数調整');
  if(gain>=18&&!bad&&!rhythm&&chain>=3&&!callback&&!o.partnerEvent&&o.context?.deviation!=='echo')tag='笑いの連鎖 ×'+chain+'！';
+ if(!bad&&!rhythm&&!o.partnerEvent&&!isSetup&&!rest){
+  if(o.threadFit==='shift')tag='別の角度からひとボケ';
+  if(o.threadFit==='aside')tag='ここでちょっと脱線';
+ }
  if(o.bit)tag=o.ready?'前の舞台から伏線回収！':'持ちネタを披露！';
+ if(o.ivStep&&steps.some(x=>x.label===o.ivStep[0]))tag=o.ivStep[0]+(rhythm?' リズムには慣れ気味':'');
  const proc=steps.find(x=>x.label.startsWith('スキル：'));
  if(proc)tag+='　✦ '+proc.label.slice(4);
  return {gain,dt,de,rhythm,tag:tag+'  ＋'+gain+' 笑い',bad,fit,steps,heldGain,context:o.context||null};
@@ -1030,10 +1061,16 @@ function act(i){if(!canAct()||!s.hand[i])return;beginAction(s.hand[i],i)}
 function fixedAct(id){if(!canAct())return;if(id==='basicPass'){flow();return}beginAction({id,level:0},null)}
 function beginAction(c,i){chime('card');let fixed=i===null,interrupted=s.phase==='talk';recordChoice(c,i,interrupted);let o=partnerResponse(c,performCard(c)),res=outcome(c,o);if(interrupted&&s.transcript.length){let u=s.transcript.at(-1);u.cut=true;u.cutSize=tracks.get($('dialogue'))?.n??u.plan.chars.length;u.cutAt=Math.max(0,s.talkDuration-s.phaseLeft)}if(!fixed){flyCard($('hand').children[i],null,'play');s.hand[i]=null;s.cardNotice='「'+name(c)+'」を使用'}else{s.fixedUses++;s.cardNotice='基本行動：'+name(c)+'（手札はそのまま）'}s.actions++;s.pending={c,o,res,slot:i,from:s.scene,fixed,interrupted};s.pose=o.pose;s.phase='own';utter('L',o.line);s.feedback=o.bit?'「'+o.bit.source+'」の持ちネタ！':interrupted?'相方の話に割り込んだ':'';s.feedbackKind='';s.lastDraw=-1;s.waitLeft=0;render()}
 function afterOwn(){let p=s.pending;if(s.transcript.some(u=>u.who==='R'&&u.line===p.o.reply)&&!p.o.aligned&&p.o.fit<.65)p.o.reply=['また同じことしてるやん。次行こか。','今度は'+D(p.c.id).n+'かい。話を進めよ。','まだその話してへんのに。'][s.turn%3];s.phase='reply';utter('R',p.o.reply);render()}
-function resolve(){let {c,o,res,slot,from,fixed}=s.pending,id=c.id;s.uses[id]=count(id)+1;s.laugh=cap(s.laugh*.7+res.gain);s.tension=cap(s.tension+res.dt);s.expect=cap(s.expect+res.de);s.peak=Math.max(s.peak,s.laugh);s.score+=res.gain;s.lastResult=res.gain;s.streak=0;s.seen.add(o.line);if(o.fit>=.65){if(o.commit)commitShared(o.commit,o.context?.deviation||'small');remember(o.fact);if(o.fact)s.retracted.delete(o.fact);if(o.usedFact)s.usedCallbacks.add(o.usedFact);if(id==='retract'&&s.beat.fact){s.retracted.add(s.beat.fact);let old=s.shared.findLast(x=>x.root===s.beat.root&&!x.withdrawn);if(old){old.withdrawn=true;s.retracted.add(old.label)}}}partnerResolve(o,res);if((o.kind==='setup'||id==='serious')&&o.fit>=.6){s.straight=Math.min(3,s.straight+1)}else if(res.gain>=10){s.straight=0}s.history.push({id,line:o.line,reply:o.reply,cue:o.fit>=.65?o.cue:null,gain:res.gain,developed:s.beat.pickup&&o.context?.recalled===s.beat.recalled&&o.fit>=.65?s.beat.recalled:null,fact:o.fit>=.65?o.fact:null,scene:from,root:s.beat.root,fit:o.fit,pose:o.pose,deviation:o.context?.deviation||null});let notes=[];if(!fixed){let original=D(id).n;notes=evolve(c,res,slot);flyCard($('hand').children[slot],$('discardN'),'discard',original,id);s.discard.push(c);s.hand[slot]=draw();s.lastDraw=slot;s.cardNotice=original+' → 捨て札　／　'+(s.hand[slot]?name(s.hand[slot])+' を補充':'山札なし');pulseCounter('discardN');pulseCounter('deckN')}else{s.lastDraw=-1;s.cardNotice='基本行動：'+D(id).n+'（カード消費なし）'}dealDiscoveries(res,slot,notes);s.log.unshift({action:D(id).n,line:o.line,reply:o.reply,tag:notes.length?notes.join(' / '):res.tag});s.feedback=[res.tag,...notes].filter(Boolean).join('　✦ ');s.feedbackKind=res.bad&&!notes.length?'bad':'good';if(s.transcript.length)s.transcript.at(-1).feedback=s.feedback;s.phase='reaction';s.phaseLeft=res.bad?1.85:s.laugh>75?2.0:1.4;s.speaking='';s.pose='';recordOutcome(res,notes);render();celebrate(res)}
+function resolve(){let {c,o,res,slot,from,fixed}=s.pending,id=c.id;s.uses[id]=count(id)+1;s.laugh=cap(s.laugh*.7+res.gain);s.tension=cap(s.tension+res.dt);s.expect=cap(s.expect+res.de);s.peak=Math.max(s.peak,s.laugh);s.score+=res.gain;s.lastResult=res.gain;s.streak=0;s.seen.add(o.line);if(o.fit>=.65){if(o.commit)commitShared(o.commit,o.context?.deviation||'small');remember(o.fact);if(o.fact)s.retracted.delete(o.fact);if(o.usedFact)s.usedCallbacks.add(o.usedFact);if(id==='retract'&&s.beat.fact&&!s.beat.iv){s.retracted.add(s.beat.fact);let old=s.shared.findLast(x=>x.root===s.beat.root&&!x.withdrawn);if(old){old.withdrawn=true;s.retracted.add(old.label)}}}partnerResolve(o,res);if((o.kind==='setup'||id==='serious')&&o.fit>=.6){s.straight=Math.min(3,s.straight+1)}else if(res.gain>=10){s.straight=0}s.history.push({id,line:o.line,punch:o.punch||null,reply:o.reply,cue:o.fit>=.65?o.cue:null,asked:s.prompt,normal:s.beat.normal,gain:res.gain,developed:s.beat.pickup&&o.context?.recalled===s.beat.recalled&&o.fit>=.65?s.beat.recalled:null,fact:o.fit>=.65?o.fact:null,scene:from,root:s.beat.root,fit:o.fit,pose:o.pose,deviation:o.context?.deviation||null,recalled:o.fit>=.65?o.context?.recalled||null:null});let notes=[];
+ const riff=s.riffSlot?.one===c;
+ if(riff){
+  flyCard($('hand').children[slot],null,'discard',name(c),id);
+  restoreRiff();s.lastDraw=slot;s.cardNotice='「'+name(c)+'」から話が広がった！';
+  if(!s.beat.iv)notes.push('オチへの仕込み！');
+ }else if(!fixed){let original=D(id).n;notes=evolve(c,res,slot);flyCard($('hand').children[slot],$('discardN'),'discard',original,id);s.discard.push(c);s.hand[slot]=draw();s.lastDraw=slot;s.cardNotice=original+' → 捨て札　／　'+(s.hand[slot]?name(s.hand[slot])+' を補充':'山札なし');pulseCounter('discardN');pulseCounter('deckN')}else{s.lastDraw=-1;s.cardNotice='基本行動：'+D(id).n+'（カード消費なし）'}restoreRiff();dealDiscoveries(res,slot,notes);s.log.unshift({action:D(id).n,line:o.line,reply:o.reply,tag:notes.length?notes.join(' / '):res.tag});s.feedback=[res.tag,...notes].filter(Boolean).join('　✦ ');s.feedbackKind=res.bad&&!notes.length?'bad':'good';if(s.transcript.length)s.transcript.at(-1).feedback=s.feedback;s.phase='reaction';s.phaseLeft=res.bad?1.85:s.laugh>75?2.0:1.4;s.speaking='';s.pose='';recordOutcome(res,notes);render();celebrate(res)}
 
 function follow(){advanceTurn()}
-function ready(){if(s.flowRequested){beginAccept();return}s.phase='ready';s.speaking='';s.pose='';render()}
+function ready(){heardPartner(s);if(s.flowRequested){beginAccept();return}s.phase='ready';s.speaking='';s.pose='';render()}
 function tick(dt){
  if(window.festival?.busy)return;
  if(modalMode==='sound'){demoTick(dt);return}
@@ -1075,7 +1112,7 @@ function renderHand(){
     b.className='action'+(special?' special':'')+(def.bit?' carry':'')+(c.level?' boost':'');
     b.dataset.cat=def.cat;
     b.setAttribute('aria-label',name(c)+'、'+(special?'特殊':def.cat)+'カード');
-    const mark=special?'特殊':c.level?'＋'+c.level:def.cat;
+    const mark=c===s.riffSlot?.one?'今だけ':special?'特殊':c.level?'＋'+c.level:def.cat;
     b.innerHTML='<small>'+ (i+1) +'</small><span class="tag">'+mark+'</span><span class="glyph">'+glyph(c.id)+'</span><span class="action-name">'+esc(def.n)+'</span>'+(old?'<span class="fresh-mark">'+(same?'変化！':'NEW')+'</span>':'');
     if(old)b.classList.add(same?'mutate':'arrive');
     b.onclick=()=>tapHand(i);
@@ -1118,12 +1155,13 @@ function buildReplayFrames(events){
 function openReplay(turn=-1,inspect=false){
  const frames=buildReplayFrames(s.replayEvents);
  if(!frames.length)return;
- modal(`<div class="rep-header"><div><div class="eyebrow">REPLAY</div><h2>漫才の振り返り</h2><div class="rep-sub">${esc(s.pack.title)} ／ ${venues[run.stage].name}</div></div><button class="quiet" id="repSheet">得点内訳</button><button class="quiet" id="repBack">結果に戻る</button></div>
+ modal(`<div class="rep-header"><div><div class="eyebrow">REPLAY</div><h2>漫才の振り返り</h2><div class="rep-sub">${esc(s.pack.title)} ／ ${venues[run.stage].name}</div></div><button class="quiet" id="repSheet">ターン別の点</button><button class="quiet" id="repBack">結果に戻る</button></div>
  <div class="rep-controls">
   <button id="repPlay" class="rep-play">❚❚ 一時停止</button><button id="repPrev" class="quiet" aria-label="前のターン">‹ 前のターン</button><button id="repNext" class="quiet" aria-label="次のターン">次のターン ›</button>
   <label class="rep-speed">速度 <select id="repSpeed"><option value=".75">0.75倍</option><option value="1" selected>1倍</option><option value="1.5">1.5倍</option><option value="2">2倍</option></select></label>
   <button id="repVoice" class="quiet">音 ${sound?'ON':'OFF'}</button>
  </div>
+ <button type="button" class="quiet" id="ivWatch" aria-pressed="false">点数と手札を隠す</button>
  <div class="rep-progress"><input id="repSeek" type="range" min="0" max="${frames.length-1}" value="0" aria-label="再生位置"><span id="repPosition"></span></div>
  <div class="rep-grid">
   <div class="rep-main">
@@ -1144,11 +1182,16 @@ function openReplay(turn=-1,inspect=false){
  $('modal').classList.add('replay-modal');
  replay={frames,index:0,left:0,speed:1,playing:true,ended:false};
  $('repBack').onclick=()=>showResult();
+ $('ivWatch').onclick=()=>{
+  const on=$('modal').classList.toggle('iv-watch');
+  $('ivWatch').textContent=on?'点数と手札を表示':'点数と手札を隠す';
+  $('ivWatch').setAttribute('aria-pressed',String(on));
+ };
  $('repPlay').onclick=toggleReplay;
  $('repPrev').onclick=()=>seekReplayTurn(-1);
  $('repNext').onclick=()=>seekReplayTurn(1);
  $('repSpeed').onchange=e=>{replay.speed=Number(e.target.value)||1;};
- $('repSeek').oninput=e=>{replay.ended=false;$('modal').classList.remove('ledger');$('repSheet').textContent='得点内訳';replayGoto(Number(e.target.value));};
+ $('repSeek').oninput=e=>{replay.ended=false;$('modal').classList.remove('ledger');$('repSheet').textContent='ターン別の点';replayGoto(Number(e.target.value));};
  $('repVoice').onclick=()=>{setAudio(!sound);if(sound&&replay.playing)playReplayVoice()};
  syncSound();
  initSheet();
@@ -1173,7 +1216,7 @@ function playReplayVoice(){
 }
 function toggleReplay(){
  let r=replay;if(!r)return;
- if(!r.playing){$('modal').classList.remove('ledger');$('repSheet').textContent='得点内訳'}
+ if(!r.playing){$('modal').classList.remove('ledger');$('repSheet').textContent='ターン別の点'}
  if(r.ended){r.playing=true;replayGoto(0);return}
  r.playing=!r.playing;
  if(!r.playing){stopVoice();renderReplayFrame()}else {const f=r.frames[r.index];
@@ -1203,7 +1246,7 @@ function replayMeter(name,key,css,board,result){
 }
 function replayCards(f){
  if(!f.options.length)return '<div class="rep-empty">この場面では行動選択はありません。</div>';
- const card=x=>`<div class="rep-card ${f.choice?.chosen?.key===x.key?'chosen':''} ${x.empty?'empty-card':''} ${x.special?'special-card':''}" data-key="${x.key}"><span class="rep-glyph">${glyph(x.id)}</span><span>${esc(x.label)}</span>${f.choice?.chosen?.key===x.key?'<small class="rep-selected">選択</small>':''}</div>`;
+ const card=x=>`<div class="rep-card ${f.choice?.chosen?.key===x.key?'chosen':''} ${x.empty?'empty-card':''} ${x.special?'special-card':''}" data-key="${x.key}"><span class="rep-glyph">${glyph(x.id)}</span><span>${esc(x.label)}${x.intent&&x.intent!=='今だけ'?'<small class="rep-aim">'+esc(x.intent)+'</small>':''}</span>${f.choice?.chosen?.key===x.key?'<small class="rep-selected">選択</small>':''}</div>`;
  return `<div class="rep-basic">${f.options.filter(x=>x.fixed).map(card).join('')}</div><div class="rep-hand">${f.options.filter(x=>!x.fixed).map(card).join('')}</div>`
 }
 function renderReplayFrame(redraw=false){
