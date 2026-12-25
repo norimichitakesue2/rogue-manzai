@@ -1,0 +1,88 @@
+#jobRecap .lw{--link:#7cffe0;--twist:#b79af0;--setup:#8fc7ff}
+#jobRecap .lw .link{--c:var(--link)}#jobRecap .lw .twist{--c:var(--twist)}#jobRecap .lw .setup{--c:var(--setup)}
+#jobRecap h3{text-align:center;margin:2px 0 6px}
+#jobRecap .job-style{display:flex;flex-direction:column;align-items:center;margin:0 0 10px;padding:0;background:none;text-align:center}
+#jobRecap .job-style b{padding:1px 14px;border-radius:20px;background:#93f2e9;color:#1b1434;font-size:15px}
+#jobRecap .job-style small{margin-top:3px;font-size:12px}
+#jobRecap .lw-bars{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));margin:0 -6px}
+#jobRecap .lw-bars button{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:0;height:178px;min-height:0;padding:0 0 4px;border:2px solid transparent;border-radius:9px}
+#jobRecap .lw-bars i{width:72%;margin:0 0 5px;border-radius:0 0 3px 3px;background:var(--c)}
+#jobRecap .lw-bars svg{width:27px;height:27px;flex:none;margin-bottom:-3px;position:relative}
+#jobRecap .lw-bars svg.pix{width:25px;height:25px;margin:0}
+#jobRecap .lw-bars .peak svg:not(.pix){width:38px;height:38px;margin:0 -8px -5px}
+#jobRecap .lw-bars em{margin-bottom:3px;font:700 18px/1 sans-serif;color:#ffdc62;white-space:nowrap}
+#jobRecap .lw-bars button[aria-pressed=true]{border-color:#ffdc62;background:#ffdc6226}
+#jobRecap .lw-band{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin:4px -6px 12px}
+#jobRecap .lw-band span{border-top:3px solid #ffdc62;padding-top:2px;text-align:center;font-size:11px;line-height:16px;white-space:nowrap;color:#ffdc62}
+#jobRecap .lw-share{display:flex;gap:3px;height:30px;margin-bottom:12px}
+#jobRecap .lw-share span{display:flex;align-items:center;justify-content:center;gap:5px;min-width:62px;border-radius:5px;background:var(--c);color:#1b1434;font-size:13px;font-weight:700;white-space:nowrap}
+#jobRecap .lw-share .setup{flex:0 0 48px;min-width:0}
+#jobRecap .lw-card{padding:10px;border-radius:12px;background:linear-gradient(#120b22d8,#120b22e8),url(art/stage.webp) center 30%/cover}
+#jobRecap .lw-stamp{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#jobRecap .lw-stamp>b{display:flex;align-items:center;gap:5px;font-size:14px;line-height:1.3;color:var(--c)}
+#jobRecap .lw-stamp>b svg{width:26px;height:26px;flex:none}
+#jobRecap .lw-stamp strong{display:flex;align-items:center;gap:5px;flex:none;font:700 21px/1.2 "Yose Maru",sans-serif;color:#ffdc62;transform:rotate(-4deg)}
+#jobRecap .lw-stamp strong svg{width:34px;height:34px}
+#jobRecap .lw-stamp .howl{font-size:26px;text-shadow:0 2px #c2313f}#jobRecap .lw-stamp .howl svg{width:44px;height:44px}
+#jobRecap .lw-stamp .cold{color:#9addff}
+#jobRecap .lw-talk{display:grid;gap:7px;margin:10px 0}
+#jobRecap .lw .lw-talk p{display:flex;align-items:flex-end;gap:7px;margin:0;font-size:13px;line-height:1.45}
+#jobRecap .lw-talk .ask{flex-direction:row-reverse}
+#jobRecap .lw-talk img{width:34px;height:42px;object-fit:contain;flex:none}
+#jobRecap .lw-talk .boke img{width:46px;height:58px}
+#jobRecap .lw-talk span{padding:6px 11px;border-radius:13px;background:#e4dcf2;color:#2a1b45}
+#jobRecap .lw .lw-talk .boke{font-size:16px;font-weight:700}
+#jobRecap .lw-talk .boke span{background:#fff;border-bottom-left-radius:2px;padding:9px 13px}
+#jobRecap .lw-talk .ask span{border-bottom-right-radius:2px}
+#jobRecap .lw-talk .reply span{background:#ffdc62;font-weight:700}
+#jobRecap .lw-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#jobRecap .lw-chips{display:flex;flex-wrap:wrap;gap:5px}
+#jobRecap .lw-chips span{padding:2px 9px;border-radius:12px;font-size:12px;font-weight:700;background:#17473f;color:#7cffe0}
+#jobRecap .lw-chips .poor{background:#56282a;color:#ffb99a}#jobRecap .lw-chips .hint{background:#23406a;color:#b9dcff}
+#jobRecap .lw .lw-play{flex:none;justify-content:center;width:auto;min-height:36px;padding:4px 12px;border:1px solid #a797cc;border-radius:18px;background:#120b22;font-size:12px}
+#jobRecap .lw p.lw-next{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:15px;font-weight:700}
+#jobRecap .lw-next b{padding:0 9px;border-radius:5px;background:#ffdc62;color:#27193e;font-size:12px;line-height:21px}
+#jobRecap .lw-cap{display:block;margin-bottom:3px}
+#jobRecap .lw-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:10px}
+#jobRecap .lw .lw-duo button{display:flex;align-items:center;gap:5px;min-height:72px;padding:6px 5px;border:1px solid #ffffff22;border-radius:10px;background:#ffffff0d}
+#jobRecap .lw-duo img{width:36px;height:52px;object-fit:contain;flex:none}
+#jobRecap .lw-duo span{min-width:0}
+#jobRecap .lw-duo :is(small,b,i){display:block;white-space:nowrap}
+#jobRecap .lw-duo b{font-size:13.5px;color:#fff}
+#jobRecap .lw-duo i{margin:0;font-style:normal;font-size:12px;color:#ffdc62}
+#jobRecap .lw-duo button:disabled{opacity:.55}
+#jobRecap .lw-talk em{display:table;margin:0 0 3px;padding:0 8px;border-radius:9px;background:#e8486b;color:#fff;font:700 11px/18px sans-serif}
+#jobRecap .lw ol.lw-plot{margin:0 0 12px;padding:0;list-style:none}
+#jobRecap .lw-plot li{position:relative}
+#jobRecap .lw-plot li:not(:last-child):after{content:"";position:absolute;left:25px;top:calc(50% + 12px);height:calc(100% - 24px);border-left:3px solid #ffdc6288}
+#jobRecap .lw .lw-plot button{display:grid;grid-template-columns:52px 1fr 24px;gap:9px;align-items:center;min-height:42px;padding:4px 0;border:0;font-size:14.5px;font-weight:700;line-height:1.35;color:#fff}
+#jobRecap .lw-plot b{border-radius:12px;background:#ffdc62;color:#27193e;text-align:center;font-size:12px;line-height:23px;white-space:nowrap}
+#jobRecap .lw-plot svg{width:24px;height:24px}
+#jobRecap .lw-share{margin-top:0}
+#jobRecap .lw-card{margin-bottom:12px}
+/* 見えた時に一度だけ動く */
+#jobRecap .intro :is(.lw-bars i,.lw-bars svg,.lw-bars em,.lw-bars button,.lw-band span,.lw-plot b,.lw-plot svg,.lw-card){animation-play-state:paused!important}
+#jobRecap .intro.go :is(.lw-bars i,.lw-bars svg,.lw-bars em,.lw-bars button,.lw-band span,.lw-plot b,.lw-plot svg,.lw-card){animation-play-state:running!important}
+#jobRecap .intro .lw-bars i{animation:lwRise .42s cubic-bezier(.2,.9,.3,1.35) calc(var(--n)*.18s) both}
+#jobRecap .intro .lw-bars svg{animation:lwPop .3s cubic-bezier(.2,.9,.3,1.6) calc(var(--n)*.18s) both}
+#jobRecap .intro .lw-bars .peak svg:not(.pix){animation:lwPop .3s ease-out calc(var(--n)*.18s) both,lwLaugh .3s ease-in-out 2.25s 4}
+#jobRecap .intro .lw-bars em{animation:lwStamp .3s ease-out 2.2s both}
+#jobRecap .intro .lw-bars button[aria-pressed=true]{animation:lwFrame .3s ease-out 2.2s both}
+#jobRecap .intro .lw-band span{animation:lwFade .3s ease-out 1.9s both}
+#jobRecap .intro .lw-plot li :is(b,svg){animation:lwBump .4s ease-out calc(var(--n)*.18s + .12s) both}
+#jobRecap .intro .lw-card{animation:lwSlide .4s ease-out 2.4s both}
+@keyframes lwRise{from{height:0}}
+@keyframes lwPop{from{opacity:0;transform:scale(.2)}}
+@keyframes lwLaugh{50%{transform:translateY(-7px) rotate(9deg)}}
+@keyframes lwStamp{from{opacity:0;transform:scale(2.4)}}
+@keyframes lwFrame{from{border-color:transparent;background:transparent}}
+@keyframes lwFade{from{opacity:0}}
+@keyframes lwSlide{from{opacity:0;transform:translateY(10px)}}
+#jobRecap .lw :is(.lw-plot span,.lw-stamp>b){text-wrap:balance}
+#jobRecap .lw :is(.lw-plot span,.lw-stamp>b,.lw-talk span){word-break:auto-phrase}
+#jobRecap .lw .lw-stamp>b{font:700 17px/1.25 "Yose Maru",sans-serif}
+#jobRecap .lw .lw-cap{margin-top:2px;font-size:12px;color:#ffdc62}
+@keyframes lwBump{40%{transform:scale(1.35)}}
+#jobRecap .lw-duo i{white-space:normal;line-height:1.3}
+#jobRecap .lw-stamp .howl{font-size:23px}#jobRecap .lw-stamp .howl svg{width:36px;height:36px}
+@media(max-width:374px){#jobRecap .lw .lw-stamp>b{font-size:15px}}

@@ -120,7 +120,7 @@ function showResult(){
  $('castProgress').onclick=()=>viewGrowth(true);
  if(next)$('nextReward').onclick=pickMaterial;else if($('again'))$('again').onclick=startRecruit;
  bindResult(v);bindSharing(v);
- document.querySelectorAll('#jobRecap [data-turn]').forEach(el=>el.onclick=()=>openReplay(Number(el.dataset.turn)));
+ wireLaugh();
  $('review').onclick=()=>openReplay();
  $('scorebook').onclick=()=>openReplay(best.turn,true);
  $('judgeMoment').onclick=()=>openReplay(advice.turn,true);

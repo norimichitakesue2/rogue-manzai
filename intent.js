@@ -338,18 +338,9 @@ function jobRecap(v){
  const items=[...r.items];
  if(gap&&!items.some(x=>x.turn===peak))items.push({turn:peak,label:'見せ場',text:'ここが一番ウケた'});
  items.sort((a,b)=>a.turn-b.turn);
- const grown=growthSteps(r.items);
- const rows=items.map(x=>{
-  const top=gap&&x.turn===peak;
-  // The open row already quotes the line, so its heading says what came back.
-  const text=top&&/^「/.test(x.text)?(x.back?'「'+innerQuote(x.back)+'」に戻ってきた':'最後のひと言'):x.text;
-  return `<div class="job-step${top?' top':''}"><button type="button" data-turn="${x.turn}" aria-label="${x.turn+1}ターン目の${x.label}を再生"><b>${x.label}</b><span>${esc(text)}<small>${x.turn+1}ターン目${top&&x.label!=='見せ場'?'・一番ウケた':''}</small></span><i aria-hidden="true">▶</i></button>${top?gap:''}</div>`;
- }).join('');
- return `<section id="jobRecap"><header><b>今回の笑いの構造</b>${items.length?'<small>タップでその場面を再生</small>':''}</header>
- <h3>『${esc(r.title)}』</h3>${v?.style?`<div class="job-style"><small>ふたりの芸風</small><b>${styleType(v.style)[0]}</b><p>${styleType(v.style)[1]}<span>今回は${esc(v.style.detail)}</span></p><em>人呼んで「${esc(v.style.title)}」</em></div>`:''}
- ${gap?laughWave(items,peak):''}
- ${items.length?`<div class="job-head"><b>ネタの構成</b>${grown>1?`<span>設定から${grown}段ふくらんだ</span>`:''}</div><div class="job-chapters">${rows}</div>`:`<p>${esc(r.line)}</p>`}
- <p class="job-note"><b>ネタ講評</b>　${esc(r.note)}</p></section>`;
+ const wave=laughSection(items,peak);
+ return `<section id="jobRecap"><h3>『${esc(r.title)}』</h3>${v?.style?`<div class="job-style"><b>${styleType(v.style)[0]}</b><small>${styleType(v.style)[1]}</small></div>`:''}
+ ${wave||`<p>${esc(r.line)}</p>`}</section>`;
 }
 // Offering one of the existing actions only if the hand lacks a second,
 // clearly different reply. The original card returns after this exchange.
