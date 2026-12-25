@@ -757,7 +757,17 @@ function tensionWeight(c,tension){
  const boosted=boldMove(c.id)||c.id==='zureCash'||D(c.id).mode==='recall';
  return boosted?deviation.weight(tension):1;
 }
+// 同じ札が手札に2枚並ぶと、選ぶ意味が薄れる。山札に別の札があれば、引き直す
 function draw(){
+ const c=drawOne(),held=s.hand?.some(x=>x&&c&&x.id===c.id);
+ if(!held)return c;
+ const i=s.deck.findIndex(x=>!s.hand.some(y=>y&&y.id===x.id));
+ if(i<0)return c;
+ const other=s.deck.splice(i,1)[0];
+ s.deck.splice(Math.min(i+1,s.deck.length),0,c);
+ return other;
+}
+function drawOne(){
  if(!s.deck.length){s.deck=shuffle(s.discard);s.discard=[]}
  const cards=s.deck;
  if(!cards.length)return null;
@@ -831,6 +841,7 @@ function performCard(c){
  let id=c.id,d=D(id),b=s.beat,prev=previous(),p=b.prompt,lastSame=prev?.id===id;
  if(d.bit)return bitMove(d.bit);
  if(b.iv){const move=ivAnswer(c,b);if(move)return move}
+ if(b.pickup&&b.normal&&liveSpecials[c.id]){const x=specialMove(c,b);return certify({line:x.line,reply:x.reply,pose:'',fact:null,kind:'hit',next:s.scene},b,{deviation:'act',commit:null,recalled:b.recalled})}
  if(b.livePlan?.id===id)return playRiff(b.livePlan);
  const special=bringBack(id,b)||stageImprovisation(id,b);if(special)return special;
  let o={line:d.line,reply:d.reply,next:s.scene,fact:null,kind:d.mode,fit:.23,pose:d.pose||'',reason:'唐突な振る舞い'};

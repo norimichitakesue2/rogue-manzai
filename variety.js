@@ -81,6 +81,11 @@ const plainAct={};for(const id of Object.keys(actLines))plainAct[id]=D(id).line;
    .find(q=>q&&q.length>=4&&q.length<=17&&!/[「」『』♪…]/.test(q));
   return x||'';
  }
+ // まだ条件がそろっていない時も、聞かれたことには答える
+ const zureEarly=[['ここ、伏線です。どこで使うかは、まだ内緒です。','先に言うたら伏線ちゃう！','なるほど、内緒な……もう聞いてもうたわ！','……覚えとくわ、一応。'],['今の、あとで伏線になる予定です。','予定で言うな！','楽しみにしとくわ……忘れてそうやな！','……予定、手帳に書いといたで。']];
+ const zureLast=[['これが、最後の伏線です。','もう回収する時間ないわ！','次回に続く……続かへんわ！','……誰が回収すんの、それ。']];
+ const reopenEarly=[['スベっても、謝りませんからね。','まだスベってへん！','わかった、約束な……何の約束や！','……先に言うんや、それ。']];
+ function earlyLine(rows,id){const r=rows[(count(id)+s.turn)%rows.length],n=s.beat.normal||'';return {line:n+(n?'……':'')+r[0],reply:r[{instant:1,pickup:2,wait:3}[run.duo.partner]||1]}}
  const perform=performCard;
  performCard=function(c){
   const o=perform.apply(this,arguments),id=c.id;
@@ -92,10 +97,10 @@ const plainAct={};for(const id of Object.keys(actLines))plainAct[id]=D(id).line;
    let x;
    if(id==='zureCash'){
     const acts=[...new Set(s.history.map(h=>actNouns[h.id]).filter(Boolean))].slice(-2),q=lastQuote();
-    x=o.fit<.6?choose(zureLines.miss,id):acts.length===2?choose(zureLines.two,id,{A:acts[0],B:acts[1]}):q?choose(zureLines.quote,id,{Q:q}):acts.length?choose(zureLines.one,id,{A:acts[0]}):null;
+    x=o.fit<.6?earlyLine(s.beat.final?zureLast:zureEarly,id):acts.length===2?choose(zureLines.two,id,{A:acts[0],B:acts[1]}):q?choose(zureLines.quote,id,{Q:q}):acts.length?choose(zureLines.one,id,{A:acts[0]}):null;
    }else{
     const A=actNouns[previous()?.id];
-    x=o.fit<.6?choose(reopenLines.miss,id):A?choose(reopenLines.act,id,{A}):choose(reopenLines.line,id);
+    x=o.fit<.6?earlyLine(reopenEarly,id):A?choose(reopenLines.act,id,{A}):choose(reopenLines.line,id);
    }
    if(!x){if(id!=='zureCash'||o.fit<.6||o.line.includes(s.beat.normal))return o;x={line:o.line,reply:o.reply}}
    // The payoff still answers the question that was asked.

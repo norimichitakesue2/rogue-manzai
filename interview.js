@@ -233,6 +233,7 @@ function ivRoute(c,b){
  }
  if(['reverse','persona','confess'].includes(id))return {lane:iv.early?2:1,short:'役を変える'};
  if(['repeat','rewind','encore'].includes(id)&&iv.past)return {lane:iv.early?iv.past.cue.path:(id==='repeat'?0:1),short:'前の話'};
+ if(liveSpecials[id])return {lane:1,short:'特別な札'};
  if(id==='zureCash'&&s.tension>=23)return {lane:1,short:'一気に'};
  if(['serious','basicPass'].includes(id))return {straight:true,short:b.final?'締める':'話を進める'};
  return null;
@@ -266,19 +267,19 @@ const echoText={
   lead:['その話はあとにして、','昔の話はええから、','もう蒸し返さんといてや。']}
 };
 function echoPunch(x){
- let text=x.line.replace(/（[^）]*）/g,'').replace(/(?:……)+/g,'……').replace(/^……/,'');
+ // くり返すのは、それだけで意味が通るひと言。切れ端になる時は、話の名前で言う
+ const named='さっきの「'+innerQuote(x.fact)+'」も、お忘れなく。';
  if(x.punch)return x.punch;
+ let text=x.line.replace(/（[^）]*）/g,'').replace(/(?:……)+/g,'……').replace(/^……/,'');
  if(x.normal&&text.startsWith(x.normal))text=text.slice(x.normal.length).replace(/^……/,'');
- const parts=text.split(/(?<=[。！？])/).map(v=>v.trim()).filter(Boolean);
- let p=(parts.at(-1)||'').replace(/^(?:(?:お客さん、|ちなみに|だから|今、|でも、?|では、|はい、|えー、|えーっと、|まず、|じゃあ|……))+/,'');
- // A question or 「〜よね。」 cannot be tacked on to another answer. Quote its name instead.
- if(/(?:よね|でしょ|ますか|ですか)。$|？$/.test(p))return '「'+innerQuote(x.fact)+'」も付きます。';
- if([...p].length<4&&parts.length>1)p=parts.at(-2)+p;
- // The tail is what the audience remembers: 「見えにくいですけど。」
- const tail=p.split('、').at(-1);
- if([...p].length>14&&[...tail].length>=7&&!/[「」]/.test(p))p=tail;
+ const parts=text.split(/(?<=[。！？])(?![」』])/).map(v=>v.trim()).filter(Boolean),trim=v=>v.replace(/^(?:(?:お客さん、|ちなみに|だから|今、|でも、?|では、|はい、|えー、|えーっと、|まず、|じゃあ|……))+/,'');
+ let p=trim(parts.at(-1)||'');
+ if([...p].length<9&&parts.length>1&&!/[？！]$/.test(parts.at(-2)))p=trim(text.slice(text.lastIndexOf(parts.at(-2))));
+ if([...p].length>30){const tail=p.split('……').at(-1);p=[...tail].length>=9?tail:''}
  const n=[...p].length,balanced=(p.match(/「/g)||[]).length===(p.match(/」/g)||[]).length;
- return n>=4&&n<=26&&!/^以上です/.test(p)&&balanced?p:'「'+innerQuote(x.fact)+'」も付きます。';
+ // 「〜ので。」や相手への呼びかけは、別の答えの後ろに付けると意味が切れる
+ const cut=/(?:ので|んで|から|けど|けども|って|て|で|が|の|は|も|と|に|を|よね|でしょ|ますか|ですか|とか)。$|？$/;
+ return n>=8&&n<=30&&!/^以上です|^、|。。|^わかりました|^ありがとう|^続けて/.test(p)&&balanced&&!cut.test(p)?p:named;
 }
 function ivEchoSource(id,b){
  const kind=echoKinds[id];
@@ -297,7 +298,7 @@ function ivEcho(c,b){
  let line,reply,punch=null;
  if(kind==='again'){
   punch=echoPunch(src.x);
-  line=b.normal+(/か。$/.test(b.normal)?'……':/^[（♪]/.test(b.normal)?'':/も付きます。$/.test(punch)?'もちろん、':ivRole(iv.key)[2]?'さっきも言うたけど、':'さっきも言いましたけど、')+punch;
+  line=b.normal+(/か。$/.test(b.normal)?'……':/[！？]$/.test(b.normal)?' ':'')+(/か。$/.test(b.normal)?'':/^[（♪]/.test(b.normal)?'':/お忘れなく。$/.test(punch)?'……あと、':ivRole(iv.key)[2]?'さっきも言うたけど、':'さっきも言いましたけど、')+punch;
   reply=(set[who]||set.instant)[k%3];
  }else{
   const row=set.rows[k%3];

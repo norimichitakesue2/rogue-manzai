@@ -143,6 +143,7 @@ function jobMove(c,b){
 }
 function ownMove(c,b){
  const iv=b.iv;
+ if(liveSpecials[c.id])return specialMove(c,b);
  if(iv.follow)return iv.follow.moves[c.id]&&!['basicBoke','big'].includes(c.id)?iv.follow.moves[c.id]:c.id==='zureCash'||voiceIdSet.has(c.id)?undefined:followChoice(c,b);
  if(iv.free){
   const f=ivFreeTopics[packIdx()],r=ivRoute(c,b),group=r&&freeGroup(r.lane);
@@ -158,13 +159,17 @@ function ownMove(c,b){
 }
 const voiceIdSet=new Set(['small','imitate','persona','confess','bossy','lecture','rageFlip','praise','anger','exaggerate','rush','reverse','ride','poker','tease']);
 function ivHint(c,b=s?.beat){
- if(!b?.iv||!c)return '';
+ if(!c)return '';
+ if(c.id==='zureCash'&&s.tension<23)return 'ズレ待ち';
+ if(c.id==='reopen')return s.history.at(-1)&&s.history.at(-1).fit<.6?'今が使い時':'スベった後';
+ if(!b?.iv)return liveSpecials[c.id]?.[0]||looseHints[c.id]||voiceHints[c.id]||sideHints[c.id]||'';
+ if(echoKinds[c.id]&&b.iv.free)return s.history.some(x=>x.fact)?looseHints[c.id]:'まだ話がない';
  if(echoKinds[c.id]&&!b.iv.free){
   const src=ivEchoSource(c.id,b);
   if(!src)return 'まだ話がない';
   if(echoKinds[c.id]==='back')return [...src.x.fact].length<=9?src.x.fact:'前半の話を戻す';
   const punch=echoPunch(src.x);
-  if(/も付きます。$/.test(punch))return [...src.x.fact].length<=9?src.x.fact:'さっきの話を重ねる';
+  if(/お忘れなく。$/.test(punch))return [...src.x.fact].length<=9?src.x.fact:'さっきの話を重ねる';
   const cut=[...punch.replace(/[。！？「」]/g,'')];
   return '「'+(cut.length>8?'…'+cut.slice(-7).join('').replace(/^[…、。]+/,''):cut.join(''))+'」';
  }

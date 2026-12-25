@@ -59,7 +59,7 @@ const threadReplies={instant:['つながってへんわ！','どこを通って�
 function threadMove(b,lane){
  const seen=new Set(),rows=s.history.filter(x=>x.fact&&x.cue?.iv&&x.fit>=.65&&x.gain>0&&!seen.has(x.fact)&&seen.add(x.fact));
  const best=new Set([...rows].sort((a,b2)=>b2.gain-a.gain).slice(0,2)),facts=rows.filter(x=>best.has(x)).map(x=>'「'+x.fact.replace(/「/g,'『').replace(/」/g,'』')+'」');
- let head=facts.length?facts.join('も')+(facts.length>1?'も':'は')+'、ぜんぶ伏線です。':'ここまで黙ってたの、ぜんぶ伏線です。';
+ let head=facts.length?facts.join('も')+(facts.length>1?'も、ぜんぶ伏線です。':'は、伏線です。'):'ここまで黙ってたの、ぜんぶ伏線です。';
  if(facts.length>1&&[...head].length+[...b.normal].length>50)head=facts[1]+'は、伏線です。';
  const set=threadReplies[run.duo.partner]||threadReplies.instant;
  return {hint:'話をつなげる',fact:null,line:head+'つまり……'+b.normal.replace(/^……/,''),reply:set[(showVary()+count('zureCash'))%3],lead:'',lane,flip:false,fill:true,...(b.iv.free?{group:freeGroup(lane)}:{})};
