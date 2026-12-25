@@ -648,6 +648,8 @@ function offCarryLine(id){
  const more=[offCarry[id],...(offCarryMore[id]||[])].filter(Boolean);
  return more.length?more[(showVary()+s.turn)%more.length]:'';
 }
+// ネタの前提になる言葉。ここまでに一度も出ていなければ、次の質問の頭で確かめる
+const storyFacts={1:{key:'feel',word:'ハンバーグ',from:2,lead:'ハンバーグ、楽しみやなあ。'},7:{word:'コロッケ',from:3,lead:'つまり、コロッケ一個の話やな。'}};
 function startTalk(){
  s.beat=rehearseBeat(selectBeat(),packIdx(),s.turn);
  openRiff();
@@ -660,6 +662,13 @@ function startTalk(){
   // Close the act first, then name the subject being returned to.
   if(!s.beat.pickup&&s.thread?.turn===s.turn-1)line=returnToStory(packIdx(),s.turn,line);
   if(carry&&!s.beat.pickup)line=carry+line;
+  const fact=storyFacts[packIdx()];
+  if(fact&&!s.beat.pickup&&(!fact.key||s.beat.iv?.key===fact.key)&&s.turn>=fact.from&&!s.history.some(h=>[h.asked,h.line,h.reply].join('').includes(fact.word))){
+   // 質問の判定にも同じ文を渡す（渡さないと、どの札も質問とずれた扱いになる）
+   const at=line.lastIndexOf('。')+1,start=line.endsWith(s.beat.prompt)?line.length-s.beat.prompt.length:-1;
+   line=line.slice(0,at)+fact.lead+line.slice(at);
+   if(start>=0&&at>start)s.beat={...s.beat,prompt:line.slice(start)};
+  }
  }
  s.prompt=line;s.phase='talk';s.flowRequested=false;s.pose='';s.segmentQuestion=true;
  s.lastDraw=-1;
